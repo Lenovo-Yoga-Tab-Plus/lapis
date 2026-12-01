@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Software · Lapis</title>
+  <meta name="description" content="EndeavourOS images, the lapis-pkgs repository, and the packages that support the Yoga Tab Plus.">
+  <meta name="theme-color" content="#0c0e13">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <script>
+    try {
+      var saved = localStorage.getItem("lapis-theme");
+      var theme = saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.dataset.theme = theme;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = theme === "light" ? "#f6f5f2" : "#0c0e13";
+    } catch (error) {
+      document.documentElement.dataset.theme = "dark";
+    }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="header">
+    <a class="wordmark" href="index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#2f5fe0"/><path d="M8 23.5 16 7l8 16.5H8z" fill="#9ebcff"/><path d="M16 7 24 23.5h-8L16 7z" fill="#f4f7ff"/></svg>
+      Lapis
+    </a>
+    <div class="header-tools">
+      <nav class="nav" id="site-nav">
+        <a href="guide.html">Installation</a>
+        <a href="hardware.html">Hardware</a>
+        <a href="software.html" aria-current="page">Software</a>
+        <a href="kshim.html">kShim</a>
+        <a href="https://github.com/Lenovo-Yoga-Tab-Plus/linux-lapis">Kernel</a>
+        <a href="https://github.com/Lenovo-Yoga-Tab-Plus/lapis-pkgs">Packages</a>
+      </nav>
+      <button class="theme" id="theme-toggle" type="button" aria-pressed="true" aria-label="Switch color theme">
+        <span class="when-dark">Light</span>
+        <span class="when-light">Dark</span>
+      </button>
+      <button class="menu" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </header>
+  <main class="page" id="content">
+    <p class="eyebrow">Software</p>
+    <h1 class="page-title">The image, the repository, and the device packages.</h1>
+    <p class="summary">The EndeavourOS image builder produces one archive for GNOME and one for Plasma. Both install <code>lapis-metapkg</code> from the lapis-pkgs repository, which pulls the kernel, firmware, and the userspace that the TB520FU needs. This site does not host the finished archive.</p>
+
+    <section class="section">
+      <div class="section-intro">
+        <h2>Desktop images</h2>
+        <p>Choose the session when the image is built. The device stack underneath the desktop is the same.</p>
+      </div>
+      <div class="layout-2">
+        <article class="entry">
+          <h3>GNOME</h3>
+          <p>GDM, GNOME Shell, Firefox, and GNOME Initial Setup. Fingerprint enrollment is in Settings → System → Users. The image enables <code>gdm.service</code>.</p>
+          <p class="meta">gnome-shell · gdm · firefox</p>
+        </article>
+        <article class="entry">
+          <h3>Plasma</h3>
+          <p>SDDM and the Plasma desktop, with Firefox. The image enables <code>sddm.service</code>. The kernel, firmware, PipeWire, and device packages match the GNOME image.</p>
+          <p class="meta">plasma-desktop · sddm · firefox</p>
+        </article>
+        <article class="entry">
+          <h3>Shared userspace</h3>
+          <p>NetworkManager, BlueZ, PipeWire, Plymouth, OpenSSH, and Waydroid. The hostname is <code>lapis</code>. The root password is locked. SSH permits root login with the builder’s public key only.</p>
+          <p class="meta">PermitRootLogin prohibit-password</p>
+        </article>
+        <article class="entry">
+          <h3>First session</h3>
+          <p>GNOME creates the desktop user through initial setup. A shell is available before that account exists: assign the computer an address in <code>172.16.42.0/24</code> and connect to <code>root@172.16.42.1</code>.</p>
+          <p class="meta">usb0 · 172.16.42.1/24</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-intro">
+        <h2>Archive contents</h2>
+        <p>Each build writes these files, plus <code>BUILDINFO.txt</code> and <code>SHA256SUMS</code>. The flashing procedure is on the <a href="guide.html#flash">installation page</a>.</p>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>File</th><th>Role</th></tr></thead>
+          <tbody>
+            <tr><td><code>silicium.img</code></td><td>UEFI image for <code>boot_a</code>.</td></tr>
+            <tr><td><code>endeavouros_esp.raw</code></td><td>EFI system partition for <code>pstoredump</code>.</td></tr>
+            <tr><td><code>endeavouros_boot.raw</code></td><td>1 GiB boot filesystem for <code>linuxboot</code>. Label <code>boot</code>.</td></tr>
+            <tr><td><code>endeavouros_rootfs.raw</code></td><td>Root filesystem for <code>arch</code>. Label <code>eos-lapis</code>.</td></tr>
+            <tr><td><code>flash.sh</code></td><td>Writes the four images and reboots. It does not touch vbmeta and does not call <code>set_active</code>.</td></tr>
+            <tr><td><code>flash-multiboot.sh</code></td><td>Writes the same images. It asks for the root-partition name and calls <code>set_active</code> only when the requested slot is not already active.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The default package repository is <a href="https://lenovo-yoga-tab-plus.github.io/lapis-pkgs/repo/">lenovo-yoga-tab-plus.github.io/lapis-pkgs/repo/</a>. The pacman section name is <code>lapis-pkgs</code>.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-intro">
+        <h2>lapis-metapkg</h2>
+        <p>The metapackage has no files of its own. Installing it pulls the packages that make the tablet usable. The image also adds the generic Qualcomm and ath12k firmware packages, which are not dependencies of the metapackage.</p>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Area</th><th>Packages</th><th>What they provide</th></tr></thead>
+          <tbody>
+            <tr><td>Kernel and firmware</td><td><code>linux-lapis</code>, <code>lenovo-lapis-firmware</code></td><td>Kernel, modules, the TB520FU device tree, and the device firmware blobs.</td></tr>
+            <tr><td>Boot</td><td><code>lapis-dracut</code>, <code>lapis-grub-config</code></td><td>The initramfs that mounts <code>eos-lapis</code>, and the GRUB menu that loads it.</td></tr>
+            <tr><td>Audio</td><td><code>alsa-ucm-conf-sm8650</code>, <code>lapis-sound-conf</code></td><td>Speaker, headphone, and microphone profiles for the <code>Lenovo-TB520FU</code> card.</td></tr>
+            <tr><td>Session</td><td><code>lapis-configs</code>, <code>lapis-utils</code>, <code>lapis-hotspot</code>, <code>lapis-adbd</code></td><td>USB address, slot and charge tools, the hotspot, and the ADB gadget.</td></tr>
+            <tr><td>Fingerprint</td><td><code>lapis-fingerprint</code>, <code>fprintd</code></td><td>Goodix trusted application and the GNOME enrollment path.</td></tr>
+            <tr><td>Cameras and sensors</td><td><code>libcamera</code>, <code>qrtr</code>, <code>hexagonrpc</code>, <code>iio-sensor-proxy</code>, <code>lapis-sensor-proxy</code></td><td>Camera pipeline and the sensor processor services.</td></tr>
+            <tr><td>Graphics and other</td><td><code>mesa</code>, <code>wireless-regdb</code>, <code>waydroid</code></td><td>The Adreno userspace, the regulatory database, and Waydroid.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-intro">
+        <h2>Slot tools</h2>
+        <p><code>lapis-utils</code> installs <code>lapis-slot</code>. <code>lapis-slot status</code> prints the current slot. <code>mark-boot-successful.service</code> runs <code>lapis-slot mark-successful</code> after Linux has booted, which records success for the running slot. Changing the active slot remains a fastboot operation.</p>
+      </div>
+      <div class="callout danger">
+        <p><code>lapis-utils</code> conflicts with <code>qbootctl</code> and removes it when the package is installed or upgraded. <code>qbootctl -s</code> changes the active flag without updating the partition type GUIDs. On this tablet the bootloader then refuses to boot and stays in fastboot.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-intro">
+        <h2>kShim</h2>
+        <p>kShim is the optional boot menu on the stock B slot. It is not part of <code>lapis-metapkg</code> and it is not written by the EndeavourOS flasher. The build, the signature rules, and the restore command are on the <a href="kshim.html">kShim page</a>.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-intro">
+        <h2>Repositories</h2>
+        <p>Kernel development, package builds, and this website are separate repositories under the same project.</p>
+      </div>
+      <div class="sources">
+        <a class="source" href="https://github.com/Lenovo-Yoga-Tab-Plus/linux-lapis"><strong>linux-lapis</strong><span>Kernel source. The defconfig is <code>lapis_defconfig</code> and <code>LOCALVERSION</code> is <code>-lapis</code>.</span></a>
+        <a class="source" href="https://github.com/Lenovo-Yoga-Tab-Plus/lapis-pkgs"><strong>lapis-pkgs</strong><span>PKGBUILDs for the device stack and the pacman database published on GitHub Pages.</span></a>
+        <a class="source" href="https://github.com/Lenovo-Yoga-Tab-Plus/lapis"><strong>lapis</strong><span>This website, the installation guide, and <code>unlock-bootloader.py</code>.</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <span>Lapis · Lenovo Yoga Tab Plus · TB520FU</span>
+    <span><a href="guide.html">Installation</a></span>
+  </footer>
+  <script src="js/site.js"></script>
+</body>
+</html>

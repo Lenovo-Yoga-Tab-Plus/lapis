@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kShim · Lapis</title>
+  <meta name="description" content="kShim is the boot menu for the Yoga Tab Plus. It is spliced into stock boot_b after the signed vbmeta and can start Android or EndeavourOS without changing the active slot.">
+  <meta name="theme-color" content="#0c0e13">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <script>
+    try {
+      var saved = localStorage.getItem("lapis-theme");
+      var theme = saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.dataset.theme = theme;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = theme === "light" ? "#f6f5f2" : "#0c0e13";
+    } catch (error) {
+      document.documentElement.dataset.theme = "dark";
+    }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="header">
+    <a class="wordmark" href="index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#2f5fe0"/><path d="M8 23.5 16 7l8 16.5H8z" fill="#9ebcff"/><path d="M16 7 24 23.5h-8L16 7z" fill="#f4f7ff"/></svg>
+      Lapis
+    </a>
+    <div class="header-tools">
+      <nav class="nav" id="site-nav">
+        <a href="guide.html">Installation</a>
+        <a href="hardware.html">Hardware</a>
+        <a href="software.html">Software</a>
+        <a href="kshim.html" aria-current="page">kShim</a>
+        <a href="https://github.com/Lenovo-Yoga-Tab-Plus/linux-lapis">Kernel</a>
+        <a href="https://github.com/Lenovo-Yoga-Tab-Plus/lapis-pkgs">Packages</a>
+      </nav>
+      <button class="theme" id="theme-toggle" type="button" aria-pressed="true" aria-label="Switch color theme">
+        <span class="when-dark">Light</span>
+        <span class="when-light">Dark</span>
+      </button>
+      <button class="menu" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </header>
+  <main class="page" id="content">
+    <p class="eyebrow">Boot menu</p>
+    <h1 class="page-title">kShim on the stock boot slot.</h1>
+    <p class="summary">kShim is a boot menu for the Yoga Tab Plus. It is spliced into a copy of the stock <code>boot_b</code> image, after the signed vbmeta, and the signature and AVB footer stay byte-identical to the original. From the menu you can start Android or hand off to Silicium and EndeavourOS. The active slot does not change.</p>
+
+    <div class="doc">
+      <aside class="toc">
+        <p>Contents</p>
+        <a href="#menu">The menu</a>
+        <a href="#entries">Android and Linux</a>
+        <a href="#build">Build the image</a>
+        <a href="#flash">Flash and restore</a>
+      </aside>
+      <article class="article">
+        <h2 id="menu">The menu</h2>
+        <p>The lapis profile uses the same six-page menu as the original kShimC port. The panel is 2944×1840. Touch is off. The volume keys move the selection and the power button confirms it.</p>
+        <p>The default entry is Android, and the menu waits 8 seconds before it continues. Language, boot delay, and the last successful choice are stored on the device. The lapis build’s interface is English.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Page</th><th>What it shows</th></tr></thead>
+            <tbody>
+              <tr><td>Boot environment</td><td>Current slot, default entry, auto-boot delay, and the last boot.</td></tr>
+              <tr><td>Advanced boot</td><td>Fastboot, recovery, and EDL for this boot only.</td></tr>
+              <tr><td>Settings</td><td>Language and boot delay. The choice is kept across reboots.</td></tr>
+              <tr><td>Language</td><td>The lapis build ships English. The page is where a build with Chinese selected applies it immediately.</td></tr>
+              <tr><td>Boot delay</td><td>No automatic boot, or 3, 5, 8, 10, 15, or 30 seconds.</td></tr>
+              <tr><td>Device info</td><td>Model, SoC, device tree, framebuffer, and menu version.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The banner reads “Lenovo Yoga Tab Plus”. The source tree is <a href="https://github.com/tc1911/kShimC4sheng">kShimC4sheng</a>. The Yoga Tab Plus profile is <code>KSHIM_DEVICE=lapis</code> and <code>config/lapis_defconfig</code>.</p>
+
+        <h2 id="entries">Android and Linux</h2>
+        <p>The bootloader still loads <code>init_boot_b</code>, <code>vendor_boot_b</code>, and <code>dtbo_b</code> before the menu runs. Choosing Android returns to the stock kernel with that tree. There is no slot switch and no extra reboot.</p>
+        <p>Choosing Linux starts the embedded Silicium image. Silicium continues through GRUB on <code>pstoredump</code> and the EndeavourOS root labeled <code>eos-lapis</code>, which is the same root the <a href="guide.html">installation guide</a> creates. The Linux command line in the lapis profile is:</p>
+        <pre data-label="cmdline"><code>root=LABEL=eos-lapis rw rootwait console=tty0 quiet splash plymouth.force-scale=1</code></pre>
+        <p>kShim does not replace <code>fastboot set_active</code> as the way to change the active slot, and it does not use <code>qbootctl</code>. The A slot can still hold Silicium. The menu lives on the B slot so verified Android stays the signed boot image.</p>
+
+        <h2 id="build">Build the image</h2>
+        <p><code>boot_b</code> is 96 MB. The signed vbmeta on a stock image begins at <code>0x21d0000</code> and the AVB footer is the last 64 bytes. <code>scripts/splice-lapis-boot-b.py</code> copies the patched kernel header into the signed region and places the menu, the Linux payload, and the manifest after the vbmeta. It refuses to write an image if the signed prefix, the vbmeta blob, or the footer would change.</p>
+        <p>Save a copy of the tablet’s own <code>boot_b</code> first. The footer check expects that stock layout. Build the lapis runtime before packing, so the packer does not fall back to the Pad 6S Pro runtime in <code>prebuilt/</code>.</p>
+        <pre data-label="shell"><code>KSHIM_DEVICE=lapis scripts/build_runtime.sh config/lapis_defconfig out/runtime
+KSHIM_DEVICE=lapis scripts/make-boot.sh --stock-boot boot_b.img \
+  --distro-boot silicium.img --keep-payload
+scripts/splice-lapis-boot-b.py --stock-boot boot_b.img \
+  --packed out/work/packed-kernel.bin --out boot_b-kshim.img</code></pre>
+        <p><code>silicium.img</code> is the Linux payload inside the menu. <code>--keep-payload</code> leaves the extracted payload directory in place for inspection. The runtime is 4 MB. Python 3 and bash are enough for the pack. A cross compiler is required only when the runtime itself is rebuilt.</p>
+
+        <h2 id="flash">Flash and restore</h2>
+        <div class="callout danger">
+          <p>Flash <code>boot_b-kshim.img</code> to <code>boot_b</code> only after <code>splice-lapis-boot-b.py</code> has accepted it. The EndeavourOS <code>flash.sh</code> does not write this partition. <code>scripts/flash.sh</code> in the kShim tree defaults to <code>boot_a</code>, which is the Silicium slot. Point a flash at <code>boot_b</code> only for this spliced image.</p>
+          <p>Keep the original <code>boot_b.img</code>. Restoring the stock boot image is <code>fastboot flash boot_b boot_b.img</code>.</p>
+        </div>
+        <pre data-label="fastboot"><code>fastboot devices
+fastboot flash boot_b boot_b-kshim.img</code></pre>
+        <p>An Android update that rewrites <code>boot_b</code> removes the menu. Build the image again from the new stock <code>boot_b</code> and flash that result. Do not reuse a splice made from an older boot image.</p>
+      </article>
+    </div>
+  </main>
+  <footer class="footer">
+    <span>Lapis · Lenovo Yoga Tab Plus · TB520FU</span>
+    <span><a href="guide.html">Installation</a> · <a href="https://github.com/tc1911/kShimC4sheng">kShimC4sheng</a></span>
+  </footer>
+  <script src="js/site.js"></script>
+</body>
+</html>

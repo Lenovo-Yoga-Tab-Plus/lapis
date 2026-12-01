@@ -25,7 +25,7 @@ jobs:
       - name: Stage site
         run: |
           mkdir -p _site/css _site/js
-          cp index.html guide.html hardware.html favicon.svg icons.svg unlock-bootloader.py _site/
+          cp index.html guide.html hardware.html software.html kshim.html favicon.svg icons.svg unlock-bootloader.py _site/
           cp -a css/. _site/css/
           cp -a js/. _site/js/
           touch _site/.nojekyll

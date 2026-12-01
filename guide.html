@@ -3,16 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Install — lapis</title>
-  <meta name="description" content="Unlock the Yoga Tab Plus with unlock-bootloader.py and install EndeavourOS on slot A.">
-  <meta name="theme-color" content="#12110f">
+  <title>Installation · Lapis</title>
+  <meta name="description" content="Unlock the Yoga Tab Plus, create the arch and linuxboot partitions, and install EndeavourOS on the A slot.">
+  <meta name="theme-color" content="#0c0e13">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
   <script>
     try {
       var saved = localStorage.getItem("lapis-theme");
       var theme = saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
       document.documentElement.dataset.theme = theme;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = theme === "light" ? "#f6f5f2" : "#0c0e13";
     } catch (error) {
       document.documentElement.dataset.theme = "dark";
     }
@@ -20,123 +25,173 @@
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
-  <header class="bar">
-    <a class="mark" href="index.html">lapis</a>
-    <div class="bar-tools">
-      <nav>
-        <a href="guide.html" aria-current="page">Install</a>
+  <header class="header">
+    <a class="wordmark" href="index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#2f5fe0"/><path d="M8 23.5 16 7l8 16.5H8z" fill="#9ebcff"/><path d="M16 7 24 23.5h-8L16 7z" fill="#f4f7ff"/></svg>
+      Lapis
+    </a>
+    <div class="header-tools">
+      <nav class="nav" id="site-nav">
+        <a href="guide.html" aria-current="page">Installation</a>
         <a href="hardware.html">Hardware</a>
+        <a href="software.html">Software</a>
+        <a href="kshim.html">kShim</a>
         <a href="https://github.com/Lenovo-Yoga-Tab-Plus/linux-lapis">Kernel</a>
         <a href="https://github.com/Lenovo-Yoga-Tab-Plus/lapis-pkgs">Packages</a>
       </nav>
-      <button class="theme" id="theme-toggle" type="button" aria-pressed="true">
-        <svg class="icon when-dark" aria-hidden="true"><use href="icons.svg#sun"></use></svg>
-        <svg class="icon when-light" aria-hidden="true"><use href="icons.svg#moon"></use></svg>
+      <button class="theme" id="theme-toggle" type="button" aria-pressed="true" aria-label="Switch color theme">
         <span class="when-dark">Light</span>
         <span class="when-light">Dark</span>
       </button>
+      <button class="menu" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
   </header>
-  <main id="content">
-    <p class="kicker">Install</p>
-    <h1>Unlock, carve <code>arch</code>, flash slot A.</h1>
-    <p class="lede">Linux lives on <code>boot_a</code>. Android’s boot image stays on <code>boot_b</code>. The root filesystem is a new partition named <code>arch</code>, cut from userdata. The flasher does not write userdata or slot B.</p>
+  <main class="page" id="content">
+    <p class="eyebrow">Installation</p>
+    <h1 class="page-title">Install EndeavourOS on the A slot.</h1>
+    <p class="summary">The procedure unlocks the bootloader, reserves space on userdata for a root partition named <code>arch</code> and a 1 GiB boot partition named <code>linuxboot</code>, then writes the Linux firmware to the A slot. The Android boot image on <code>boot_b</code> is not overwritten.</p>
+    <div class="doc">
+      <aside class="toc">
+        <p>Contents</p>
+        <a href="#prepare">Preparation</a>
+        <a href="#unlock">Unlock</a>
+        <a href="#root">Root partition</a>
+        <a href="#bootpart">Boot partition</a>
+        <a href="#flash">Flashing</a>
+        <a href="#fingerprint">Fingerprint</a>
+        <a href="#first-boot">First boot</a>
+        <a href="#slots">Selecting a system</a>
+      </aside>
+      <article class="article">
+        <h2 id="prepare">Preparation</h2>
+        <div class="callout caution">
+          <p>Unlocking the bootloader erases Android’s data partition. Copy personal files off the tablet before you begin.</p>
+          <p>This site does not distribute <code>sn.img</code>, a TWRP recovery, or a prebuilt EndeavourOS archive. <a href="unlock-bootloader.py">unlock-bootloader.py</a> builds the unlock image on your computer. The system archive comes from the image builder described on the <a href="software.html">software page</a>.</p>
+          <p>Do not flash <code>boot_b</code>, <code>userdata</code>, <code>vbmeta_b</code>, <code>dtbo_b</code>, <code>xbl</code>, <code>abl</code>, <code>persist</code>, <code>fsg</code>, <code>modemst1</code>, or <code>modemst2</code> with this installer. The <a href="kshim.html">kShim menu</a> is a separate image, built from a saved copy of stock <code>boot_b</code>, and it is the only <code>boot_b</code> write described on this site.</p>
+          <p>The UFS logical sector size is 4096 bytes, and <code>sgdisk</code> counts in those sectors. The worked example later on this page belongs to one disk. Read the start and end from the tablet you are partitioning.</p>
+        </div>
 
-    <h2 id="warnings">Before you start</h2>
-    <div class="warn">
-      <p>Unlocking the bootloader erases Android’s data. Copy files off the tablet first.</p>
-      <p>Do not flash <code>boot_b</code>, <code>userdata</code>, <code>vbmeta_b</code>, <code>dtbo_b</code>, <code>xbl</code>, <code>abl</code>, <code>persist</code>, <code>fsg</code>, <code>modemst1</code>, or <code>modemst2</code>.</p>
-      <p><code>fastboot set_active</code> clears the successful flag. Run it only when the current slot is not already <code>a</code>, and do not run it again after Linux has booted.</p>
-      <p>The UFS logical sector size is 4096 bytes. <code>sgdisk</code> on this disk counts in those sectors. A worked example below belongs to one tablet. Another disk needs its own start and end.</p>
-    </div>
-
-    <h2 id="unlock">Unlock the bootloader</h2>
-    <ol class="steps">
-      <li>
-        <p>On ZUI, open Settings, About tablet, and tap Software version until developer options turn on. In General settings, Developer options, turn OEM unlocking on. The tablet needs Wi-Fi for that switch.</p>
-      </li>
-      <li>
-        <p>Reboot to fastboot and read the serial. It is the short alphanumeric string on the fastboot screen, usually eight characters.</p>
-        <pre><code>adb reboot bootloader
+        <h2 id="unlock">Unlock the bootloader</h2>
+        <ol class="steps">
+          <li>
+            <p>On ZUI, open Settings → About tablet and tap Software version until developer options are enabled. Under General settings → Developer options, enable OEM unlocking. The switch requires a Wi-Fi connection.</p>
+          </li>
+          <li>
+            <p>Reboot to fastboot and read the serial. It is the short alphanumeric string on the fastboot screen, usually eight characters.</p>
+            <pre data-label="fastboot"><code>adb reboot bootloader
 fastboot devices
 fastboot getvar serialno</code></pre>
-      </li>
-      <li>
-        <p>On the computer, download <a href="unlock-bootloader.py">unlock-bootloader.py</a> and build the image for that serial. The script writes <code>sn_&lt;serial&gt;.img</code> and prints the fastboot lines.</p>
-        <pre><code>python3 unlock-bootloader.py YOURSERIAL
+          </li>
+          <li>
+            <p>On the computer, run the unlock script with that serial. It writes <code>sn_&lt;serial&gt;.img</code> and prints the fastboot commands.</p>
+            <pre data-label="python"><code>python3 unlock-bootloader.py YOURSERIAL
 fastboot flash unlock sn_YOURSERIAL.img
 fastboot flashing unlock</code></pre>
-        <p>Confirm on the tablet with the volume keys and the power button. If this bootloader rejects <code>flashing unlock</code>, use <code>fastboot oem unlock-go</code>.</p>
-      </li>
-      <li>
-        <p>Let ZUI boot once so it can recreate userdata. Then continue with the partition step.</p>
-      </li>
-    </ol>
+            <p>Confirm the prompt on the tablet with the volume keys and the power button. If this bootloader rejects <code>flashing unlock</code>, use <code>fastboot oem unlock-go</code>.</p>
+          </li>
+          <li>
+            <p>Allow ZUI to boot once so it can recreate userdata, then continue with the partition work.</p>
+          </li>
+        </ol>
 
-    <h2 id="partition">Carve the arch partition</h2>
-    <p>This keeps Android’s data on a smaller <code>userdata</code> and adds partition 17, named <code>arch</code>, for the Linux root. The edit is done from a TWRP shell. This site does not host a TWRP image.</p>
-    <p>TWRP’s own toolbox does not provide <code>sgdisk</code>. The carve used for this port runs a real <code>sgdisk</code> and <code>mkfs.ext4</code>. Check <code>sgdisk --version</code> before you delete any partition.</p>
-    <ol class="steps">
-      <li>
-        <p>Boot TWRP. On this tablet the disk node used for the carve is <code>/dev/sda</code>. If that path is missing, use <code>/dev/block/sda</code>. Back up the GPT, then print partition 16 and write down its start and end.</p>
-        <pre><code>sgdisk --backup=/tmp/sda-gpt.bak /dev/sda
+        <h2 id="root">Create the root partition</h2>
+        <p>The root filesystem needs its own GPT entry, named <code>arch</code>, taken from the end of userdata. Android keeps the space that remains. The edit is made from a TWRP shell. TWRP’s toolbox does not include <code>sgdisk</code>, so confirm <code>sgdisk --version</code> before deleting anything.</p>
+        <ol class="steps">
+          <li>
+            <p>Boot TWRP. On this tablet the disk used for the edit is <code>/dev/sda</code>. If that node is absent, use <code>/dev/block/sda</code>. Back up the GPT, then record the start and end of partition 16, which is userdata.</p>
+            <pre data-label="sgdisk"><code>sgdisk --backup=/tmp/sda-gpt.bak /dev/sda
 sgdisk -i 16 /dev/sda
 sgdisk -p /dev/sda</code></pre>
-        <p>Copy <code>/tmp/sda-gpt.bak</code> off the tablet before you continue. A backup that stays in <code>/tmp</code> dies with the recovery session.</p>
-      </li>
-      <li>
-        <p>Compute the cut in 4096-byte sectors. 100 GiB is 26214400 sectors. The start of userdata stays where it is.</p>
-        <pre><code>new_userdata_end = old_end - 26214400
+            <p>Copy <code>/tmp/sda-gpt.bak</code> off the tablet before continuing. A backup left in <code>/tmp</code> disappears when the recovery session ends.</p>
+          </li>
+          <li>
+            <p>Compute the cut in 4096-byte sectors. One hundred gibibytes is 26214400 sectors. The start of userdata does not move.</p>
+            <pre data-label="sectors"><code>new_userdata_end = old_end - 26214400
 arch_start       = new_userdata_end + 1
 arch_end         = old_end</code></pre>
-        <p>Stop if those numbers are outside the current userdata range, or if fewer than about 32 GiB would remain for Android.</p>
-        <div class="note">
-          <p>Worked example from the tablet this port was brought up on. These numbers matched that disk only. userdata was <code>5972392..60884986</code>. After a 100 GiB cut, userdata became <code>5972392:34670586</code> and <code>arch</code> became <code>34670587:60884986</code>.</p>
-        </div>
-      </li>
-      <li>
-        <p>Rewrite partition 16 and create partition 17. Substitute your own start, end, and arch range. The type code <code>8300</code> is a Linux filesystem.</p>
-        <pre><code>sgdisk \
+            <p>Stop if the result falls outside the current userdata range, or if Android would be left with less than about 32 GiB.</p>
+            <div class="callout">
+              <p>Worked example from the bring-up tablet only. userdata occupied sectors <code>5972392..60884986</code>. After the 100 GiB cut, userdata was <code>5972392:34670586</code> and <code>arch</code> was <code>34670587:60884986</code>.</p>
+            </div>
+          </li>
+          <li>
+            <p>Rewrite partition 16 and create partition 17. Substitute the start, end, and range you calculated. Type code <code>8300</code> is a Linux filesystem.</p>
+            <pre data-label="sgdisk"><code>sgdisk \
   -d 16 \
   -n 16:USERDATA_START:NEW_USERDATA_END -c 16:userdata \
   -n 17:ARCH_START:ARCH_END -c 17:arch -t 17:8300 \
   /dev/sda
-sgdisk -p /dev/sda</code></pre>
-        <p>Ask the kernel to reread the table (<code>blockdev --rereadpt /dev/sda</code>) and confirm the new <code>arch</code> node exists. The next flash writes a filesystem image over it.</p>
-      </li>
-    </ol>
+sgdisk -p /dev/sda
+blockdev --rereadpt /dev/sda</code></pre>
+            <p>Confirm that the <code>arch</code> node exists. The later flash writes a filesystem image over it, so do not format it here. Take a new GPT backup before the next edit. The backup from this step no longer matches the table.</p>
+          </li>
+        </ol>
 
-    <h2 id="flash">Flash slot A</h2>
-    <p>The image zip contains <code>silicium.img</code>, <code>endeavouros_esp.raw</code>, <code>endeavouros_boot.raw</code>, <code>endeavouros_rootfs.raw</code>, and <code>flash.sh</code>. <code>flash.sh</code> writes the four partitions below and asks you to type <code>yes</code>. It does not call <code>set_active</code>.</p>
-    <pre><code>fastboot devices
+        <h2 id="bootpart">Create the boot partition</h2>
+        <p>The current boot image is 1 GiB. It contains the kernel, the device tree, and the Dracut initramfs. The stock <code>lenovocust</code> partition is 300 MiB, which is too small, and <code>flash.sh</code> writes <code>endeavouros_boot.raw</code> to a partition named <code>linuxboot</code>.</p>
+        <p>Take 1 GiB from the end of the userdata that remains after <code>arch</code> exists. Leave <code>arch</code> at its current sectors. One gibibyte is 262144 sectors of 4096 bytes.</p>
+        <pre data-label="sectors"><code>new_userdata_end = userdata_end - 262144
+linuxboot_start  = new_userdata_end + 1
+linuxboot_end    = userdata_end</code></pre>
+        <p>Stop if the range leaves userdata, or if Android would keep less than about 32 GiB. Continuing the bring-up example, userdata was <code>5972392:34670586</code> after the root cut. The same arithmetic then gives userdata <code>5972392:34408442</code> and linuxboot <code>34408443:34670586</code>. <code>arch</code> remains <code>34670587:60884986</code>. Use your own disk’s numbers.</p>
+        <pre data-label="sgdisk"><code>sgdisk -p /dev/sda
+sgdisk \
+  -d 16 \
+  -n 16:USERDATA_START:NEW_USERDATA_END -c 16:userdata \
+  -n 18:LINUXBOOT_START:LINUXBOOT_END -c 18:linuxboot -t 18:8300 \
+  /dev/sda
+sgdisk -p /dev/sda
+blockdev --rereadpt /dev/sda</code></pre>
+        <p>Partition 18 was free on the bring-up disk. If <code>sgdisk -p</code> already lists 18, stop and choose the next free number. Do not delete partition 17. That entry is <code>arch</code>.</p>
+        <div class="callout">
+          <p>GRUB selects the filesystem labeled <code>boot</code>. The flashed image applies that label to <code>linuxboot</code>. If an earlier install left <code>lenovocust</code> labeled <code>boot</code>, rename the label before rebooting so GRUB opens the new volume.</p>
+          <pre data-label="e2label"><code>blkid
+e2label /dev/block/by-name/lenovocust bootold</code></pre>
+          <p>Skip the rename when <code>blkid</code> does not show <code>LABEL="boot"</code> on <code>lenovocust</code>. Keep the partition.</p>
+        </div>
+
+        <h2 id="flash">Flash the A slot</h2>
+        <p>The archive contains <code>silicium.img</code>, <code>endeavouros_esp.raw</code>, <code>endeavouros_boot.raw</code>, <code>endeavouros_rootfs.raw</code>, and <code>flash.sh</code>. <code>flash.sh</code> writes those four images and reboots. It does not erase <code>dtbo_a</code>, write <code>vbmeta_a</code>, or change the active slot. Use the command list so the two extra steps happen before the reboot.</p>
+        <pre data-label="fastboot"><code>fastboot devices
 fastboot flash boot_a silicium.img
 fastboot flash pstoredump endeavouros_esp.raw
-fastboot flash lenovocust endeavouros_boot.raw
+fastboot flash linuxboot endeavouros_boot.raw
 fastboot flash arch endeavouros_rootfs.raw
 fastboot erase dtbo_a
 fastboot --disable-verity --disable-verification flash vbmeta_a vbmeta_stock.img</code></pre>
-    <p><code>vbmeta_stock.img</code> is a copy of the signed stock vbmeta, the same bytes that stay on <code>vbmeta_b</code>. The flags are applied to <code>vbmeta_a</code> only. <code>dtbo_b</code> stays.</p>
-    <p>Read the current slot. If it already prints <code>a</code>, leave it. If it prints <code>b</code>, switch once:</p>
-    <pre><code>fastboot getvar current-slot
+        <p><code>vbmeta_stock.img</code> is a copy of the signed stock vbmeta, the same bytes that remain on <code>vbmeta_b</code>. The disable flags apply only to <code>vbmeta_a</code>. <code>dtbo_b</code> stays. Write <code>linuxboot</code>. Do not write the boot image to <code>lenovocust</code>.</p>
+        <p>Read the current slot. Leave it when it is already <code>a</code>. Switch once when it is <code>b</code>.</p>
+        <pre data-label="fastboot"><code>fastboot getvar current-slot
 fastboot set_active a</code></pre>
-    <p>That switch clears the successful flag. The image marks slot A successful after the first Linux boot.</p>
+        <p><code>set_active</code> clears the successful-boot flag. After the first Linux boot, the image marks the A slot successful.</p>
 
-    <h2 id="fingerprint">Fingerprint</h2>
-    <p>The <code>lapis-fingerprint</code> package comes with <code>lapis-metapkg</code>. It runs the Goodix trusted app through <code>lapis-qtee.service</code> and gives <code>fprintd</code> a patched <code>libfprint</code>. The fingerprint is stored in the secure world, not on disk.</p>
-    <p>After you create your user, open GNOME Settings, then System, Users, Fingerprint Login. Touch the power-button sensor about 20 times, lifting between touches. From a terminal:</p>
-    <pre><code>fprintd-enroll
+        <h2 id="fingerprint">Enroll a fingerprint</h2>
+        <p><code>lapis-fingerprint</code> is installed with <code>lapis-metapkg</code>. It talks to the Goodix trusted application through <code>lapis-qtee.service</code> and provides <code>fprintd</code> with a patched <code>libfprint</code>. Templates are stored in the secure world.</p>
+        <p>After the desktop user exists, open GNOME Settings → System → Users → Fingerprint Login. Touch the power-button sensor about twenty times, lifting between touches. The same enrollment can be run from a terminal.</p>
+        <pre data-label="shell"><code>fprintd-enroll
 fprintd-verify</code></pre>
-    <p>This is a beta. The login screen and lock screen use <code>pam_fprintd</code>, so keep your password as the fallback.</p>
+        <p>The login screen and the lock screen use <code>pam_fprintd</code>. Keep the account password as the fallback. The reader is in beta.</p>
 
-    <h2 id="first-boot">First boot</h2>
-    <p>Wait until the Silicium menu is on screen and Internal Storage is highlighted. A short press of the power button is Enter and continues the boot. A long press resets. From GRUB, a long press returns to fastboot.</p>
-    <p>The image locks the root password and does not create a desktop user. SSH accepts the public key the builder installed for root. Over USB the tablet is <code>172.16.42.1</code>. The hostname is <code>lapis</code>. Add your own user after that login.</p>
-    <p>Android’s boot image is still on slot B. Select it from fastboot with <code>fastboot set_active b</code>, and come back with <code>fastboot set_active a</code>. Each switch clears the successful flag.</p>
-    <p class="note">Do not switch slots from Linux. <code>qbootctl -s</code> moves the active flag without the partition type GUIDs. The bootloader then refuses every boot and the tablet stays in fastboot until the partition table is repaired over EDL.</p>
+        <h2 id="first-boot">First boot</h2>
+        <p>Wait until the Silicium menu is visible and Internal Storage is highlighted. A short press of the power button is Enter and continues the boot. A long press resets. From the GRUB menu, a long press returns to fastboot. The menu boots Linux after 15 seconds.</p>
+        <p>Leave the GRUB selection on Linux. An Android entry in that menu does not boot ZUI. Android is selected from fastboot, by activating the B slot.</p>
+        <p>The image locks the root password and does not create a desktop account. GNOME runs its initial setup and creates that account. SSH accepts the public key the builder installed for root, and password login for root is disabled. Over USB the tablet is <code>172.16.42.1</code>. Give the computer an address in <code>172.16.42.0/24</code>, then connect with <code>ssh root@172.16.42.1</code>. The hostname is <code>lapis</code>.</p>
+        <p>The kernel command line shipped in the current image is:</p>
+        <pre data-label="cmdline"><code>root=LABEL=eos-lapis rw rootwait console=tty0 quiet splash plymouth.force-scale=1</code></pre>
+        <p>On first boot, systemd grows the root filesystem until it fills the <code>arch</code> partition.</p>
+
+        <h2 id="slots">Select Linux or Android</h2>
+        <div class="callout danger">
+          <p>Change the active slot from fastboot. <code>fastboot set_active a</code> selects Linux. <code>fastboot set_active b</code> selects Android. Each change clears the successful-boot flag.</p>
+          <p>From Linux, <code>lapis-slot status</code> reads the slot. <code>lapis-slot mark-successful</code> records success for the slot that is already running. It does not change which slot is active. <code>mark-boot-successful.service</code> runs that command after boot.</p>
+          <p><code>qbootctl -s</code> updates the active flag and leaves the partition type GUIDs unchanged. This bootloader then refuses every boot and remains in fastboot until the partition table is repaired over EDL.</p>
+        </div>
+      </article>
+    </div>
   </main>
-  <footer>
-    <span>lapis · Lenovo Yoga Tab Plus</span>
-    <span><a href="hardware.html">Hardware</a></span>
+  <footer class="footer">
+    <span>Lapis · Lenovo Yoga Tab Plus · TB520FU</span>
+    <span><a href="hardware.html">Hardware</a> · <a href="software.html">Software</a></span>
   </footer>
   <script src="js/site.js"></script>
 </body>

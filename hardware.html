@@ -3,16 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hardware — lapis</title>
-  <meta name="description" content="Boot path, partition map, and device status for the Lenovo Yoga Tab Plus Linux port.">
-  <meta name="theme-color" content="#12110f">
+  <title>Hardware · Lapis</title>
+  <meta name="description" content="Platform, boot chain, partition map, and device status for the Lenovo Yoga Tab Plus Linux port.">
+  <meta name="theme-color" content="#0c0e13">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
   <script>
     try {
       var saved = localStorage.getItem("lapis-theme");
       var theme = saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
       document.documentElement.dataset.theme = theme;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = theme === "light" ? "#f6f5f2" : "#0c0e13";
     } catch (error) {
       document.documentElement.dataset.theme = "dark";
     }
@@ -20,127 +25,154 @@
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
-  <header class="bar">
-    <a class="mark" href="index.html">lapis</a>
-    <div class="bar-tools">
-      <nav>
-        <a href="guide.html">Install</a>
+  <header class="header">
+    <a class="wordmark" href="index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#2f5fe0"/><path d="M8 23.5 16 7l8 16.5H8z" fill="#9ebcff"/><path d="M16 7 24 23.5h-8L16 7z" fill="#f4f7ff"/></svg>
+      Lapis
+    </a>
+    <div class="header-tools">
+      <nav class="nav" id="site-nav">
+        <a href="guide.html">Installation</a>
         <a href="hardware.html" aria-current="page">Hardware</a>
+        <a href="software.html">Software</a>
+        <a href="kshim.html">kShim</a>
         <a href="https://github.com/Lenovo-Yoga-Tab-Plus/linux-lapis">Kernel</a>
         <a href="https://github.com/Lenovo-Yoga-Tab-Plus/lapis-pkgs">Packages</a>
       </nav>
-      <button class="theme" id="theme-toggle" type="button" aria-pressed="true">
-        <svg class="icon when-dark" aria-hidden="true"><use href="icons.svg#sun"></use></svg>
-        <svg class="icon when-light" aria-hidden="true"><use href="icons.svg#moon"></use></svg>
+      <button class="theme" id="theme-toggle" type="button" aria-pressed="true" aria-label="Switch color theme">
         <span class="when-dark">Light</span>
         <span class="when-light">Dark</span>
       </button>
+      <button class="menu" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
   </header>
-  <main id="content">
-    <p class="kicker">TB520FU · codename lapis</p>
-    <h1>What the port actually boots.</h1>
-    <p class="lede">Silicium starts from slot A. GRUB loads the kernel and the board device tree from the boot filesystem. The root is an ext4 volume labeled <code>eos-lapis</code>. There is no initramfs. Slot B keeps the Android boot image.</p>
+  <main class="page" id="content">
+    <p class="eyebrow">Hardware reference · TB520FU</p>
+    <h1 class="page-title">The board, the boot chain, and what is supported.</h1>
+    <p class="summary">Lapis targets the Lenovo Yoga Tab Plus, codename lapis, model TB520FU. The SoC is the Wi-Fi Snapdragon 8 Gen 3. The device tree is <code>sm8650-lenovo-tb520fu</code>. Silicium starts from the A slot, GRUB loads the kernel and initramfs from the volume labeled <code>boot</code>, and the root filesystem is labeled <code>eos-lapis</code>.</p>
 
-    <h2>Boot path</h2>
-    <ol>
-      <li>The bootloader on <code>boot_a</code> is a Mu-Silicium RELEASE image. <code>dtbo_a</code> is erased so the Android overlay is not applied. <code>vbmeta_a</code> is the stock image with verity and verification disabled.</li>
-      <li>Silicium reads the EFI system partition on <code>pstoredump</code>. That volume is FAT16 with 4096-byte sectors. GRUB is <code>EFI/BOOT/BOOTAA64.EFI</code>.</li>
-      <li>GRUB loads <code>/Image</code> and <code>/dtbs/qcom/sm8650-lenovo-tb520fu.dtb</code> from <code>lenovocust</code>, the ext4 filesystem labeled <code>boot</code>.</li>
-      <li>The kernel command line from the current image builder is <code>root=LABEL=eos-lapis rw rootwait console=tty0 quiet splash</code>.</li>
-    </ol>
-    <p><code>pstoredump</code> and <code>lenovocust</code> are shared by both slots. The Linux images replace whatever those two partitions held. <code>boot_b</code>, <code>dtbo_b</code>, and the signed <code>vbmeta_b</code> stay as Android left them.</p>
-    <p><code>fastboot set_active b</code> selects Android and <code>fastboot set_active a</code> selects Linux. Each switch clears the successful flag, and after a Linux boot the image marks the booted slot successful. Slots are not switched from Linux. <code>qbootctl -s</code> moves the active flag without the partition type GUIDs, and the bootloader then refuses every boot and stays in fastboot.</p>
+    <section class="section">
+      <div class="section-intro">
+        <h2>Platform</h2>
+        <p>Memory and storage figures are from the bring-up unit. The display, wireless, audio, and camera parts are board-level components of the TB520FU.</p>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Item</th><th>Implementation</th></tr></thead>
+          <tbody>
+            <tr><td>System on chip</td><td>Qualcomm SM8650P / APQ8650, Adreno 750. Compatible string <code>lenovo,tb520fu</code>, <code>qcom,sm8650</code>.</td></tr>
+            <tr><td>Memory</td><td>16 GB LPDDR5X on the bring-up tablet.</td></tr>
+            <tr><td>Storage</td><td>256 GB UFS 4.0. Logical and physical sector size 4096 bytes.</td></tr>
+            <tr><td>Display</td><td>Tianma NT36532, 2944 × 1840, dual DSI, DSC, refresh rates up to 144 Hz. Backlight is a pair of Kinetic KTZ8866 controllers.</td></tr>
+            <tr><td>Touch and pen</td><td>Novatek NT36532 controller over SPI. The pen driver is <code>lenovo_tb520fu_pen</code>.</td></tr>
+            <tr><td>Keyboard cover</td><td>Pogo keyboard and clickpad. The hall sensor reports <code>SW_LID</code> and blanks the panel. Closing the cover does not suspend.</td></tr>
+            <tr><td>Wireless</td><td>WCN7850. Wi-Fi 7 via ath12k, Bluetooth via hci_qca. Factory addresses are stored in persist.</td></tr>
+            <tr><td>USB</td><td>USB-C, USB Power Delivery, dual data role. Gadget networking uses <code>usb0</code> at <code>172.16.42.1/24</code>.</td></tr>
+            <tr><td>Audio</td><td>Six AW88461 smart amplifiers. Card, UCM, and topology name: <code>Lenovo-TB520FU</code>. Internal microphones are AMIC1 and AMIC4 on the WCD9395.</td></tr>
+            <tr><td>Cameras</td><td>Rear GalaxyCore GC13A0. Front GalaxyCore GC13A2. Both are exposed through libcamera.</td></tr>
+            <tr><td>Fingerprint</td><td>Goodix sensor in the power button. Match and storage stay inside the TEE. Integrated with fprintd and GNOME. Beta.</td></tr>
+            <tr><td>Sensors</td><td>Ambient light, accelerometer, proximity, and compass, through iio-sensor-proxy and the on-device sensor processor.</td></tr>
+            <tr><td>Suspend</td><td>s2idle. The power button is the wake source.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-    <h2>Partitions the flasher writes</h2>
-    <table>
-      <thead>
-        <tr><th>Image</th><th>Partition</th><th>Role</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><code>silicium.img</code></td><td><code>boot_a</code></td><td>UEFI, 96 MB slot</td></tr>
-        <tr><td><code>endeavouros_esp.raw</code></td><td><code>pstoredump</code></td><td>128 MB EFI system partition</td></tr>
-        <tr><td><code>endeavouros_boot.raw</code></td><td><code>lenovocust</code></td><td>Kernel, device tree, GRUB config</td></tr>
-        <tr><td><code>endeavouros_rootfs.raw</code></td><td><code>arch</code></td><td>EndeavourOS root, label eos-lapis</td></tr>
-      </tbody>
-    </table>
-    <p><code>flash.sh</code> writes those four partitions and leaves slot B and userdata alone. The install guide also erases <code>dtbo_a</code> and writes the disabled-verity flags to <code>vbmeta_a</code>. Those two are not in <code>flash.sh</code>.</p>
+    <section class="section">
+      <div class="section-intro">
+        <h2>Boot chain</h2>
+        <p><code>pstoredump</code> and <code>linuxboot</code> belong to the Linux boot path and are shared across slot changes. Flashing them replaces that path. The Android boot image on <code>boot_b</code> is independent of those two volumes.</p>
+      </div>
+      <ol class="stages">
+        <li>
+          <b>01</b>
+          <div>
+            <strong>Silicium on boot_a</strong>
+            <p>The A-slot bootloader image is a Mu-Silicium RELEASE build, 96 MB. <code>dtbo_a</code> is erased so Android’s device-tree overlay is not merged in. <code>vbmeta_a</code> is a copy of the signed stock vbmeta written with verity and verification disabled.</p>
+          </div>
+        </li>
+        <li>
+          <b>02</b>
+          <div>
+            <strong>GRUB on pstoredump</strong>
+            <p>The EFI system partition is FAT16 with 4096-byte sectors and the volume label <code>EOSLAPIS</code>. Silicium loads <code>\EFI\BOOT\BOOTAA64.EFI</code>. The menu timeout is 15 seconds, and the default entry is Linux.</p>
+          </div>
+        </li>
+        <li>
+          <b>03</b>
+          <div>
+            <strong>Kernel on linuxboot</strong>
+            <p>GRUB searches for the ext4 label <code>boot</code>. That filesystem is the 1 GiB <code>linuxboot</code> partition. From it, GRUB loads <code>/Image</code>, <code>/initramfs.img</code>, and <code>/dtbs/qcom/sm8650-lenovo-tb520fu.dtb</code>. The stock <code>lenovocust</code> volume remains on disk at 300 MiB. On the bring-up tablet its label is <code>bootold</code>, so the search does not select it.</p>
+          </div>
+        </li>
+        <li>
+          <b>04</b>
+          <div>
+            <strong>Root on arch</strong>
+            <p>Dracut mounts the root named on the command line. The current command line is <code>root=LABEL=eos-lapis rw rootwait console=tty0 quiet splash plymouth.force-scale=1</code>. <code>/etc/fstab</code> mounts that filesystem with <code>x-systemd.growfs</code>, so the first boot expands it to the partition.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="callout danger">
+        <p><code>fastboot set_active a</code> selects the Linux slot. <code>fastboot set_active b</code> selects the Android slot. Each call clears the successful-boot flag. The active slot is not changed from Linux. <code>qbootctl -s</code> writes the flag without the partition type GUIDs, and this bootloader then stays in fastboot.</p>
+      </div>
+    </section>
 
-    <h2>Devices</h2>
-    <div class="grid">
-      <article class="card">
-        <svg class="icon" aria-hidden="true"><use href="icons.svg#cpu"></use></svg>
-        <strong>SM8650P</strong>
-        <p>Snapdragon 8 Gen 3. The device tree is <code>sm8650-lenovo-tb520fu</code>.</p>
-      </article>
-      <article class="card">
-        <svg class="icon" aria-hidden="true"><use href="icons.svg#display"></use></svg>
-        <strong>Tianma NT36532</strong>
-        <p>Dual-DSI, 2944×1840. Touch and the pen are on the same panel.</p>
-      </article>
-      <article class="card">
-        <svg class="icon" aria-hidden="true"><use href="icons.svg#wifi"></use></svg>
-        <strong>WCN7850</strong>
-        <p>Wi-Fi and Bluetooth. The factory addresses come from persist.</p>
-      </article>
-      <article class="card">
-        <svg class="icon" aria-hidden="true"><use href="icons.svg#camera"></use></svg>
-        <strong>Cameras</strong>
-        <p>Rear GC13A0. Front GC13A2.</p>
-      </article>
-      <article class="card">
-        <svg class="icon" aria-hidden="true"><use href="icons.svg#speaker"></use></svg>
-        <strong>Lenovo-TB520FU</strong>
-        <p>Six AW88461 amplifiers. The card name, UCM, and topology stay <code>Lenovo-TB520FU</code>.</p>
-      </article>
-      <article class="card">
-        <svg class="icon" aria-hidden="true"><use href="icons.svg#pen"></use></svg>
-        <strong>Pen and folio</strong>
-        <p>The pen module is <code>lenovo_tb520fu_pen</code>. Closing the folio blanks the screen.</p>
-      </article>
-      <article class="card">
-        <svg class="icon" aria-hidden="true"><use href="icons.svg#fingerprint"></use></svg>
-        <strong>Fingerprint</strong>
-        <p>Goodix reader on the power button, matched inside the TEE. Enroll it in GNOME Settings → Users. Beta.</p>
-      </article>
-    </div>
+    <section class="section">
+      <div class="section-intro">
+        <h2>Images and partitions</h2>
+        <p><code>flash.sh</code> writes the four images below and reboots. It does not modify vbmeta, dtbo, userdata, or the B slot. The installation guide adds the <code>dtbo_a</code> erase and the <code>vbmeta_a</code> flag update before that reboot.</p>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Image</th><th>Partition</th><th>Size</th><th>Contents</th></tr></thead>
+          <tbody>
+            <tr><td><code>silicium.img</code></td><td><code>boot_a</code></td><td>96 MB</td><td>Mu-Silicium UEFI</td></tr>
+            <tr><td><code>endeavouros_esp.raw</code></td><td><code>pstoredump</code></td><td>128 MB</td><td>FAT16 EFI system partition, GRUB as <code>BOOTAA64.EFI</code></td></tr>
+            <tr><td><code>endeavouros_boot.raw</code></td><td><code>linuxboot</code></td><td>1 GiB</td><td>Kernel, Dracut initramfs, device tree. Filesystem label <code>boot</code></td></tr>
+            <tr><td><code>endeavouros_rootfs.raw</code></td><td><code>arch</code></td><td>Partition is 100 GB</td><td>EndeavourOS root, label <code>eos-lapis</code>. The file is the installed tree plus spare room. systemd grows it on first boot.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-    <h2>Status</h2>
-    <div class="summary" role="status"><strong>19 of 20</strong> devices working <span class="pill beta">1 in beta</span></div>
-<div class="status-grid">
-  <section class="status-group"><h3>Display & input</h3><ul>
-    <li><span>Panel</span><span class="pill ok">Working</span></li>
-    <li><span>Touch</span><span class="pill ok">Working</span></li>
-    <li><span>Pen</span><span class="pill ok">Working</span></li>
-    <li><span>Folio</span><span class="pill ok">Working</span></li>
-    <li><span>Keyboard</span><span class="pill ok">Working</span></li>
-    <li><span>Clickpad</span><span class="pill ok">Working</span></li>
-    <li><span>Fingerprint</span><span class="pill beta">Beta</span></li>
-  </ul></section>
-  <section class="status-group"><h3>Connectivity</h3><ul>
-    <li><span>Wi-Fi</span><span class="pill ok">Working</span></li>
-    <li><span>Bluetooth</span><span class="pill ok">Working</span></li>
-    <li><span>USB network</span><span class="pill ok">Working</span></li>
-  </ul></section>
-  <section class="status-group"><h3>Camera & audio</h3><ul>
-    <li><span>Rear camera</span><span class="pill ok">Working</span></li>
-    <li><span>Front camera</span><span class="pill ok">Working</span></li>
-    <li><span>Speakers</span><span class="pill ok">Working</span></li>
-    <li><span>Internal microphones</span><span class="pill ok">Working</span></li>
-    <li><span>Headset microphone</span><span class="pill ok">Working</span></li>
-  </ul></section>
-  <section class="status-group"><h3>Sensors & power</h3><ul>
-    <li><span>Light sensor</span><span class="pill ok">Working</span></li>
-    <li><span>Orientation</span><span class="pill ok">Working</span></li>
-    <li><span>Proximity</span><span class="pill ok">Working</span></li>
-    <li><span>Compass</span><span class="pill ok">Working</span></li>
-    <li><span>Suspend</span><span class="pill ok">Working</span></li>
-  </ul></section>
-</div>
+    <section class="section">
+      <div class="section-intro">
+        <h2>Support matrix</h2>
+        <p>Nineteen of the twenty tracked devices are working in the desktop session. Fingerprint enrollment and verification are integrated and remain beta.</p>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Group</th><th>Device</th><th>State</th></tr></thead>
+          <tbody>
+            <tr><td class="group" rowspan="7">Display and input</td><td>Panel</td><td><span class="state ok">Working</span></td></tr>
+            <tr><td>Touch</td><td><span class="state ok">Working</span></td></tr>
+            <tr><td>Pen</td><td><span class="state ok">Working</span></td></tr>
+            <tr><td>Folio cover</td><td><span class="state ok">Working</span></td></tr>
+            <tr><td>Keyboard</td><td><span class="state ok">Working</span></td></tr>
+            <tr><td>Clickpad</td><td><span class="state ok">Working</span></td></tr>
+            <tr><td>Fingerprint</td><td><span class="state beta">Beta</span></td></tr>
+            <tr><td class="group" rowspan="3">Connectivity</td><td>Wi-Fi</td><td><span class="state ok">Working</span></td></tr>
+            <tr><td>Bluetooth</td><td><span class="state ok">Working</span></td></tr>
+            <tr><td>USB network</td><td><span class="state ok">Working</span></td></tr>
+            <tr><td class="group" rowspan="5">Camera and audio</td><td>Rear camera</td><td><span class="state ok">Working</span></td></tr>
+            <tr><td>Front camera</td><td><span class="state ok">Working</span></td></tr>
+            <tr><td>Speakers</td><td><span class="state ok">Working</span></td></tr>
+            <tr><td>Internal microphones</td><td><span class="state ok">Working</span></td></tr>
+            <tr><td>Headset microphone</td><td><span class="state ok">Working</span></td></tr>
+            <tr><td class="group" rowspan="5">Sensors and power</td><td>Light sensor</td><td><span class="state ok">Working</span></td></tr>
+            <tr><td>Orientation</td><td><span class="state ok">Working</span></td></tr>
+            <tr><td>Proximity</td><td><span class="state ok">Working</span></td></tr>
+            <tr><td>Compass</td><td><span class="state ok">Working</span></td></tr>
+            <tr><td>Suspend</td><td><span class="state ok">Working</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
   </main>
-  <footer>
-    <span>lapis · Lenovo Yoga Tab Plus</span>
-    <span><a href="guide.html">Install guide</a></span>
+  <footer class="footer">
+    <span>Lapis · Lenovo Yoga Tab Plus · TB520FU</span>
+    <span><a href="guide.html">Installation</a> · <a href="software.html">Software</a></span>
   </footer>
   <script src="js/site.js"></script>
 </body>
