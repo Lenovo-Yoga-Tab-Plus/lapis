@@ -121,6 +121,13 @@ fastboot --disable-verity --disable-verification flash vbmeta_a vbmeta_stock.img
 fastboot set_active a</code></pre>
     <p>That switch clears the successful flag. The image marks slot A successful after the first Linux boot.</p>
 
+    <h2 id="fingerprint">Fingerprint</h2>
+    <p>The <code>lapis-fingerprint</code> package comes with <code>lapis-metapkg</code>. It runs the Goodix trusted app through <code>lapis-qtee.service</code> and gives <code>fprintd</code> a patched <code>libfprint</code>. The fingerprint is stored in the secure world, not on disk.</p>
+    <p>After you create your user, open GNOME Settings, then System, Users, Fingerprint Login. Touch the power-button sensor about 20 times, lifting between touches. From a terminal:</p>
+    <pre><code>fprintd-enroll
+fprintd-verify</code></pre>
+    <p>This is a beta. The login screen and lock screen use <code>pam_fprintd</code>, so keep your password as the fallback.</p>
+
     <h2 id="first-boot">First boot</h2>
     <p>Wait until the Silicium menu is on screen and Internal Storage is highlighted. A short press of the power button is Enter and continues the boot. A long press resets. From GRUB, a long press returns to fastboot.</p>
     <p>The image locks the root password and does not create a desktop user. SSH accepts the public key the builder installed for root. Over USB the tablet is <code>172.16.42.1</code>. The hostname is <code>lapis</code>. Add your own user after that login.</p>
