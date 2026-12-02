@@ -72,24 +72,6 @@
           <div><dt>Root filesystem</dt><dd>ext4 · fedora-lapis or eos-lapis</dd></div>
         </dl>
       </aside>
-      <div class="gallery" aria-label="Yoga Tab Plus, keyboard, and pen">
-        <figure class="wide">
-          <img src="images/tablet-keyboard.jpg" alt="Overhead view of the Yoga Tab Plus on its keyboard, with the pen attached along the top edge." width="650" height="400">
-          <figcaption>Keyboard pack, with the pen on the top edge. Photo: Lenovo.</figcaption>
-        </figure>
-        <figure class="light">
-          <img src="images/tablet-front.jpg" alt="Front of the Yoga Tab Plus, a 12.7-inch 2944 by 1840 display." width="585" height="585">
-          <figcaption>12.7-inch panel, 2944 × 1840. Photo: Lenovo.</figcaption>
-        </figure>
-        <figure class="light">
-          <img src="images/tablet-back.jpg" alt="Diagram of the Yoga Tab Plus showing the cameras, fingerprint power button, USB-C port, speakers, and pogo pins." width="585" height="585">
-          <figcaption>Cameras, fingerprint button, USB-C, speakers, and pogo pins. Photo: Lenovo.</figcaption>
-        </figure>
-        <figure class="pen wide">
-          <img src="images/tablet-pen.jpg" alt="A hand using the Lenovo Tab Pen Pro on the Yoga Tab Plus screen." width="1280" height="700">
-          <figcaption>Tab Pen Pro. Photo: Lenovo.</figcaption>
-        </figure>
-      </div>
     </section>
 
     <section class="section" id="specifications">
@@ -168,14 +150,31 @@
       </div>
       <div class="layout-2">
         <article class="entry">
-          <h3>Display, touch, and pen</h3>
-          <p>The Tianma panel runs at its native 2944 × 1840 resolution under the mainline KMS driver. Touch and the Lenovo pen are on that panel. Closing the keyboard folio blanks the screen. The cover does not suspend the tablet.</p>
-          <p class="meta">panel-novatek-nt36532 · lenovo_tb520fu_pen</p>
+          <h3>Display and touch</h3>
+          <p>The Tianma panel runs at its native 2944 × 1840 resolution under the mainline KMS driver. Touch is on that panel.</p>
+          <p class="meta">panel-novatek-nt36532</p>
+          <figure class="shot">
+            <img src="images/tablet-front.jpg" alt="Front of the Yoga Tab Plus, a 12.7-inch 2944 by 1840 display." width="585" height="585">
+            <figcaption>12.7-inch panel. Photo: Lenovo.</figcaption>
+          </figure>
+        </article>
+        <article class="entry">
+          <h3>Pen</h3>
+          <p>The Lenovo pen is on the same panel. The driver is <code>lenovo_tb520fu_pen</code>.</p>
+          <p class="meta">lenovo_tb520fu_pen</p>
+          <figure class="shot">
+            <img src="images/tablet-pen.jpg" alt="A hand using the Lenovo Tab Pen Pro on the Yoga Tab Plus screen." width="1280" height="700">
+            <figcaption>Tab Pen Pro. Photo: Lenovo.</figcaption>
+          </figure>
         </article>
         <article class="entry">
           <h3>Keyboard and clickpad</h3>
-          <p>The pogo cover supplies a keyboard and a clickpad while it is attached. The folio hall sensor is reported as a lid switch and is used to blank the panel.</p>
+          <p>The pogo cover supplies a keyboard and a clickpad while it is attached. The folio hall sensor is reported as a lid switch and is used to blank the panel. Closing the cover does not suspend the tablet.</p>
           <p class="meta">gpio-keys · SW_LID</p>
+          <figure class="shot">
+            <img src="images/tablet-keyboard.jpg" alt="Overhead view of the Yoga Tab Plus on its keyboard, with the pen attached along the top edge." width="650" height="400">
+            <figcaption>Keyboard pack. Photo: Lenovo.</figcaption>
+          </figure>
         </article>
         <article class="entry">
           <h3>Wi-Fi and Bluetooth</h3>
@@ -196,6 +195,10 @@
           <h3>Cameras</h3>
           <p>The rear GC13A0 and the front GC13A2 stream through libcamera and PipeWire. The rear image is upright in landscape.</p>
           <p class="meta">GC13A0 · GC13A2</p>
+          <figure class="shot">
+            <img src="images/tablet-back.jpg" alt="Diagram of the Yoga Tab Plus showing the cameras, fingerprint power button, USB-C port, speakers, and pogo pins." width="585" height="585">
+            <figcaption>Rear cameras, with the ports on the same edge. Photo: Lenovo.</figcaption>
+          </figure>
         </article>
         <article class="entry">
           <h3>Sensors and suspend</h3>
