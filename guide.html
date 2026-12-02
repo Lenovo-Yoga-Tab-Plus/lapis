@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Installation · Lapis</title>
-  <meta name="description" content="Unlock the Yoga Tab Plus, create the arch and linuxboot partitions, and install EndeavourOS on the A slot.">
+  <meta name="description" content="Install Fedora or EndeavourOS on the Yoga Tab Plus, either on userdata or on a Linux partition you name.">
   <meta name="theme-color" content="#0c0e13">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,15 +48,16 @@
   </header>
   <main class="page" id="content">
     <p class="eyebrow">Installation</p>
-    <h1 class="page-title">Install EndeavourOS on the A slot.</h1>
-    <p class="summary">The procedure unlocks the bootloader, reserves space on userdata for a root partition named <code>arch</code> and a 1 GiB boot partition named <code>linuxboot</code>, then writes the Linux firmware to the A slot. The Android boot image on <code>boot_b</code> is not overwritten.</p>
+    <h1 class="page-title">Install Linux on the A slot.</h1>
+    <p class="summary">Unlock the bootloader, then choose one layout. Single boot writes the Linux root image to <code>userdata</code> and does not carve a new root partition. Multiboot keeps Android data and adds a Linux partition. You choose that partition’s name. The Android boot image on <code>boot_b</code> is not overwritten.</p>
     <div class="doc">
       <aside class="toc">
         <p>Contents</p>
         <a href="#prepare">Preparation</a>
         <a href="#unlock">Unlock</a>
-        <a href="#root">Root partition</a>
-        <a href="#bootpart">Boot partition</a>
+        <a href="#choose">Choose a layout</a>
+        <a href="#single">Single boot</a>
+        <a href="#multiboot">Multiboot</a>
         <a href="#flash">Flashing</a>
         <a href="#fingerprint">Fingerprint</a>
         <a href="#first-boot">First boot</a>
@@ -66,8 +67,8 @@
         <h2 id="prepare">Preparation</h2>
         <div class="callout caution">
           <p>Unlocking the bootloader erases Android’s data partition. Copy personal files off the tablet before you begin.</p>
-          <p>This site does not distribute <code>sn.img</code>, a TWRP recovery, or a prebuilt EndeavourOS archive. <a href="unlock-bootloader.py">unlock-bootloader.py</a> builds the unlock image on your computer. The system archive comes from the image builder described on the <a href="software.html">software page</a>.</p>
-          <p>Do not flash <code>boot_b</code>, <code>userdata</code>, <code>vbmeta_b</code>, <code>dtbo_b</code>, <code>xbl</code>, <code>abl</code>, <code>persist</code>, <code>fsg</code>, <code>modemst1</code>, or <code>modemst2</code> with this installer. The <a href="kshim.html">kShim menu</a> is a separate image, built from a saved copy of stock <code>boot_b</code>, and it is the only <code>boot_b</code> write described on this site.</p>
+          <p>This site does not distribute <code>sn.img</code> or a TWRP recovery. <a href="unlock-bootloader.py">unlock-bootloader.py</a> builds the unlock image on your computer. The system archives are on the <a href="software.html">software page</a>.</p>
+          <p>Do not flash <code>boot_b</code>, <code>vbmeta_b</code>, <code>dtbo_b</code>, <code>xbl</code>, <code>abl</code>, <code>persist</code>, <code>fsg</code>, <code>modemst1</code>, or <code>modemst2</code>. Single boot is the only path that writes <code>userdata</code>. The <a href="kshim.html">kShim menu</a> is a separate image, built from a saved copy of stock <code>boot_b</code>, and it is the only <code>boot_b</code> write described on this site.</p>
           <p>The UFS logical sector size is 4096 bytes, and <code>sgdisk</code> counts in those sectors. The worked example later on this page belongs to one disk. Read the start and end from the tablet you are partitioning.</p>
         </div>
 
@@ -90,12 +91,34 @@ fastboot flashing unlock</code></pre>
             <p>Confirm the prompt on the tablet with the volume keys and the power button. If this bootloader rejects <code>flashing unlock</code>, use <code>fastboot oem unlock-go</code>.</p>
           </li>
           <li>
-            <p>Allow ZUI to boot once so it can recreate userdata, then continue with the partition work.</p>
+            <p>Allow ZUI to boot once so it can recreate userdata, then choose a layout.</p>
           </li>
         </ol>
 
-        <h2 id="root">Create the root partition</h2>
-        <p>The root filesystem needs its own GPT entry, named <code>arch</code>, taken from the end of userdata. Android keeps the space that remains. The edit is made from a TWRP shell. TWRP’s toolbox does not include <code>sgdisk</code>, so confirm <code>sgdisk --version</code> before deleting anything.</p>
+        <h2 id="choose">Choose a layout</h2>
+        <div class="layout-2">
+          <article class="entry">
+            <h3>Single boot</h3>
+            <p>Linux replaces Android’s data. The root image is written to the existing <code>userdata</code> partition. The partition table is not edited, and no root partition is carved out of it.</p>
+            <p class="meta"><a href="#single">Single-boot steps</a></p>
+          </article>
+          <article class="entry">
+            <h3>Multiboot</h3>
+            <p>Android keeps a smaller data partition. A new Linux partition is cut from the end of userdata. Its fastboot name is the one you choose, and the root image is written there.</p>
+            <p class="meta"><a href="#multiboot">Multiboot steps</a></p>
+          </article>
+        </div>
+
+        <h2 id="single">Single boot</h2>
+        <p>Skip <code>sgdisk</code>. After unlock, <code>userdata</code> is Android’s data partition, and it is already large enough for the root image. Flashing that image replaces Android’s files. The partition keeps the name <code>userdata</code>. The kernel finds the system by the filesystem label inside the image, <code>fedora-lapis</code> or <code>eos-lapis</code>, not by the partition name.</p>
+        <p>The kernel, initramfs, and device tree are in the separate 1 GiB boot image, label <code>boot</code>. That image is written to <code>linuxboot</code>. If <code>fastboot getvar partition-type:linuxboot</code> already prints a type, do not create the partition again. If the name is missing, add only that 1 GiB volume with the boot-partition commands in the multiboot section, and do not carve a second root partition.</p>
+        <div class="callout caution">
+          <p>This path erases Android’s data. Copy files off the tablet first. Do not use it when you still want ZUI’s apps and files on the same disk.</p>
+        </div>
+
+        <h2 id="multiboot">Multiboot</h2>
+        <p>The root filesystem gets its own GPT entry, taken from the end of userdata. Android keeps the space that remains. Pick the fastboot name before you edit the table. Use a short lowercase name of your own, such as <code>linux</code>, <code>fedora</code>, or <code>eos</code>. Do not reuse <code>userdata</code>, <code>linuxboot</code>, <code>boot_a</code>, <code>boot_b</code>, <code>vbmeta</code>, <code>vbmeta_a</code>, <code>vbmeta_b</code>, <code>persist</code>, <code>xbl</code>, <code>abl</code>, <code>pstoredump</code>, or <code>lenovocust</code>. The rest of this section calls that name <code>LINUX_NAME</code>.</p>
+        <p>The edit is made from a TWRP shell. TWRP’s toolbox does not include <code>sgdisk</code>, so confirm <code>sgdisk --version</code> before deleting anything.</p>
         <ol class="steps">
           <li>
             <p>Boot TWRP. On this tablet the disk used for the edit is <code>/dev/sda</code>. If that node is absent, use <code>/dev/block/sda</code>. Back up the GPT, then record the start and end of partition 16, which is userdata.</p>
@@ -107,33 +130,33 @@ sgdisk -p /dev/sda</code></pre>
           <li>
             <p>Compute the cut in 4096-byte sectors. One hundred gibibytes is 26214400 sectors. The start of userdata does not move.</p>
             <pre data-label="sectors"><code>new_userdata_end = old_end - 26214400
-arch_start       = new_userdata_end + 1
-arch_end         = old_end</code></pre>
+linux_start      = new_userdata_end + 1
+linux_end        = old_end</code></pre>
             <p>Stop if the result falls outside the current userdata range, or if Android would be left with less than about 32 GiB.</p>
             <div class="callout">
-              <p>Worked example from the bring-up tablet only. userdata occupied sectors <code>5972392..60884986</code>. After the 100 GiB cut, userdata was <code>5972392:34670586</code> and <code>arch</code> was <code>34670587:60884986</code>.</p>
+              <p>Worked example from the bring-up tablet only. userdata occupied sectors <code>5972392..60884986</code>. After the 100 GiB cut, userdata was <code>5972392:34670586</code> and the Linux partition was <code>34670587:60884986</code>. The name on that disk is whatever you pass to <code>-c</code>.</p>
             </div>
           </li>
           <li>
-            <p>Rewrite partition 16 and create partition 17. Substitute the start, end, and range you calculated. Type code <code>8300</code> is a Linux filesystem.</p>
+            <p>Rewrite partition 16 and create partition 17. Substitute the start, end, range, and <code>LINUX_NAME</code>. Type code <code>8300</code> is a Linux filesystem.</p>
             <pre data-label="sgdisk"><code>sgdisk \
   -d 16 \
   -n 16:USERDATA_START:NEW_USERDATA_END -c 16:userdata \
-  -n 17:ARCH_START:ARCH_END -c 17:arch -t 17:8300 \
+  -n 17:LINUX_START:LINUX_END -c 17:LINUX_NAME -t 17:8300 \
   /dev/sda
 sgdisk -p /dev/sda
 blockdev --rereadpt /dev/sda</code></pre>
-            <p>Confirm that the <code>arch</code> node exists. The later flash writes a filesystem image over it, so do not format it here. Take a new GPT backup before the next edit. The backup from this step no longer matches the table.</p>
+            <p>Confirm that the new name is listed. The later flash writes a filesystem image over it, so do not format it here. Take a new GPT backup before the next edit. The backup from this step no longer matches the table.</p>
           </li>
         </ol>
 
-        <h2 id="bootpart">Create the boot partition</h2>
-        <p>The current boot image is 1 GiB. It contains the kernel, the device tree, and the Dracut initramfs. The stock <code>lenovocust</code> partition is 300 MiB, which is too small, and <code>flash.sh</code> writes <code>endeavouros_boot.raw</code> to a partition named <code>linuxboot</code>.</p>
-        <p>Take 1 GiB from the end of the userdata that remains after <code>arch</code> exists. Leave <code>arch</code> at its current sectors. One gibibyte is 262144 sectors of 4096 bytes.</p>
+        <h3>Create the boot partition</h3>
+        <p>The boot image is 1 GiB. It contains the kernel, the device tree, and the Dracut initramfs. The stock <code>lenovocust</code> partition is 300 MiB, which is too small. Both layouts write this image to a partition named <code>linuxboot</code>.</p>
+        <p>Take 1 GiB from the end of the userdata that remains after the Linux root partition exists. Leave that root partition at its current sectors. One gibibyte is 262144 sectors of 4096 bytes. A single-boot disk that does not already have <code>linuxboot</code> uses this cut as well, and does not create a second root partition.</p>
         <pre data-label="sectors"><code>new_userdata_end = userdata_end - 262144
 linuxboot_start  = new_userdata_end + 1
 linuxboot_end    = userdata_end</code></pre>
-        <p>Stop if the range leaves userdata, or if Android would keep less than about 32 GiB. Continuing the bring-up example, userdata was <code>5972392:34670586</code> after the root cut. The same arithmetic then gives userdata <code>5972392:34408442</code> and linuxboot <code>34408443:34670586</code>. <code>arch</code> remains <code>34670587:60884986</code>. Use your own disk’s numbers.</p>
+        <p>Stop if the range leaves userdata, or if Android would keep less than about 32 GiB. Continuing the bring-up example, userdata was <code>5972392:34670586</code> after the root cut. The same arithmetic then gives userdata <code>5972392:34408442</code> and linuxboot <code>34408443:34670586</code>. The Linux root partition remains <code>34670587:60884986</code>. Use your own disk’s numbers.</p>
         <pre data-label="sgdisk"><code>sgdisk -p /dev/sda
 sgdisk \
   -d 16 \
@@ -142,7 +165,7 @@ sgdisk \
   /dev/sda
 sgdisk -p /dev/sda
 blockdev --rereadpt /dev/sda</code></pre>
-        <p>Partition 18 was free on the bring-up disk. If <code>sgdisk -p</code> already lists 18, stop and choose the next free number. Do not delete partition 17. That entry is <code>arch</code>.</p>
+        <p>Partition 18 was free on the bring-up disk. If <code>sgdisk -p</code> already lists 18, stop and choose the next free number. Do not delete partition 17. That entry is the Linux root partition you named.</p>
         <div class="callout">
           <p>GRUB selects the filesystem labeled <code>boot</code>. The flashed image applies that label to <code>linuxboot</code>. If an earlier install left <code>lenovocust</code> labeled <code>boot</code>, rename the label before rebooting so GRUB opens the new volume.</p>
           <pre data-label="e2label"><code>blkid
@@ -151,12 +174,21 @@ e2label /dev/block/by-name/lenovocust bootold</code></pre>
         </div>
 
         <h2 id="flash">Flash the A slot</h2>
-        <p>The archive contains <code>silicium.img</code>, <code>endeavouros_esp.raw</code>, <code>endeavouros_boot.raw</code>, <code>endeavouros_rootfs.raw</code>, and <code>flash.sh</code>. <code>flash.sh</code> writes those four images and reboots. It does not erase <code>dtbo_a</code>, write <code>vbmeta_a</code>, or change the active slot. Use the command list so the two extra steps happen before the reboot.</p>
+        <p>Open the archive from the <a href="software.html">software page</a>. Fedora’s files are <code>fedora_esp.raw</code>, <code>fedora_boot.raw</code>, and <code>fedora_rootfs.raw</code>. EndeavourOS uses <code>endeavouros_esp.raw</code>, <code>endeavouros_boot.raw</code>, and <code>endeavouros_rootfs.raw</code>. Every archive also contains <code>silicium.img</code>. The <code>flash.sh</code> in these builds sends the root image to a partition named <code>arch</code>. Use the commands below instead.</p>
+        <p>Single boot writes the root image to <code>userdata</code>.</p>
         <pre data-label="fastboot"><code>fastboot devices
 fastboot flash boot_a silicium.img
-fastboot flash pstoredump endeavouros_esp.raw
-fastboot flash linuxboot endeavouros_boot.raw
-fastboot flash arch endeavouros_rootfs.raw
+fastboot flash pstoredump ESP_IMAGE
+fastboot flash linuxboot BOOT_IMAGE
+fastboot flash userdata ROOT_IMAGE
+fastboot erase dtbo_a
+fastboot --disable-verity --disable-verification flash vbmeta_a vbmeta_stock.img</code></pre>
+        <p>Multiboot writes the root image to <code>LINUX_NAME</code>, the name you set with <code>sgdisk -c</code>. It does not write <code>userdata</code>.</p>
+        <pre data-label="fastboot"><code>fastboot devices
+fastboot flash boot_a silicium.img
+fastboot flash pstoredump ESP_IMAGE
+fastboot flash linuxboot BOOT_IMAGE
+fastboot flash LINUX_NAME ROOT_IMAGE
 fastboot erase dtbo_a
 fastboot --disable-verity --disable-verification flash vbmeta_a vbmeta_stock.img</code></pre>
         <p><code>vbmeta_stock.img</code> is a copy of the signed stock vbmeta, the same bytes that remain on <code>vbmeta_b</code>. The disable flags apply only to <code>vbmeta_a</code>. <code>dtbo_b</code> stays. Write <code>linuxboot</code>. Do not write the boot image to <code>lenovocust</code>.</p>
@@ -175,10 +207,12 @@ fprintd-verify</code></pre>
         <h2 id="first-boot">First boot</h2>
         <p>Wait until the Silicium menu is visible and Internal Storage is highlighted. A short press of the power button is Enter and continues the boot. A long press resets. From the GRUB menu, a long press returns to fastboot. The menu boots Linux after 15 seconds.</p>
         <p>Leave the GRUB selection on Linux. An Android entry in that menu does not boot ZUI. Android is selected from fastboot, by activating the B slot.</p>
-        <p>The image locks the root password and does not create a desktop account. GNOME runs its initial setup and creates that account. SSH accepts the public key the builder installed for root, and password login for root is disabled. Over USB the tablet is <code>172.16.42.1</code>. Give the computer an address in <code>172.16.42.0/24</code>, then connect with <code>ssh root@172.16.42.1</code>. The hostname is <code>lapis</code>.</p>
-        <p>The kernel command line shipped in the current image is:</p>
+        <p>Neither image creates a desktop account. GNOME runs its initial setup and creates that account. Fedora’s root password is <code>root</code>. EndeavourOS locks the root password and accepts the builder’s SSH key only. Over USB the tablet is <code>172.16.42.1</code>. Give the computer an address in <code>172.16.42.0/24</code>, then connect with <code>ssh root@172.16.42.1</code>. The hostname is <code>lapis</code>.</p>
+        <p>EndeavourOS ships this kernel command line:</p>
         <pre data-label="cmdline"><code>root=LABEL=eos-lapis rw rootwait console=tty0 quiet splash plymouth.force-scale=1</code></pre>
-        <p>On first boot, systemd grows the root filesystem until it fills the <code>arch</code> partition.</p>
+        <p>Fedora ships this one:</p>
+        <pre data-label="cmdline"><code>root=LABEL=fedora-lapis rw rootwait boot=LABEL=boot console=tty0</code></pre>
+        <p>On first boot, systemd grows the root filesystem until it fills the partition that holds that label. That partition is <code>userdata</code> after a single boot, or <code>LINUX_NAME</code> after a multiboot install.</p>
 
         <h2 id="slots">Select Linux or Android</h2>
         <div class="callout danger">

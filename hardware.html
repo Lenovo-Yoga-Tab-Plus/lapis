@@ -49,7 +49,21 @@
   <main class="page" id="content">
     <p class="eyebrow">Hardware reference · TB520FU</p>
     <h1 class="page-title">The board, the boot chain, and what is supported.</h1>
-    <p class="summary">Lapis targets the Lenovo Yoga Tab Plus, codename lapis, model TB520FU. The SoC is the Wi-Fi Snapdragon 8 Gen 3. The device tree is <code>sm8650-lenovo-tb520fu</code>. Silicium starts from the A slot, GRUB loads the kernel and initramfs from the volume labeled <code>boot</code>, and the root filesystem is labeled <code>eos-lapis</code>.</p>
+    <p class="summary">Lapis targets the Lenovo Yoga Tab Plus, codename lapis, model TB520FU. The SoC is the Wi-Fi Snapdragon 8 Gen 3. The device tree is <code>sm8650-lenovo-tb520fu</code>. Silicium starts from the A slot, GRUB loads the kernel and initramfs from the volume labeled <code>boot</code>, and the root filesystem is labeled <code>fedora-lapis</code> or <code>eos-lapis</code>.</p>
+    <div class="gallery" aria-label="Yoga Tab Plus, keyboard, and pen">
+      <figure>
+        <img src="images/tablet-keyboard.jpg" alt="Overhead view of the Yoga Tab Plus on its keyboard, with the pen attached along the top edge." width="650" height="400">
+        <figcaption>Keyboard, clickpad, and pen. Photo: Lenovo.</figcaption>
+      </figure>
+      <figure class="light">
+        <img src="images/tablet-back.jpg" alt="Diagram of the Yoga Tab Plus showing the cameras, fingerprint power button, USB-C port, speakers, and pogo pins." width="585" height="585">
+        <figcaption>Cameras, ports, and the pogo connector. Photo: Lenovo.</figcaption>
+      </figure>
+      <figure class="pen wide">
+        <img src="images/tablet-pen.jpg" alt="A hand using the Lenovo Tab Pen Pro on the Yoga Tab Plus screen." width="1280" height="700">
+        <figcaption>Pen on the touch panel. Photo: Lenovo.</figcaption>
+      </figure>
+    </div>
 
     <section class="section">
       <div class="section-intro">
@@ -95,7 +109,7 @@
           <b>02</b>
           <div>
             <strong>GRUB on pstoredump</strong>
-            <p>The EFI system partition is FAT16 with 4096-byte sectors and the volume label <code>EOSLAPIS</code>. Silicium loads <code>\EFI\BOOT\BOOTAA64.EFI</code>. The menu timeout is 15 seconds, and the default entry is Linux.</p>
+            <p>The EFI system partition is FAT16 with 4096-byte sectors. Fedora’s volume label is <code>FEDORALAPIS</code>. EndeavourOS uses <code>EOSLAPIS</code>. Silicium loads <code>\EFI\BOOT\BOOTAA64.EFI</code>. The menu timeout is 15 seconds, and the default entry is Linux.</p>
           </div>
         </li>
         <li>
@@ -108,8 +122,8 @@
         <li>
           <b>04</b>
           <div>
-            <strong>Root on arch</strong>
-            <p>Dracut mounts the root named on the command line. The current command line is <code>root=LABEL=eos-lapis rw rootwait console=tty0 quiet splash plymouth.force-scale=1</code>. <code>/etc/fstab</code> mounts that filesystem with <code>x-systemd.growfs</code>, so the first boot expands it to the partition.</p>
+            <strong>Linux root</strong>
+            <p>Dracut mounts the filesystem label on the command line. EndeavourOS uses <code>root=LABEL=eos-lapis</code>. Fedora uses <code>root=LABEL=fedora-lapis</code>. The partition that holds that filesystem is <code>userdata</code> for a single boot, or the name you chose for multiboot. <code>/etc/fstab</code> mounts it with <code>x-systemd.growfs</code>, so the first boot expands it to the partition.</p>
           </div>
         </li>
       </ol>
@@ -121,16 +135,16 @@
     <section class="section">
       <div class="section-intro">
         <h2>Images and partitions</h2>
-        <p><code>flash.sh</code> writes the four images below and reboots. It does not modify vbmeta, dtbo, userdata, or the B slot. The installation guide adds the <code>dtbo_a</code> erase and the <code>vbmeta_a</code> flag update before that reboot.</p>
+        <p>The four images below are in every archive. Single boot sends the root image to <code>userdata</code>. Multiboot sends it to the partition name you chose. The installation guide adds the <code>dtbo_a</code> erase and the <code>vbmeta_a</code> flag update before the reboot.</p>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th>Image</th><th>Partition</th><th>Size</th><th>Contents</th></tr></thead>
           <tbody>
             <tr><td><code>silicium.img</code></td><td><code>boot_a</code></td><td>96 MB</td><td>Mu-Silicium UEFI</td></tr>
-            <tr><td><code>endeavouros_esp.raw</code></td><td><code>pstoredump</code></td><td>128 MB</td><td>FAT16 EFI system partition, GRUB as <code>BOOTAA64.EFI</code></td></tr>
-            <tr><td><code>endeavouros_boot.raw</code></td><td><code>linuxboot</code></td><td>1 GiB</td><td>Kernel, Dracut initramfs, device tree. Filesystem label <code>boot</code></td></tr>
-            <tr><td><code>endeavouros_rootfs.raw</code></td><td><code>arch</code></td><td>Partition is 100 GB</td><td>EndeavourOS root, label <code>eos-lapis</code>. The file is the installed tree plus spare room. systemd grows it on first boot.</td></tr>
+            <tr><td><code>*_esp.raw</code></td><td><code>pstoredump</code></td><td>128 MB</td><td>FAT16 EFI system partition, GRUB as <code>BOOTAA64.EFI</code></td></tr>
+            <tr><td><code>*_boot.raw</code></td><td><code>linuxboot</code></td><td>1 GiB</td><td>Kernel, Dracut initramfs, device tree. Filesystem label <code>boot</code></td></tr>
+            <tr><td><code>*_rootfs.raw</code></td><td><code>userdata</code> or your name</td><td>The existing partition</td><td>Fedora label <code>fedora-lapis</code>, or EndeavourOS label <code>eos-lapis</code>. systemd grows it on first boot.</td></tr>
           </tbody>
         </table>
       </div>

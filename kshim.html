@@ -80,7 +80,7 @@
 
         <h2 id="entries">Android and Linux</h2>
         <p>The bootloader still loads <code>init_boot_b</code>, <code>vendor_boot_b</code>, and <code>dtbo_b</code> before the menu runs. Choosing Android returns to the stock kernel with that tree. There is no slot switch and no extra reboot.</p>
-        <p>Choosing Linux starts the embedded Silicium image. Silicium continues through GRUB on <code>pstoredump</code> and the EndeavourOS root labeled <code>eos-lapis</code>, which is the same root the <a href="guide.html">installation guide</a> creates. The Linux command line in the lapis profile is:</p>
+        <p>Choosing Linux starts the embedded Silicium image. Silicium continues through GRUB on <code>pstoredump</code> and the root filesystem created by the <a href="guide.html">installation guide</a>. EndeavourOS is labeled <code>eos-lapis</code>. The Linux command line in the lapis profile is:</p>
         <pre data-label="cmdline"><code>root=LABEL=eos-lapis rw rootwait console=tty0 quiet splash plymouth.force-scale=1</code></pre>
         <p>kShim does not replace <code>fastboot set_active</code> as the way to change the active slot, and it does not use <code>qbootctl</code>. The A slot can still hold Silicium. The menu lives on the B slot so verified Android stays the signed boot image.</p>
 

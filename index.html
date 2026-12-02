@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lapis · Linux for the Lenovo Yoga Tab Plus</title>
-  <meta name="description" content="Lapis is a mainline Linux port of the Lenovo Yoga Tab Plus (TB520FU). EndeavourOS runs from the A slot. Android remains available on the B slot.">
+  <meta name="description" content="Lapis is a mainline Linux port of the Lenovo Yoga Tab Plus (TB520FU). Fedora and EndeavourOS boot from the A slot. Android remains available on the B slot.">
   <meta name="theme-color" content="#0c0e13">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,7 +52,7 @@
       <div>
         <p class="eyebrow">Lenovo Yoga Tab Plus · TB520FU</p>
         <h1>Linux for the Yoga Tab Plus.</h1>
-        <p class="summary">Lapis is a mainline Linux port of the Lenovo Yoga Tab Plus. The installed system is EndeavourOS. It boots from the tablet’s A slot, and the Android boot image remains on the B slot so either system can be selected from fastboot.</p>
+        <p class="summary">Lapis is a mainline Linux port of the Lenovo Yoga Tab Plus. Fedora and EndeavourOS boot from the tablet’s A slot. Android remains on the B slot, and either system can be selected from fastboot.</p>
         <p>The firmware path is Mu-Silicium UEFI, GRUB, and a Dracut initramfs. The kernel is published as linux-lapis. Firmware, audio, cameras, sensors, and the fingerprint reader are packaged in the lapis-pkgs repository. The bootloader unlock image is generated on your computer from the tablet’s fastboot serial.</p>
         <div class="actions">
           <a class="button" href="guide.html">Read the installation guide</a>
@@ -64,14 +64,32 @@
         <dl>
           <div><dt>Codename</dt><dd>lapis</dd></div>
           <div><dt>SoC</dt><dd>Snapdragon 8 Gen 3 · SM8650P</dd></div>
-          <div><dt>System</dt><dd>EndeavourOS · aarch64</dd></div>
+          <div><dt>System</dt><dd>Fedora or EndeavourOS · aarch64</dd></div>
           <div><dt>Kernel</dt><dd>linux-lapis</dd></div>
           <div><dt>Boot firmware</dt><dd>Mu-Silicium, GRUB, Dracut</dd></div>
           <div><dt>Linux slot</dt><dd>A · boot_a</dd></div>
           <div><dt>Android slot</dt><dd>B · boot_b</dd></div>
-          <div><dt>Root filesystem</dt><dd>ext4 · label eos-lapis</dd></div>
+          <div><dt>Root filesystem</dt><dd>ext4 · fedora-lapis or eos-lapis</dd></div>
         </dl>
       </aside>
+      <div class="gallery" aria-label="Yoga Tab Plus, keyboard, and pen">
+        <figure class="wide">
+          <img src="images/tablet-keyboard.jpg" alt="Overhead view of the Yoga Tab Plus on its keyboard, with the pen attached along the top edge." width="650" height="400">
+          <figcaption>Keyboard pack, with the pen on the top edge. Photo: Lenovo.</figcaption>
+        </figure>
+        <figure class="light">
+          <img src="images/tablet-front.jpg" alt="Front of the Yoga Tab Plus, a 12.7-inch 2944 by 1840 display." width="585" height="585">
+          <figcaption>12.7-inch panel, 2944 × 1840. Photo: Lenovo.</figcaption>
+        </figure>
+        <figure class="light">
+          <img src="images/tablet-back.jpg" alt="Diagram of the Yoga Tab Plus showing the cameras, fingerprint power button, USB-C port, speakers, and pogo pins." width="585" height="585">
+          <figcaption>Cameras, fingerprint button, USB-C, speakers, and pogo pins. Photo: Lenovo.</figcaption>
+        </figure>
+        <figure class="pen wide">
+          <img src="images/tablet-pen.jpg" alt="A hand using the Lenovo Tab Pen Pro on the Yoga Tab Plus screen." width="1280" height="700">
+          <figcaption>Tab Pen Pro. Photo: Lenovo.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="section" id="specifications">
@@ -115,7 +133,7 @@
           <b>pstoredump</b>
           <div>
             <strong>EFI system partition</strong>
-            <p>128 MB, FAT16, 4096-byte sectors, label <code>EOSLAPIS</code>. Silicium loads <code>EFI/BOOT/BOOTAA64.EFI</code>, which is GRUB. The menu waits 15 seconds.</p>
+            <p>128 MB, FAT16, 4096-byte sectors. Fedora’s label is <code>FEDORALAPIS</code> and EndeavourOS uses <code>EOSLAPIS</code>. Silicium loads <code>EFI/BOOT/BOOTAA64.EFI</code>, which is GRUB. The menu waits 15 seconds.</p>
           </div>
         </li>
         <li>
@@ -126,10 +144,10 @@
           </div>
         </li>
         <li>
-          <b>arch</b>
+          <b>root</b>
           <div>
-            <strong>EndeavourOS root</strong>
-            <p>An ext4 filesystem labeled <code>eos-lapis</code>, cut from userdata. The image file is smaller than the partition. On first boot, systemd grows the filesystem to fill it.</p>
+            <strong>Linux root</strong>
+            <p>Single boot writes the root image to <code>userdata</code> and leaves the partition table alone. Multiboot keeps Android data and adds a Linux partition. You choose that partition’s name. The kernel mounts the filesystem label, <code>fedora-lapis</code> or <code>eos-lapis</code>, and systemd grows the filesystem on first boot.</p>
           </div>
         </li>
         <li>
@@ -229,10 +247,22 @@
     <section class="section" id="software">
       <div class="section-intro">
         <h2>Images and source</h2>
-        <p>The image builder produces a GNOME archive or a Plasma archive. This site does not host the archive, a TWRP image, or a per-device <code>sn.img</code>. The unlock script on the installation page builds that file locally.</p>
+        <p>Current desktop archives are linked below. The unlock script on the installation page builds <code>sn.img</code> on your computer. This site does not host a TWRP image.</p>
       </div>
-      <div class="sources">
-        <a class="source" href="software.html"><strong>Software</strong><span>Image contents, the pacman repository, and the packages pulled in by lapis-metapkg.</span></a>
+      <div class="layout-2">
+        <article class="entry">
+          <h3>Fedora 45</h3>
+          <p>GNOME and Plasma images from 2 December 2026. The root label is <code>fedora-lapis</code>.</p>
+          <p class="meta"><a href="https://output.circle-artifacts.com/output/job/336a1c7f-5880-48fd-babc-dc672c861e68/artifacts/0/output/fedora-lapis-gnome-20261202.zip">GNOME</a> · <a href="https://output.circle-artifacts.com/output/job/336a1c7f-5880-48fd-babc-dc672c861e68/artifacts/0/output/fedora-lapis-plasma-20261202.zip">Plasma</a></p>
+        </article>
+        <article class="entry">
+          <h3>EndeavourOS</h3>
+          <p>GNOME and Plasma images from 1 December 2026. The root label is <code>eos-lapis</code>.</p>
+          <p class="meta"><a href="https://output.circle-artifacts.com/output/job/6243f9cd-dc9f-4c52-90ef-e5b8931bb0fa/artifacts/0/images/endeavouros-lapis-gnome-20261201.zip">GNOME</a> · <a href="https://output.circle-artifacts.com/output/job/6243f9cd-dc9f-4c52-90ef-e5b8931bb0fa/artifacts/0/images/endeavouros-lapis-plasma-20261201.zip">Plasma</a></p>
+        </article>
+      </div>
+      <div class="sources" style="margin-top:1.2rem">
+        <a class="source" href="software.html"><strong>Software</strong><span>Image contents, the package repository, and the packages pulled in by the device stack.</span></a>
         <a class="source" href="https://github.com/Lenovo-Yoga-Tab-Plus/linux-lapis"><strong>linux-lapis</strong><span>Kernel tree, lapis_defconfig, and the sm8650-lenovo-tb520fu device tree.</span></a>
         <a class="source" href="https://github.com/Lenovo-Yoga-Tab-Plus/lapis-pkgs"><strong>lapis-pkgs</strong><span>PKGBUILDs and the published repository used by the image.</span></a>
       </div>

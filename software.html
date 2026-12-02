@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Software · Lapis</title>
-  <meta name="description" content="EndeavourOS images, the lapis-pkgs repository, and the packages that support the Yoga Tab Plus.">
+  <meta name="description" content="Fedora and EndeavourOS images for the Yoga Tab Plus, and the packages that support the tablet.">
   <meta name="theme-color" content="#0c0e13">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,8 +48,37 @@
   </header>
   <main class="page" id="content">
     <p class="eyebrow">Software</p>
-    <h1 class="page-title">The image, the repository, and the device packages.</h1>
-    <p class="summary">The EndeavourOS image builder produces one archive for GNOME and one for Plasma. Both install <code>lapis-metapkg</code> from the lapis-pkgs repository, which pulls the kernel, firmware, and the userspace that the TB520FU needs. This site does not host the finished archive.</p>
+    <h1 class="page-title">Images, repositories, and the device packages.</h1>
+    <p class="summary">Fedora 45 and EndeavourOS each have a GNOME archive and a Plasma archive. Both desktops install the lapis device stack. Single boot writes the root image to <code>userdata</code>. Multiboot writes it to a partition whose name you choose.</p>
+
+    <section class="section">
+      <div class="section-intro">
+        <h2>Downloads</h2>
+        <p>These are the current CircleCI builds. The installation steps are on the <a href="guide.html">installation page</a>.</p>
+      </div>
+      <div class="layout-2">
+        <article class="entry">
+          <h3>Fedora 45 GNOME</h3>
+          <p>2 December 2026. Root label <code>fedora-lapis</code>. Files are <code>fedora_esp.raw</code>, <code>fedora_boot.raw</code>, and <code>fedora_rootfs.raw</code>.</p>
+          <p class="meta"><a href="https://output.circle-artifacts.com/output/job/336a1c7f-5880-48fd-babc-dc672c861e68/artifacts/0/output/fedora-lapis-gnome-20261202.zip">fedora-lapis-gnome-20261202.zip</a></p>
+        </article>
+        <article class="entry">
+          <h3>Fedora 45 Plasma</h3>
+          <p>2 December 2026. The same device stack as the GNOME image, with the Plasma session.</p>
+          <p class="meta"><a href="https://output.circle-artifacts.com/output/job/336a1c7f-5880-48fd-babc-dc672c861e68/artifacts/0/output/fedora-lapis-plasma-20261202.zip">fedora-lapis-plasma-20261202.zip</a></p>
+        </article>
+        <article class="entry">
+          <h3>EndeavourOS GNOME</h3>
+          <p>1 December 2026. Root label <code>eos-lapis</code>. Files are <code>endeavouros_esp.raw</code>, <code>endeavouros_boot.raw</code>, and <code>endeavouros_rootfs.raw</code>.</p>
+          <p class="meta"><a href="https://output.circle-artifacts.com/output/job/6243f9cd-dc9f-4c52-90ef-e5b8931bb0fa/artifacts/0/images/endeavouros-lapis-gnome-20261201.zip">endeavouros-lapis-gnome-20261201.zip</a></p>
+        </article>
+        <article class="entry">
+          <h3>EndeavourOS Plasma</h3>
+          <p>1 December 2026. The same device stack as the GNOME image, with the Plasma session.</p>
+          <p class="meta"><a href="https://output.circle-artifacts.com/output/job/6243f9cd-dc9f-4c52-90ef-e5b8931bb0fa/artifacts/0/images/endeavouros-lapis-plasma-20261201.zip">endeavouros-lapis-plasma-20261201.zip</a></p>
+        </article>
+      </div>
+    </section>
 
     <section class="section">
       <div class="section-intro">
@@ -69,7 +98,7 @@
         </article>
         <article class="entry">
           <h3>Shared userspace</h3>
-          <p>NetworkManager, BlueZ, PipeWire, Plymouth, OpenSSH, and Waydroid. The hostname is <code>lapis</code>. The root password is locked. SSH permits root login with the builder’s public key only.</p>
+          <p>NetworkManager, BlueZ, PipeWire, Plymouth, and OpenSSH. The hostname is <code>lapis</code>. Fedora’s root password is <code>root</code>. EndeavourOS locks the root password and accepts the builder’s SSH key.</p>
           <p class="meta">PermitRootLogin prohibit-password</p>
         </article>
         <article class="entry">
@@ -83,18 +112,18 @@
     <section class="section">
       <div class="section-intro">
         <h2>Archive contents</h2>
-        <p>Each build writes these files, plus <code>BUILDINFO.txt</code> and <code>SHA256SUMS</code>. The flashing procedure is on the <a href="guide.html#flash">installation page</a>.</p>
+        <p>Each archive also contains <code>silicium.img</code>, <code>BUILDINFO.txt</code>, and <code>SHA256SUMS</code>. The prefix is <code>fedora</code> or <code>endeavouros</code>. The flashing procedure is on the <a href="guide.html#flash">installation page</a>. <code>flash.sh</code> in these builds still names the root partition <code>arch</code>. Use the commands in the guide, which write <code>userdata</code> or the name you chose.</p>
       </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th>File</th><th>Role</th></tr></thead>
           <tbody>
             <tr><td><code>silicium.img</code></td><td>UEFI image for <code>boot_a</code>.</td></tr>
-            <tr><td><code>endeavouros_esp.raw</code></td><td>EFI system partition for <code>pstoredump</code>.</td></tr>
-            <tr><td><code>endeavouros_boot.raw</code></td><td>1 GiB boot filesystem for <code>linuxboot</code>. Label <code>boot</code>.</td></tr>
-            <tr><td><code>endeavouros_rootfs.raw</code></td><td>Root filesystem for <code>arch</code>. Label <code>eos-lapis</code>.</td></tr>
-            <tr><td><code>flash.sh</code></td><td>Writes the four images and reboots. It does not touch vbmeta and does not call <code>set_active</code>.</td></tr>
-            <tr><td><code>flash-multiboot.sh</code></td><td>Writes the same images. It asks for the root-partition name and calls <code>set_active</code> only when the requested slot is not already active.</td></tr>
+            <tr><td><code>*_esp.raw</code></td><td>EFI system partition for <code>pstoredump</code>. Fedora’s volume label is <code>FEDORALAPIS</code>. EndeavourOS uses <code>EOSLAPIS</code>.</td></tr>
+            <tr><td><code>*_boot.raw</code></td><td>1 GiB boot filesystem for <code>linuxboot</code>. Label <code>boot</code>.</td></tr>
+            <tr><td><code>*_rootfs.raw</code></td><td>Root filesystem. Single boot writes it to <code>userdata</code>. Multiboot writes it to the partition name you chose. Fedora’s label is <code>fedora-lapis</code>. EndeavourOS uses <code>eos-lapis</code>.</td></tr>
+            <tr><td><code>flash.sh</code></td><td>Writes the four images and reboots. These builds send the root image to a partition named <code>arch</code>.</td></tr>
+            <tr><td><code>flash-multiboot.sh</code></td><td>Asks for a root-partition name and refuses <code>userdata</code>. Use it for multiboot. Single boot uses the command list in the guide.</td></tr>
           </tbody>
         </table>
       </div>
@@ -111,7 +140,7 @@
           <thead><tr><th>Area</th><th>Packages</th><th>What they provide</th></tr></thead>
           <tbody>
             <tr><td>Kernel and firmware</td><td><code>linux-lapis</code>, <code>lenovo-lapis-firmware</code></td><td>Kernel, modules, the TB520FU device tree, and the device firmware blobs.</td></tr>
-            <tr><td>Boot</td><td><code>lapis-dracut</code>, <code>lapis-grub-config</code></td><td>The initramfs that mounts <code>eos-lapis</code>, and the GRUB menu that loads it.</td></tr>
+            <tr><td>Boot</td><td><code>lapis-dracut</code>, <code>lapis-grub-config</code></td><td>The initramfs that mounts the root label, and the GRUB menu that loads it.</td></tr>
             <tr><td>Audio</td><td><code>alsa-ucm-conf-sm8650</code>, <code>lapis-sound-conf</code></td><td>Speaker, headphone, and microphone profiles for the <code>Lenovo-TB520FU</code> card.</td></tr>
             <tr><td>Session</td><td><code>lapis-configs</code>, <code>lapis-utils</code>, <code>lapis-hotspot</code>, <code>lapis-adbd</code></td><td>USB address, slot and charge tools, the hotspot, and the ADB gadget.</td></tr>
             <tr><td>Fingerprint</td><td><code>lapis-fingerprint</code>, <code>fprintd</code></td><td>Goodix trusted application and the GNOME enrollment path.</td></tr>
@@ -135,7 +164,7 @@
     <section class="section">
       <div class="section-intro">
         <h2>kShim</h2>
-        <p>kShim is the optional boot menu on the stock B slot. It is not part of <code>lapis-metapkg</code> and it is not written by the EndeavourOS flasher. The build, the signature rules, and the restore command are on the <a href="kshim.html">kShim page</a>.</p>
+        <p>kShim is the optional boot menu on the stock B slot. It is not part of the device metapackage and it is not written by the image flasher. The build, the signature rules, and the restore command are on the <a href="kshim.html">kShim page</a>.</p>
       </div>
     </section>
 
