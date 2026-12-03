@@ -111,7 +111,7 @@
     <section class="section">
       <div class="section-intro">
         <h2>Boot chain</h2>
-        <p><code>pstoredump</code> and <code>linuxboot</code> belong to the Linux boot path and are shared across slot changes. Flashing them replaces that path. The Android boot image on <code>boot_b</code> is independent of those two volumes.</p>
+        <p><code>pstoredump</code> is shared by every Linux install. Single boot also uses the stock <code>lenovocust</code> volume for the kernel. Multiboot uses <code>linuxboot</code> instead. The Android boot image on <code>boot_b</code> is independent of those volumes.</p>
       </div>
       <ol class="stages">
         <li>
@@ -131,8 +131,8 @@
         <li>
           <b>03</b>
           <div>
-            <strong>Kernel on linuxboot</strong>
-            <p>GRUB searches for the ext4 label <code>boot</code>. That filesystem is the 1 GiB <code>linuxboot</code> partition. From it, GRUB loads <code>/Image</code>, <code>/initramfs.img</code>, and <code>/dtbs/qcom/sm8650-lenovo-tb520fu.dtb</code>. The stock <code>lenovocust</code> volume remains on disk at 300 MiB. On the bring-up tablet its label is <code>bootold</code>, so the search does not select it.</p>
+            <strong>Kernel on lenovocust</strong>
+            <p>GRUB searches for the ext4 label <code>boot</code>. Single boot puts the 256 MiB image on the stock 300 MiB <code>lenovocust</code> volume. From it, GRUB loads <code>/Image</code>, <code>/initramfs.img</code>, and <code>/dtbs/qcom/sm8650-lenovo-tb520fu.dtb</code>. Multiboot writes the 1 GiB image to <code>linuxboot</code> and leaves <code>lenovocust</code> labeled <code>bootold</code>.</p>
           </div>
         </li>
         <li>
@@ -151,7 +151,7 @@
     <section class="section">
       <div class="section-intro">
         <h2>Images and partitions</h2>
-        <p>The four images below are in every archive. Single boot sends the root image to <code>userdata</code>. Multiboot sends it to the partition name you chose. The installation guide adds the <code>dtbo_a</code> erase and the <code>vbmeta_a</code> flag update before the reboot.</p>
+        <p>These images are in every archive. Single boot sends the root image to <code>userdata</code>. Multiboot sends it to the partition name you chose. Both paths erase <code>dtbo_a</code> and write <code>vbmeta_stock.img</code> to <code>vbmeta_a</code> with verity and verification disabled.</p>
       </div>
       <div class="table-scroll">
         <table>
@@ -159,8 +159,10 @@
           <tbody>
             <tr><td><code>silicium.img</code></td><td><code>boot_a</code></td><td>96 MB</td><td>Mu-Silicium UEFI</td></tr>
             <tr><td><code>*_esp.raw</code></td><td><code>pstoredump</code></td><td>128 MB</td><td>FAT16 EFI system partition, GRUB as <code>BOOTAA64.EFI</code></td></tr>
-            <tr><td><code>*_boot.raw</code></td><td><code>linuxboot</code></td><td>1 GiB</td><td>Kernel, Dracut initramfs, device tree. Filesystem label <code>boot</code></td></tr>
+            <tr><td><code>*_boot.raw</code></td><td><code>lenovocust</code></td><td>256 MiB</td><td>Kernel, Dracut initramfs, device tree. Filesystem label <code>boot</code>. Single boot.</td></tr>
+            <tr><td><code>*_linuxboot.raw</code></td><td><code>linuxboot</code></td><td>1 GiB</td><td>The same filesystem, grown. Multiboot only.</td></tr>
             <tr><td><code>*_rootfs.raw</code></td><td><code>userdata</code> or your name</td><td>The existing partition</td><td>Fedora label <code>fedora-lapis</code>, or EndeavourOS label <code>eos-lapis</code>. systemd grows it on first boot.</td></tr>
+            <tr><td><code>vbmeta_stock.img</code></td><td><code>vbmeta_a</code></td><td>64 KB</td><td>Signed stock vbmeta, the same bytes as <code>vbmeta_b</code></td></tr>
           </tbody>
         </table>
       </div>

@@ -112,7 +112,7 @@
     <section class="section">
       <div class="section-intro">
         <h2>Archive contents</h2>
-        <p>Each archive also contains <code>silicium.img</code>, <code>BUILDINFO.txt</code>, and <code>SHA256SUMS</code>. The prefix is <code>fedora</code> or <code>endeavouros</code>. The flashing procedure is on the <a href="guide.html#flash">installation page</a>. <code>flash.sh</code> in these builds still names the root partition <code>arch</code>. Use the commands in the guide, which write <code>userdata</code> or the name you chose.</p>
+        <p>Each archive also contains <code>silicium.img</code>, <code>vbmeta_stock.img</code>, <code>BUILDINFO.txt</code>, and <code>SHA256SUMS</code>. The prefix is <code>fedora</code> or <code>endeavouros</code>. The flashing procedure is on the <a href="guide.html#flash">installation page</a>.</p>
       </div>
       <div class="table-scroll">
         <table>
@@ -120,10 +120,12 @@
           <tbody>
             <tr><td><code>silicium.img</code></td><td>UEFI image for <code>boot_a</code>.</td></tr>
             <tr><td><code>*_esp.raw</code></td><td>EFI system partition for <code>pstoredump</code>. Fedora’s volume label is <code>FEDORALAPIS</code>. EndeavourOS uses <code>EOSLAPIS</code>.</td></tr>
-            <tr><td><code>*_boot.raw</code></td><td>1 GiB boot filesystem for <code>linuxboot</code>. Label <code>boot</code>.</td></tr>
+            <tr><td><code>*_boot.raw</code></td><td>256 MiB boot filesystem, label <code>boot</code>. Single boot writes it to <code>lenovocust</code>.</td></tr>
+            <tr><td><code>*_linuxboot.raw</code></td><td>1 GiB copy of that filesystem. Multiboot writes it to <code>linuxboot</code>.</td></tr>
             <tr><td><code>*_rootfs.raw</code></td><td>Root filesystem. Single boot writes it to <code>userdata</code>. Multiboot writes it to the partition name you chose. Fedora’s label is <code>fedora-lapis</code>. EndeavourOS uses <code>eos-lapis</code>.</td></tr>
-            <tr><td><code>flash.sh</code></td><td>Writes the four images and reboots. These builds send the root image to a partition named <code>arch</code>.</td></tr>
-            <tr><td><code>flash-multiboot.sh</code></td><td>Asks for a root-partition name and refuses <code>userdata</code>. Use it for multiboot. Single boot uses the command list in the guide.</td></tr>
+            <tr><td><code>vbmeta_stock.img</code></td><td>Signed stock vbmeta, the same bytes as <code>vbmeta_b</code>. Written to <code>vbmeta_a</code> with verity and verification disabled.</td></tr>
+            <tr><td><code>flash.sh</code></td><td>Single boot. Writes the boot image to <code>lenovocust</code> and the root image to <code>userdata</code>, erases <code>dtbo_a</code>, and updates <code>vbmeta_a</code>.</td></tr>
+            <tr><td><code>flash-multiboot.sh</code></td><td>Writes <code>*_linuxboot.raw</code> to <code>linuxboot</code>, asks for <code>LINUX_NAME</code>, and writes the root image there. It does not write <code>userdata</code>.</td></tr>
           </tbody>
         </table>
       </div>

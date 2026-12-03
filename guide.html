@@ -111,7 +111,7 @@ fastboot flashing unlock</code></pre>
 
         <h2 id="single">Single boot</h2>
         <p>Skip <code>sgdisk</code>. After unlock, <code>userdata</code> is Android’s data partition, and it is already large enough for the root image. Flashing that image replaces Android’s files. The partition keeps the name <code>userdata</code>. The kernel finds the system by the filesystem label inside the image, <code>fedora-lapis</code> or <code>eos-lapis</code>, not by the partition name.</p>
-        <p>The kernel, initramfs, and device tree are in the separate 1 GiB boot image, label <code>boot</code>. That image is written to <code>linuxboot</code>. If <code>fastboot getvar partition-type:linuxboot</code> already prints a type, do not create the partition again. If the name is missing, add only that 1 GiB volume with the boot-partition commands in the multiboot section, and do not carve a second root partition.</p>
+        <p>The kernel, initramfs, and device tree are in the 256 MiB boot image, label <code>boot</code>. Single boot writes that image to the stock <code>lenovocust</code> partition, which is 300 MiB. The partition table is not edited. If an earlier install left <code>linuxboot</code> labeled <code>boot</code>, rename that label to <code>bootold</code> before rebooting so GRUB opens <code>lenovocust</code>.</p>
         <div class="callout caution">
           <p>This path erases Android’s data. Copy files off the tablet first. Do not use it when you still want ZUI’s apps and files on the same disk.</p>
         </div>
@@ -151,8 +151,8 @@ blockdev --rereadpt /dev/sda</code></pre>
         </ol>
 
         <h3>Create the boot partition</h3>
-        <p>The boot image is 1 GiB. It contains the kernel, the device tree, and the Dracut initramfs. The stock <code>lenovocust</code> partition is 300 MiB, which is too small. Both layouts write this image to a partition named <code>linuxboot</code>.</p>
-        <p>Take 1 GiB from the end of the userdata that remains after the Linux root partition exists. Leave that root partition at its current sectors. One gibibyte is 262144 sectors of 4096 bytes. A single-boot disk that does not already have <code>linuxboot</code> uses this cut as well, and does not create a second root partition.</p>
+        <p>This step is for multiboot. Single boot uses the stock <code>lenovocust</code> volume and does not create <code>linuxboot</code>. The multiboot boot image is 1 GiB. It contains the kernel, the device tree, and the Dracut initramfs, and it is written to a partition named <code>linuxboot</code>.</p>
+        <p>Take 1 GiB from the end of the userdata that remains after the Linux root partition exists. Leave that root partition at its current sectors. One gibibyte is 262144 sectors of 4096 bytes.</p>
         <pre data-label="sectors"><code>new_userdata_end = userdata_end - 262144
 linuxboot_start  = new_userdata_end + 1
 linuxboot_end    = userdata_end</code></pre>
@@ -167,19 +167,19 @@ sgdisk -p /dev/sda
 blockdev --rereadpt /dev/sda</code></pre>
         <p>Partition 18 was free on the bring-up disk. If <code>sgdisk -p</code> already lists 18, stop and choose the next free number. Do not delete partition 17. That entry is the Linux root partition you named.</p>
         <div class="callout">
-          <p>GRUB selects the filesystem labeled <code>boot</code>. The flashed image applies that label to <code>linuxboot</code>. If an earlier install left <code>lenovocust</code> labeled <code>boot</code>, rename the label before rebooting so GRUB opens the new volume.</p>
+          <p>GRUB selects the filesystem labeled <code>boot</code>. Multiboot applies that label to <code>linuxboot</code>. If <code>lenovocust</code> is still labeled <code>boot</code>, rename it before rebooting so GRUB opens <code>linuxboot</code>.</p>
           <pre data-label="e2label"><code>blkid
 e2label /dev/block/by-name/lenovocust bootold</code></pre>
           <p>Skip the rename when <code>blkid</code> does not show <code>LABEL="boot"</code> on <code>lenovocust</code>. Keep the partition.</p>
         </div>
 
         <h2 id="flash">Flash the A slot</h2>
-        <p>Open the archive from the <a href="software.html">software page</a>. Fedora’s files are <code>fedora_esp.raw</code>, <code>fedora_boot.raw</code>, and <code>fedora_rootfs.raw</code>. EndeavourOS uses <code>endeavouros_esp.raw</code>, <code>endeavouros_boot.raw</code>, and <code>endeavouros_rootfs.raw</code>. Every archive also contains <code>silicium.img</code>. The <code>flash.sh</code> in these builds sends the root image to a partition named <code>arch</code>. Use the commands below instead.</p>
+        <p>Open the archive from the <a href="software.html">software page</a>. Fedora’s files are <code>fedora_esp.raw</code>, <code>fedora_boot.raw</code>, <code>fedora_linuxboot.raw</code>, and <code>fedora_rootfs.raw</code>. EndeavourOS uses <code>endeavouros_esp.raw</code>, <code>endeavouros_boot.raw</code>, <code>endeavouros_linuxboot.raw</code>, and <code>endeavouros_rootfs.raw</code>. Every archive also contains <code>silicium.img</code> and <code>vbmeta_stock.img</code>. <code>flash.sh</code> runs the single-boot list. <code>flash-multiboot.sh</code> asks for <code>LINUX_NAME</code> and runs the multiboot list.</p>
         <p>Single boot writes the root image to <code>userdata</code>.</p>
         <pre data-label="fastboot"><code>fastboot devices
 fastboot flash boot_a silicium.img
 fastboot flash pstoredump ESP_IMAGE
-fastboot flash linuxboot BOOT_IMAGE
+fastboot flash lenovocust BOOT_IMAGE
 fastboot flash userdata ROOT_IMAGE
 fastboot erase dtbo_a
 fastboot --disable-verity --disable-verification flash vbmeta_a vbmeta_stock.img</code></pre>
@@ -187,11 +187,11 @@ fastboot --disable-verity --disable-verification flash vbmeta_a vbmeta_stock.img
         <pre data-label="fastboot"><code>fastboot devices
 fastboot flash boot_a silicium.img
 fastboot flash pstoredump ESP_IMAGE
-fastboot flash linuxboot BOOT_IMAGE
+fastboot flash linuxboot LINUXBOOT_IMAGE
 fastboot flash LINUX_NAME ROOT_IMAGE
 fastboot erase dtbo_a
 fastboot --disable-verity --disable-verification flash vbmeta_a vbmeta_stock.img</code></pre>
-        <p><code>vbmeta_stock.img</code> is a copy of the signed stock vbmeta, the same bytes that remain on <code>vbmeta_b</code>. The disable flags apply only to <code>vbmeta_a</code>. <code>dtbo_b</code> stays. Write <code>linuxboot</code>. Do not write the boot image to <code>lenovocust</code>.</p>
+        <p><code>vbmeta_stock.img</code> is a copy of the signed stock vbmeta, the same bytes that remain on <code>vbmeta_b</code>. The disable flags apply only to <code>vbmeta_a</code>. <code>dtbo_b</code> stays. <code>BOOT_IMAGE</code> is the 256 MiB <code>*_boot.raw</code>, written to <code>lenovocust</code>. <code>LINUXBOOT_IMAGE</code> is the 1 GiB <code>*_linuxboot.raw</code>, written to <code>linuxboot</code>.</p>
         <p>Read the current slot. Leave it when it is already <code>a</code>. Switch once when it is <code>b</code>.</p>
         <pre data-label="fastboot"><code>fastboot getvar current-slot
 fastboot set_active a</code></pre>

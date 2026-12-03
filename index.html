@@ -119,10 +119,10 @@
           </div>
         </li>
         <li>
-          <b>linuxboot</b>
+          <b>lenovocust</b>
           <div>
             <strong>Kernel and initramfs</strong>
-            <p>A 1 GiB ext4 volume labeled <code>boot</code>. GRUB loads <code>/Image</code>, <code>/initramfs.img</code>, and <code>/dtbs/qcom/sm8650-lenovo-tb520fu.dtb</code>. The stock <code>lenovocust</code> volume is 300 MiB and is not used.</p>
+            <p>Single boot uses the stock 300 MiB <code>lenovocust</code> volume. That image is 256 MiB and labeled <code>boot</code>. GRUB loads <code>/Image</code>, <code>/initramfs.img</code>, and <code>/dtbs/qcom/sm8650-lenovo-tb520fu.dtb</code>. Multiboot writes a 1 GiB copy of the same filesystem to <code>linuxboot</code>.</p>
           </div>
         </li>
         <li>
