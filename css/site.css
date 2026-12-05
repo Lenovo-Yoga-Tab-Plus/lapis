@@ -175,6 +175,13 @@ h3 { margin: 0 0 0.35rem; font-size: 1.2rem; font-weight: 560; letter-spacing: -
   color: var(--faint);
   font-size: 0.85rem;
 }
+.shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.shots .shot { margin: 0; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.7rem; }
 .button {
   display: inline-flex;
@@ -447,7 +454,7 @@ pre code { background: none; color: inherit; padding: 0; }
 .footer a { color: var(--muted); }
 
 @media (max-width: 980px) {
-  .cover, .section-intro, .doc, .layout-2, .sources { grid-template-columns: 1fr; }
+  .cover, .section-intro, .doc, .layout-2, .sources, .shots { grid-template-columns: 1fr; }
   .sources { gap: 0; }
   .source { border-top: 1px solid var(--line); }
   .source:first-child { border-top: 0; }
