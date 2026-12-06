@@ -4,6 +4,7 @@
   var nav = document.getElementById("site-nav");
   var navButton = document.getElementById("nav-toggle");
   var meta = document.querySelector('meta[name="theme-color"]');
+  var header = document.querySelector(".header");
 
   function validTheme(theme) {
     return theme === "light" || theme === "dark" ? theme : "dark";
@@ -28,19 +29,75 @@
   }
 
   if (nav && navButton) {
+    function closeNav() {
+      nav.classList.remove("is-open");
+      navButton.setAttribute("aria-expanded", "false");
+    }
     navButton.addEventListener("click", function () {
       var open = nav.classList.toggle("is-open");
       navButton.setAttribute("aria-expanded", open ? "true" : "false");
     });
     nav.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        nav.classList.remove("is-open");
-        navButton.setAttribute("aria-expanded", "false");
-      });
+      link.addEventListener("click", closeNav);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && nav.classList.contains("is-open")) {
+        closeNav();
+        navButton.focus();
+      }
     });
   }
 
-  document.querySelectorAll("pre").forEach(function (pre) {
+  // Reading progress indicator on header
+  if (header) {
+    var progress = document.createElement("div");
+    progress.className = "progress";
+    progress.setAttribute("aria-hidden", "true");
+    header.appendChild(progress);
+    var ticking = false;
+    function updateProgress() {
+      ticking = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+      progress.style.width = pct.toFixed(1) + "%";
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateProgress);
+      }
+    }, { passive: true });
+    updateProgress();
+  }
+
+  // Copy button bar for every <pre>
+  function copyText(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  function fallbackCopy(text, done) {
+    try {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(area);
+      done(ok);
+    } catch (error) {
+      done(false);
+    }
+  }
+
+  function attachCodebar(pre) {
+    if (pre.previousElementSibling && pre.previousElementSibling.classList.contains("codebar")) return;
     var bar = document.createElement("div");
     bar.className = "codebar";
     var label = document.createElement("span");
@@ -52,21 +109,35 @@
     copy.addEventListener("click", function () {
       var code = pre.querySelector("code");
       var text = (code ? code.innerText : pre.innerText).replace(/\n$/, "");
-      var done = function (ok) {
+      copyText(text, function (ok) {
         copy.textContent = ok ? "Copied" : "Select";
-        setTimeout(function () { copy.textContent = "Copy"; }, 1400);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
-      } else {
-        done(false);
-      }
+        copy.classList.toggle("is-copied", ok);
+        setTimeout(function () {
+          copy.textContent = "Copy";
+          copy.classList.remove("is-copied");
+        }, 1500);
+      });
     });
     bar.appendChild(label);
     bar.appendChild(copy);
     pre.parentNode.insertBefore(bar, pre);
+  }
+
+  document.querySelectorAll("pre").forEach(attachCodebar);
+
+  // Subtle anchor links on h2 headings with ids
+  document.querySelectorAll("section[id] h2, .article h2[id]").forEach(function (heading) {
+    var id = heading.id || (heading.closest("section[id]") && heading.closest("section[id]").id);
+    if (!id || heading.querySelector(".anchor-link")) return;
+    var link = document.createElement("a");
+    link.className = "anchor-link";
+    link.href = "#" + id;
+    link.textContent = "#";
+    link.setAttribute("aria-label", "Link to " + heading.textContent.trim());
+    heading.appendChild(link);
   });
 
+  // Table of contents active highlight
   var tocLinks = document.querySelectorAll(".toc a");
   if (tocLinks.length && "IntersectionObserver" in window) {
     var byId = {};
@@ -86,5 +157,232 @@
       var section = document.getElementById(id);
       if (section) observer.observe(section);
     });
+  }
+
+  // Interactive support-matrix filter
+  document.querySelectorAll("[data-status-table]").forEach(function (container) {
+    var table = container.querySelector("table");
+    if (!table) return;
+    var rows = Array.prototype.slice.call(table.querySelectorAll("tbody tr"));
+    var counts = { all: 0, ok: 0, beta: 0, gap: 0 };
+    var currentGroup = "";
+    rows.forEach(function (row) {
+      var groupCell = row.querySelector("td.group");
+      if (groupCell) currentGroup = groupCell.textContent.trim();
+      row.dataset.group = currentGroup;
+      var badge = row.querySelector(".state");
+      var state = "gap";
+      if (badge) {
+        if (badge.classList.contains("ok")) state = "ok";
+        else if (badge.classList.contains("beta")) state = "beta";
+      }
+      row.dataset.state = state;
+      counts.all += 1;
+      counts[state] += 1;
+    });
+
+    var bar = document.createElement("div");
+    bar.className = "filter-bar";
+    var pills = document.createElement("div");
+    pills.className = "filter-pills";
+    pills.setAttribute("role", "group");
+    pills.setAttribute("aria-label", "Filter hardware status");
+
+    var summary = document.createElement("span");
+    summary.className = "filter-summary";
+    summary.textContent = counts.ok + " working · " + counts.beta + " beta · " + counts.gap + " not exposed";
+
+    var defs = [
+      ["all", "All (" + counts.all + ")"],
+      ["ok", "Working (" + counts.ok + ")"],
+      ["beta", "Beta (" + counts.beta + ")"],
+      ["gap", "Not exposed (" + counts.gap + ")"]
+    ];
+
+    function applyFilter(filter) {
+      pills.querySelectorAll(".filter-pill").forEach(function (p) {
+        p.setAttribute("aria-pressed", p.dataset.filter === filter ? "true" : "false");
+      });
+      var visiblePerGroup = {};
+      rows.forEach(function (row) {
+        var show = filter === "all" || row.dataset.state === filter;
+        row.classList.toggle("is-hidden", !show);
+        if (show) visiblePerGroup[row.dataset.group] = (visiblePerGroup[row.dataset.group] || 0) + 1;
+      });
+      // Rebuild rowspan visibility cleanly on group cells
+      var placed = {};
+      rows.forEach(function (row) {
+        var existing = row.querySelector("td.group");
+        if (existing) existing.remove();
+        if (row.classList.contains("is-hidden")) return;
+        var g = row.dataset.group;
+        if (!placed[g]) {
+          placed[g] = true;
+          var td = document.createElement("td");
+          td.className = "group";
+          td.textContent = g;
+          if (visiblePerGroup[g] > 1) td.rowSpan = visiblePerGroup[g];
+          row.insertBefore(td, row.firstChild);
+        }
+      });
+    }
+
+    defs.forEach(function (def) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "filter-pill";
+      btn.dataset.filter = def[0];
+      btn.textContent = def[1];
+      btn.setAttribute("aria-pressed", def[0] === "all" ? "true" : "false");
+      btn.addEventListener("click", function () { applyFilter(def[0]); });
+      pills.appendChild(btn);
+    });
+
+    bar.appendChild(pills);
+    bar.appendChild(summary);
+    container.insertBefore(bar, container.firstChild);
+  });
+
+  // Screenshot & product photo lightbox
+  var shots = Array.prototype.slice.call(document.querySelectorAll(".shot img"));
+  if (shots.length && typeof HTMLDialogElement !== "undefined") {
+    var dialog = document.createElement("dialog");
+    dialog.className = "lightbox";
+    dialog.innerHTML =
+      '<div class="lightbox-bar">' +
+        '<p class="lightbox-caption"></p>' +
+        '<div class="lightbox-controls">' +
+          '<button type="button" class="lightbox-btn" data-lb="prev" aria-label="Previous image">Prev</button>' +
+          '<button type="button" class="lightbox-btn" data-lb="next" aria-label="Next image">Next</button>' +
+          '<button type="button" class="lightbox-btn" data-lb="close" aria-label="Close viewer">Close</button>' +
+        '</div>' +
+      '</div>' +
+      '<img alt="">';
+    document.body.appendChild(dialog);
+
+    var lbImg = dialog.querySelector("img");
+    var lbCap = dialog.querySelector(".lightbox-caption");
+    var lbPrev = dialog.querySelector('[data-lb="prev"]');
+    var lbNext = dialog.querySelector('[data-lb="next"]');
+    var lbClose = dialog.querySelector('[data-lb="close"]');
+    var currentIndex = 0;
+
+    function showShot(index) {
+      currentIndex = (index + shots.length) % shots.length;
+      var img = shots[currentIndex];
+      var fig = img.closest("figure");
+      var cap = fig && fig.querySelector("figcaption");
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt || "";
+      lbCap.textContent = (cap ? cap.textContent.trim() : img.alt) + " (" + (currentIndex + 1) + "/" + shots.length + ")";
+      lbPrev.hidden = shots.length < 2;
+      lbNext.hidden = shots.length < 2;
+    }
+
+    shots.forEach(function (img, idx) {
+      img.setAttribute("data-zoomable", "true");
+      img.setAttribute("tabindex", "0");
+      img.setAttribute("role", "button");
+      img.addEventListener("click", function () {
+        showShot(idx);
+        dialog.showModal();
+      });
+      img.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          showShot(idx);
+          dialog.showModal();
+        }
+      });
+    });
+
+    lbPrev.addEventListener("click", function () { showShot(currentIndex - 1); });
+    lbNext.addEventListener("click", function () { showShot(currentIndex + 1); });
+    lbClose.addEventListener("click", function () { dialog.close(); });
+    dialog.addEventListener("click", function (event) {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowLeft") showShot(currentIndex - 1);
+      else if (event.key === "ArrowRight") showShot(currentIndex + 1);
+    });
+  }
+
+  // Interactive multiboot 4096-byte sector calculator (guide.html)
+  var calc = document.getElementById("sector-calc");
+  if (calc) {
+    var startEl = document.getElementById("calc-start");
+    var endEl = document.getElementById("calc-end");
+    var sizeEl = document.getElementById("calc-gib");
+    var nameEl = document.getElementById("calc-name");
+    var guidEl = document.getElementById("calc-guid");
+    var statusEl = document.getElementById("calc-status");
+    var cmdEl = document.getElementById("calc-cmd");
+
+    var RESERVED = [
+      "userdata", "linuxboot", "boot_a", "boot_b", "vbmeta", "vbmeta_a",
+      "vbmeta_b", "persist", "xbl", "abl", "pstoredump", "lenovocust"
+    ];
+    var SECTORS_PER_GIB = 262144; // 1 GiB / 4096 B
+
+    function recompute() {
+      var uStart = parseInt(startEl.value, 10);
+      var uEnd = parseInt(endEl.value, 10);
+      var linuxGiB = parseInt(sizeEl.value, 10);
+      var name = (nameEl.value || "").trim();
+      var guid = (guidEl.value || "").trim() || "USERDATA_TYPE";
+
+      if (!Number.isFinite(uStart) || !Number.isFinite(uEnd) || uStart <= 0 || uEnd <= uStart) {
+        statusEl.className = "calc-status is-error";
+        statusEl.textContent = "Enter valid positive start and end sectors (end must exceed start).";
+        return;
+      }
+      if (!Number.isFinite(linuxGiB) || linuxGiB < 16) {
+        statusEl.className = "calc-status is-error";
+        statusEl.textContent = "Linux root should be at least 16 GiB.";
+        return;
+      }
+      if (!/^[a-z][a-z0-9_-]{0,19}$/.test(name) || RESERVED.indexOf(name) !== -1) {
+        statusEl.className = "calc-status is-error";
+        statusEl.textContent = "Pick a short lowercase partition name that is not reserved (for example: linux, fedora, or eos).";
+        return;
+      }
+
+      var linuxSectors = linuxGiB * SECTORS_PER_GIB;
+      var bootSectors = SECTORS_PER_GIB; // 1 GiB
+      var linuxEnd = uEnd;
+      var linuxStart = linuxEnd - linuxSectors + 1;
+      var bootEnd = linuxStart - 1;
+      var bootStart = bootEnd - bootSectors + 1;
+      var newUserEnd = bootStart - 1;
+      var remainGiB = ((newUserEnd - uStart + 1) / SECTORS_PER_GIB);
+
+      if (newUserEnd <= uStart || remainGiB < 32) {
+        statusEl.className = "calc-status is-error";
+        statusEl.textContent = "Not enough space: Android userdata would have only " + Math.max(0, remainGiB).toFixed(1) + " GiB left (keep at least 32 GiB).";
+        return;
+      }
+
+      statusEl.className = "calc-status";
+      statusEl.textContent =
+        "Valid layout · userdata keeps " + remainGiB.toFixed(1) + " GiB (" + uStart + ".." + newUserEnd +
+        "), linuxboot is 1 GiB (" + bootStart + ".." + bootEnd + "), " + name + " is " + linuxGiB + " GiB (" + linuxStart + ".." + linuxEnd + ").";
+
+      cmdEl.textContent =
+        "sgdisk \\\n" +
+        "  -d 16 \\\n" +
+        "  -n 16:" + uStart + ":" + newUserEnd + " -c 16:userdata -t 16:" + guid + " \\\n" +
+        "  -n 17:" + linuxStart + ":" + linuxEnd + " -c 17:" + name + " -t 17:8300 \\\n" +
+        "  -n 18:" + bootStart + ":" + bootEnd + " -c 18:linuxboot -t 18:8300 \\\n" +
+        "  /dev/sda\n" +
+        "sgdisk -p /dev/sda\n" +
+        "sgdisk -i 16 /dev/sda\n" +
+        "blockdev --rereadpt /dev/sda";
+    }
+
+    [startEl, endEl, sizeEl, nameEl, guidEl].forEach(function (input) {
+      input.addEventListener("input", recompute);
+    });
+    recompute();
   }
 })();
