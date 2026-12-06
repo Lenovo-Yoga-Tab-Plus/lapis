@@ -9,7 +9,9 @@
   <meta property="og:title" content="Installation · Lapis">
   <meta property="og:description" content="Install Fedora or EndeavourOS on the Yoga Tab Plus, either on userdata or on a Linux partition you name.">
   <meta property="og:url" content="https://lenovo-yoga-tab-plus.github.io/lapis/guide.html">
+  <meta property="og:image" content="https://lenovo-yoga-tab-plus.github.io/lapis/images/desktop.jpg">
   <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0c0e13">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,6 +79,7 @@
         <a href="#flash">Flashing</a>
         <a href="#fingerprint">Fingerprint</a>
         <a href="#first-boot">First boot</a>
+        <a href="#post-install">Post-install tools</a>
         <a href="#slots">Selecting a system</a>
       </aside>
       <article class="article">
@@ -160,6 +163,36 @@ new_userdata_end  = linuxboot_start - 1</code></pre>
             <div class="callout">
               <p>Worked example from the bring-up tablet only. userdata occupied sectors <code>5972392..60884986</code>. After the combined cut, userdata was <code>5972392:34408442</code>, linuxboot was <code>34408443:34670586</code>, and the Linux root was <code>34670587:60884986</code>. The root name on that disk is whatever you pass to <code>-c</code>.</p>
             </div>
+            <div class="calc" id="sector-calc">
+              <h3>Interactive sector calculator (4096-byte sectors)</h3>
+              <p class="calc-sub">Enter the exact start and end sectors from <code>sgdisk -p /dev/sda</code> and the partition GUID code from <code>sgdisk -i 16 /dev/sda</code> to generate the single-edit <code>sgdisk</code> command below.</p>
+              <div class="calc-grid">
+                <div class="calc-field">
+                  <label for="calc-start">userdata start sector</label>
+                  <input id="calc-start" type="number" inputmode="numeric" value="5972392">
+                </div>
+                <div class="calc-field">
+                  <label for="calc-end">userdata end sector</label>
+                  <input id="calc-end" type="number" inputmode="numeric" value="60884986">
+                </div>
+                <div class="calc-field">
+                  <label for="calc-gib">Linux root size (GiB)</label>
+                  <input id="calc-gib" type="number" inputmode="numeric" min="16" max="512" value="100">
+                </div>
+                <div class="calc-field">
+                  <label for="calc-name">Linux partition name</label>
+                  <input id="calc-name" type="text" value="linux" spellcheck="false" autocomplete="off">
+                </div>
+                <div class="calc-field wide">
+                  <label for="calc-guid">Partition 16 type GUID (from sgdisk -i 16)</label>
+                  <input id="calc-guid" type="text" placeholder="USERDATA_TYPE" spellcheck="false" autocomplete="off">
+                </div>
+              </div>
+              <p class="calc-status" id="calc-status" aria-live="polite"></p>
+              <div class="calc-out">
+                <pre data-label="generated sgdisk"><code id="calc-cmd"></code></pre>
+              </div>
+            </div>
           </li>
           <li>
             <p>Rewrite partition 16 and create partitions 17 and 18 in the same <code>sgdisk</code> command, so the table is written once. Substitute the start, the ends, <code>USERDATA_TYPE</code>, and <code>LINUX_NAME</code>. <code>USERDATA_TYPE</code> is the partition GUID code you recorded.</p>
@@ -227,6 +260,17 @@ fprintd-verify</code></pre>
         <pre data-label="cmdline"><code>root=LABEL=fedora-lapis rw rootwait boot=LABEL=boot console=tty0 quiet splash plymouth.force-scale=2 mem_sleep_default=s2idle</code></pre>
         <p>On first boot, systemd grows the root filesystem until it fills the partition that holds that label. That partition is <code>userdata</code> after a single boot, or <code>LINUX_NAME</code> after a multiboot install.</p>
 
+        <h2 id="post-install">Post-install tools</h2>
+        <p>Once you are in the desktop session, GNOME Quick Settings includes menu tiles for <strong>Dolby</strong> (per-output profiles and EQ), <strong>Tab Pen Pro</strong> (floating toolbox, palm rejection, battery), and <strong>Torch</strong> (brightness presets). The companion CLI helpers are installed by <code>lapis-utils</code> and <code>lapis-hotspot</code>:</p>
+        <pre data-label="shell"><code>lapis-charge summary                       # battery health, power draw, and limits
+sudo lapis-charge preset conservation --save  # cap charging at 75–80% across reboots
+lapis-dolby profile movie                  # switch Dolby profile (or open Dolby Settings)
+lapis-camera status                        # check GC13A0, SC202CS macro, GC13A2, GT9772B
+lapis-camera focus document                # move rear camera focus lens
+lapis-qdcm warm                            # display white-point preset (linear|warm|reading|cool)
+lapis-slot status                          # verify A/B slot consistency</code></pre>
+        <p>See the <a href="software.html#utilities">software page</a> for the full list of extensions and utilities.</p>
+
         <h2 id="slots">Select Linux or Android</h2>
         <div class="callout danger">
           <p>Change the active slot from fastboot. <code>fastboot set_active a</code> selects Linux. <code>fastboot set_active b</code> selects Android. Each change clears the successful-boot flag.</p>
@@ -238,7 +282,7 @@ fprintd-verify</code></pre>
   </main>
   <footer class="footer">
     <span>Lapis · Lenovo Yoga Tab Plus · TB520FU</span>
-    <span><a href="hardware.html">Hardware</a> · <a href="software.html">Software</a></span>
+    <span><a href="hardware.html">Hardware</a> · <a href="software.html">Software</a> · <a href="kshim.html">kShim</a> · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/lapis">Site source</a></span>
   </footer>
   <script src="js/site.js"></script>
 </body>
