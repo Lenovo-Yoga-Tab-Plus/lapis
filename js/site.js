@@ -5,10 +5,18 @@
   var navButton = document.getElementById("nav-toggle");
   var meta = document.querySelector('meta[name="theme-color"]');
 
+  function validTheme(theme) {
+    return theme === "light" || theme === "dark" ? theme : "dark";
+  }
+
   function paint(theme) {
+    theme = validTheme(theme);
     root.dataset.theme = theme;
     try { localStorage.setItem("lapis-theme", theme); } catch (error) {}
-    if (button) button.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+    if (button) {
+      button.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+      button.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+    }
     if (meta) meta.setAttribute("content", theme === "light" ? "#f6f5f2" : "#0c0e13");
   }
 
@@ -16,7 +24,7 @@
     button.addEventListener("click", function () {
       paint(root.dataset.theme === "light" ? "dark" : "light");
     });
-    paint(root.dataset.theme || "dark");
+    paint(validTheme(root.dataset.theme));
   }
 
   if (nav && navButton) {

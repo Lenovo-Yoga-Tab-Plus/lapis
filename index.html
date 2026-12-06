@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lapis · Linux for the Lenovo Yoga Tab Plus</title>
   <meta name="description" content="Lapis is a mainline Linux port of the Lenovo Yoga Tab Plus (TB520FU). Fedora and EndeavourOS boot from the A slot. Android remains available on the B slot.">
+  <link rel="canonical" href="https://lenovo-yoga-tab-plus.github.io/lapis/">
+  <meta property="og:title" content="Lapis · Linux for the Lenovo Yoga Tab Plus">
+  <meta property="og:description" content="Lapis is a mainline Linux port of the Lenovo Yoga Tab Plus (TB520FU). Fedora and EndeavourOS boot from the A slot. Android remains available on the B slot.">
+  <meta property="og:url" content="https://lenovo-yoga-tab-plus.github.io/lapis/">
+  <meta property="og:type" content="website">
   <meta name="theme-color" content="#0c0e13">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +19,9 @@
   <script>
     try {
       var saved = localStorage.getItem("lapis-theme");
-      var theme = saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      var theme = (saved === "light" || saved === "dark")
+        ? saved
+        : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
       document.documentElement.dataset.theme = theme;
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.content = theme === "light" ? "#f6f5f2" : "#0c0e13";
@@ -39,10 +46,19 @@
         <a href="https://github.com/Lenovo-Yoga-Tab-Plus/linux-lapis">Kernel</a>
         <a href="https://github.com/Lenovo-Yoga-Tab-Plus/lapis-pkgs">Packages</a>
       </nav>
-      <button class="theme" id="theme-toggle" type="button" aria-pressed="true" aria-label="Switch color theme">
+      <button class="theme" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch color theme">
         <span class="when-dark">Light</span>
         <span class="when-light">Dark</span>
       </button>
+      <script>
+        (function () {
+          var button = document.getElementById("theme-toggle");
+          var theme = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+          if (!button) return;
+          button.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+          button.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+        })();
+      </script>
       <button class="menu" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
   </header>
@@ -80,24 +96,24 @@
         <p>Captured from the bring-up tablet on 5 December 2026. The session is EndeavourOS with GNOME Shell. The panel is running at 2944 × 1840 and 144 Hz.</p>
       </div>
       <figure class="shot">
-        <img src="images/desktop.jpg" alt="EndeavourOS GNOME desktop on the Yoga Tab Plus, with the top bar and the blue wallpaper." width="2000" height="1250">
+        <img loading="lazy" src="images/desktop.jpg" alt="EndeavourOS GNOME desktop on the Yoga Tab Plus, with the top bar and the blue wallpaper." width="2000" height="1250">
         <figcaption>Desktop.</figcaption>
       </figure>
       <figure class="shot">
-        <img src="images/settings-display.jpg" alt="GNOME Displays settings showing 2944 by 1840 at 144 Hz." width="2000" height="1250">
+        <img loading="lazy" src="images/settings-display.jpg" alt="GNOME Displays settings showing 2944 by 1840 at 144 Hz." width="2000" height="1250">
         <figcaption>Displays. 2944 × 1840, 144 Hz.</figcaption>
       </figure>
       <figure class="shot">
-        <img src="images/settings-about.jpg" alt="GNOME About settings for lapis: EndeavourOS, GNOME Shell 51.2, Linux 7.3.0-lapis+, 16 GB of memory, and Adreno graphics." width="2000" height="1250">
+        <img loading="lazy" src="images/settings-about.jpg" alt="GNOME About settings for lapis: EndeavourOS, GNOME Shell 51.2, Linux 7.3.0-lapis+, 16 GB of memory, and Adreno graphics." width="2000" height="1250">
         <figcaption>About. EndeavourOS, GNOME Shell 51.2, Linux 7.3.0-lapis+.</figcaption>
       </figure>
       <div class="shots">
         <figure class="shot">
-          <img src="images/settings-pen.jpg" alt="GNOME Graphics Tablets settings for the Lenovo Yoga Tab Plus Pen." width="2000" height="1250">
+          <img loading="lazy" src="images/settings-pen.jpg" alt="GNOME Graphics Tablets settings for the Lenovo Yoga Tab Plus Pen." width="2000" height="1250">
           <figcaption>Lenovo Yoga Tab Plus Pen.</figcaption>
         </figure>
         <figure class="shot">
-          <img src="images/settings-sound.jpg" alt="GNOME Sound settings with the built-in speakers and internal microphones selected." width="2000" height="1250">
+          <img loading="lazy" src="images/settings-sound.jpg" alt="GNOME Sound settings with the built-in speakers and internal microphones selected." width="2000" height="1250">
           <figcaption>Speakers and internal microphones.</figcaption>
         </figure>
       </div>
@@ -114,13 +130,14 @@
           <tbody>
             <tr><td>Processor</td><td>Qualcomm Snapdragon 8 Gen 3, Wi-Fi variant SM8650P / APQ8650, Adreno 750</td></tr>
             <tr><td>Memory and storage</td><td>16 GB LPDDR5X and 256 GB UFS 4.0 on the bring-up unit. The logical sector size is 4096 bytes.</td></tr>
-            <tr><td>Display</td><td>Tianma NT36532, 2944 × 1840, dual DSI, display stream compression, up to 144 Hz</td></tr>
-            <tr><td>Touch and pen</td><td>Novatek touch controller on the same panel. Pen support is provided by <code>lenovo_tb520fu_pen</code>.</td></tr>
+            <tr><td>Display</td><td>Tianma or BOE NT36532, 2944 × 1840, dual DSI, display stream compression, up to 144 Hz. The compatibles are <code>lenovo,tb520fu-tianma-nt36532</code> and <code>lenovo,tb520fu-boe-nt36532</code>.</td></tr>
+            <tr><td>Touch and pen</td><td>Novatek NT36532E on the same panel. Touch and pen input are <code>nt36532e_ts</code>. <code>lenovo_tb520fu_pen</code> is the pen-dock charger.</td></tr>
             <tr><td>Keyboard</td><td>Pogo-pin keyboard cover. Keys and the clickpad work while the cover is attached.</td></tr>
             <tr><td>Wireless</td><td>Qualcomm WCN7850. Wi-Fi 7 through ath12k, Bluetooth through hci_qca. Factory addresses are read from persist.</td></tr>
             <tr><td>USB</td><td>USB-C with USB Power Delivery. In gadget mode the tablet is <code>usb0</code> at <code>172.16.42.1/24</code>.</td></tr>
             <tr><td>Audio</td><td>Six AW88461 amplifiers. The sound card, UCM profile, and topology are named <code>Lenovo-TB520FU</code>. Microphones use the WCD9395.</td></tr>
-            <tr><td>Cameras</td><td>Rear GalaxyCore GC13A0 and front GC13A2, through libcamera.</td></tr>
+            <tr><td>Cameras</td><td>Rear GalaxyCore GC13A0, rear macro SmartSens SC202CS at 1600 × 1200, and front GC13A2. The main and front cameras are exposed through libcamera.</td></tr>
+            <tr><td>Vibrator</td><td><code>qcom-hv-haptics</code> on PM8550B. The device-tree limit is 1700 mV.</td></tr>
             <tr><td>Fingerprint</td><td>Goodix sensor in the power button. Matching is performed inside the trusted execution environment. Enrollment is in beta.</td></tr>
           </tbody>
         </table>
@@ -144,7 +161,7 @@
           <b>pstoredump</b>
           <div>
             <strong>EFI system partition</strong>
-            <p>128 MB, FAT16, 4096-byte sectors. Fedora’s label is <code>FEDORALAPIS</code> and EndeavourOS uses <code>EOSLAPIS</code>. Silicium loads <code>EFI/BOOT/BOOTAA64.EFI</code>, which is GRUB. The menu waits 15 seconds.</p>
+            <p>128 MB, FAT16, 4096-byte sectors. Fedora’s label is <code>FEDORALAPIS</code> and EndeavourOS uses <code>EOSLAPIS</code>. Silicium loads <code>EFI/BOOT/BOOTAA64.EFI</code>, which is GRUB. EndeavourOS and Fedora each wait 15 seconds.</p>
           </div>
         </li>
         <li>
@@ -158,7 +175,7 @@
           <b>root</b>
           <div>
             <strong>Linux root</strong>
-            <p>Single boot writes the root image to <code>userdata</code> and leaves the partition table alone. Multiboot keeps Android data and adds a Linux partition. You choose that partition’s name. The kernel mounts the filesystem label, <code>fedora-lapis</code> or <code>eos-lapis</code>, and systemd grows the filesystem on first boot.</p>
+            <p>Single boot writes the root image to <code>userdata</code> and leaves the partition table alone. Multiboot shortens userdata and adds a Linux partition whose name you choose, plus <code>linuxboot</code>. Truncating the FBE/F2FS userdata volume corrupts Android, so back up and wipe that partition afterward. The kernel mounts the filesystem label, <code>fedora-lapis</code> or <code>eos-lapis</code>, and systemd grows the filesystem on first boot.</p>
           </div>
         </li>
         <li>
@@ -175,33 +192,33 @@
     <section class="section" id="devices">
       <div class="section-intro">
         <h2>Device support</h2>
-        <p>The port tracks twenty devices. Nineteen are in regular use. The fingerprint reader enrolls and unlocks the session, and it is still marked beta because the password must remain available as a fallback.</p>
+        <p>The port tracks twenty devices. Eighteen are in regular use. The fingerprint reader enrolls and unlocks the session, and it is still marked beta because the password must remain available as a fallback. The compass is omitted from <code>90-lapis-ssc.rules</code>, so iio-sensor-proxy does not expose it.</p>
       </div>
       <div class="layout-2">
         <article class="entry">
           <h3>Display and touch</h3>
-          <p>The Tianma panel runs at its native 2944 × 1840 resolution under the mainline KMS driver. Touch is on that panel.</p>
+          <p>The panel runs at its native 2944 × 1840 resolution under the mainline KMS driver. Bring-up units use the Tianma SKU or the BOE SKU. Touch is on that panel.</p>
           <p class="meta">panel-novatek-nt36532</p>
           <figure class="shot">
-            <img src="images/tablet-front.jpg" alt="Front of the Yoga Tab Plus, a 12.7-inch 2944 by 1840 display." width="585" height="585">
+            <img loading="lazy" src="images/tablet-front.jpg" alt="Front of the Yoga Tab Plus, a 12.7-inch 2944 by 1840 display." width="585" height="585">
             <figcaption>12.7-inch panel. Photo: Lenovo.</figcaption>
           </figure>
         </article>
         <article class="entry">
           <h3>Pen</h3>
-          <p>The Lenovo pen is on the same panel. The driver is <code>lenovo_tb520fu_pen</code>.</p>
-          <p class="meta">lenovo_tb520fu_pen</p>
+          <p>The Lenovo pen is on the same panel. Touch and pen input come from <code>nt36532e_ts</code>. <code>lenovo_tb520fu_pen</code> is the charger for the pen dock.</p>
+          <p class="meta">nt36532e_ts</p>
           <figure class="shot">
-            <img src="images/tablet-pen.jpg" alt="A hand using the Lenovo Tab Pen Pro on the Yoga Tab Plus screen." width="1280" height="700">
+            <img loading="lazy" src="images/tablet-pen.jpg" alt="A hand using the Lenovo Tab Pen Pro on the Yoga Tab Plus screen." width="1280" height="700">
             <figcaption>Tab Pen Pro. Photo: Lenovo.</figcaption>
           </figure>
         </article>
         <article class="entry">
           <h3>Keyboard and clickpad</h3>
-          <p>The pogo cover supplies a keyboard and a clickpad while it is attached. The folio hall sensor is reported as a lid switch and is used to blank the panel. Closing the cover does not suspend the tablet.</p>
+          <p>The pogo cover supplies a keyboard and a clickpad while it is attached. The folio hall sensor is reported as a lid switch. Closing the cover suspends the tablet, including on external power. <code>logind.conf</code> sets <code>HandleLidSwitch=suspend</code> and <code>HandleLidSwitchExternalPower=suspend</code>.</p>
           <p class="meta">gpio-keys · SW_LID</p>
           <figure class="shot">
-            <img src="images/tablet-keyboard.jpg" alt="Overhead view of the Yoga Tab Plus on its keyboard, with the pen attached along the top edge." width="650" height="400">
+            <img loading="lazy" src="images/tablet-keyboard.jpg" alt="Overhead view of the Yoga Tab Plus on its keyboard, with the pen attached along the top edge." width="650" height="400">
             <figcaption>Keyboard pack. Photo: Lenovo.</figcaption>
           </figure>
         </article>
@@ -212,8 +229,8 @@
         </article>
         <article class="entry">
           <h3>USB networking</h3>
-          <p>When the tablet is plugged into a computer, <code>usb0</code> is configured as <code>172.16.42.1/24</code>. The hostname is <code>lapis</code>. Root SSH accepts the key installed by the image builder. The root password is locked.</p>
-          <p class="meta">172.16.42.1/24 · ssh root@172.16.42.1</p>
+          <p>The hostname starts as <code>lapis</code>. <code>usb0</code> is <code>172.16.42.1/24</code> when the gadget is up: systemd-networkd on EndeavourOS, a NetworkManager profile on Fedora. A public EndeavourOS image does not install the maintainer SSH key and does not enable <code>sshd</code>. Fedora’s GNOME image locks root. Fedora’s Plasma image uses password <code>root</code> only until the first-boot dialog locks it.</p>
+          <p class="meta">172.16.42.1/24 · root SSH is not a download login</p>
         </article>
         <article class="entry">
           <h3>Audio</h3>
@@ -222,17 +239,17 @@
         </article>
         <article class="entry">
           <h3>Cameras</h3>
-          <p>The rear GC13A0 and the front GC13A2 stream through libcamera and PipeWire. The rear image is upright in landscape.</p>
-          <p class="meta">GC13A0 · GC13A2</p>
+          <p>The rear GC13A0 and the front GC13A2 stream through libcamera and PipeWire. The rear image is upright in landscape. A SmartSens SC202CS macro camera is on the same board, at 1600 × 1200.</p>
+          <p class="meta">GC13A0 · SC202CS · GC13A2</p>
           <figure class="shot">
-            <img src="images/tablet-back.jpg" alt="Diagram of the Yoga Tab Plus showing the cameras, fingerprint power button, USB-C port, speakers, and pogo pins." width="585" height="585">
+            <img loading="lazy" src="images/tablet-back.jpg" alt="Diagram of the Yoga Tab Plus showing the cameras, fingerprint power button, USB-C port, speakers, and pogo pins." width="585" height="585">
             <figcaption>Rear cameras, with the ports on the same edge. Photo: Lenovo.</figcaption>
           </figure>
         </article>
         <article class="entry">
           <h3>Sensors and suspend</h3>
-          <p>The light sensor, accelerometer, proximity sensor, and compass are exposed through iio-sensor-proxy. Suspend uses s2idle. The power button wakes the tablet.</p>
-          <p class="meta">iio-sensor-proxy · s2idle</p>
+          <p>The light sensor, accelerometer, and proximity sensor are exposed through iio-sensor-proxy. <code>90-lapis-ssc.rules</code> names <code>ssc-accel</code>, <code>ssc-light</code>, and <code>ssc-proximity</code>, and leaves the compass out. Suspend uses s2idle. The vibrator is <code>qcom-hv-haptics</code>. The power button wakes the tablet.</p>
+          <p class="meta">iio-sensor-proxy · qcom-hv-haptics · s2idle</p>
         </article>
         <article class="entry">
           <h3>Fingerprint</h3>
@@ -269,7 +286,7 @@
             <tr><td class="group" rowspan="5">Sensors and power</td><td>Light sensor</td><td><span class="state ok">Working</span></td></tr>
             <tr><td>Orientation</td><td><span class="state ok">Working</span></td></tr>
             <tr><td>Proximity</td><td><span class="state ok">Working</span></td></tr>
-            <tr><td>Compass</td><td><span class="state ok">Working</span></td></tr>
+            <tr><td>Compass</td><td><span class="state gap">Not exposed</span></td></tr>
             <tr><td>Suspend</td><td><span class="state ok">Working</span></td></tr>
           </tbody>
         </table>
@@ -284,13 +301,13 @@
       <div class="layout-2">
         <article class="entry">
           <h3>Fedora 45</h3>
-          <p>GNOME and Plasma images from 3 December 2026. The root label is <code>fedora-lapis</code>.</p>
-          <p class="meta"><a href="https://output.circle-artifacts.com/output/job/0caf3a5d-e1c3-4f9c-8a52-0f0b6df87373/artifacts/0/output/fedora-lapis-gnome-20261203.zip">GNOME</a> · <a href="https://output.circle-artifacts.com/output/job/0caf3a5d-e1c3-4f9c-8a52-0f0b6df87373/artifacts/0/output/fedora-lapis-plasma-20261203.zip">Plasma</a></p>
+          <p>GNOME and Plasma images. The root label is <code>fedora-lapis</code>. CircleCI artifact URLs expire, and this page does not link them. No release asset or checksum is published from this repository yet.</p>
+          <p class="meta">Placeholder · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/Fedora-lapis/releases">Fedora-lapis releases</a></p>
         </article>
         <article class="entry">
           <h3>EndeavourOS</h3>
-          <p>GNOME and Plasma images from 3 December 2026. The root label is <code>eos-lapis</code>.</p>
-          <p class="meta"><a href="https://output.circle-artifacts.com/output/job/471f357d-2f97-427c-ab59-d86f3a3e7945/artifacts/0/images/endeavouros-lapis-gnome-20261203.zip">GNOME</a> · <a href="https://output.circle-artifacts.com/output/job/471f357d-2f97-427c-ab59-d86f3a3e7945/artifacts/0/images/endeavouros-lapis-plasma-20261203.zip">Plasma</a></p>
+          <p>GNOME and Plasma images. The root label is <code>eos-lapis</code>. CircleCI artifact URLs expire, and this page does not link them. No release asset or checksum is published from this repository yet.</p>
+          <p class="meta">Placeholder · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/endeavouros-lapis/releases">EndeavourOS-lapis releases</a></p>
         </article>
       </div>
       <div class="sources" style="margin-top:1.2rem">

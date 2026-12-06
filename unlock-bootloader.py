@@ -32,8 +32,12 @@ def pad(content, padding, length):
 
 
 def build_zui_image(serial):
-    if not serial.isalnum() or not 1 <= len(serial) <= 16:
-        raise ValueError("serial must be 1 to 16 letters or digits")
+    if (
+        not serial.isascii()
+        or not serial.isalnum()
+        or not 1 <= len(serial) <= 16
+    ):
+        raise ValueError("serial must be 1 to 16 ASCII letters or digits")
     encoded = pad(serial.encode("ascii"), b"0", 8)
     encoded = pad(encoded, b"\0", 16)
     return b"".join(

@@ -251,6 +251,7 @@ th, td {
   vertical-align: top;
 }
 tr:last-child td { border-bottom: 0; }
+tbody tr:has(td.group):not(:has(~ tr td.group)) td.group { border-bottom: 0; }
 th {
   color: var(--faint);
   font-size: 0.72rem;
@@ -277,6 +278,7 @@ td.group {
 }
 .state.ok { color: var(--ok); }
 .state.beta { color: var(--beta); }
+.state.gap { color: var(--faint); }
 
 .layout-2 {
   display: grid;

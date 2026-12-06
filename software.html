@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Software · Lapis</title>
   <meta name="description" content="Fedora and EndeavourOS images for the Yoga Tab Plus, and the packages that support the tablet.">
+  <link rel="canonical" href="https://lenovo-yoga-tab-plus.github.io/lapis/software.html">
+  <meta property="og:title" content="Software · Lapis">
+  <meta property="og:description" content="Fedora and EndeavourOS images for the Yoga Tab Plus, and the packages that support the tablet.">
+  <meta property="og:url" content="https://lenovo-yoga-tab-plus.github.io/lapis/software.html">
+  <meta property="og:type" content="website">
   <meta name="theme-color" content="#0c0e13">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +19,9 @@
   <script>
     try {
       var saved = localStorage.getItem("lapis-theme");
-      var theme = saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      var theme = (saved === "light" || saved === "dark")
+        ? saved
+        : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
       document.documentElement.dataset.theme = theme;
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.content = theme === "light" ? "#f6f5f2" : "#0c0e13";
@@ -39,10 +46,19 @@
         <a href="https://github.com/Lenovo-Yoga-Tab-Plus/linux-lapis">Kernel</a>
         <a href="https://github.com/Lenovo-Yoga-Tab-Plus/lapis-pkgs">Packages</a>
       </nav>
-      <button class="theme" id="theme-toggle" type="button" aria-pressed="true" aria-label="Switch color theme">
+      <button class="theme" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch color theme">
         <span class="when-dark">Light</span>
         <span class="when-light">Dark</span>
       </button>
+      <script>
+        (function () {
+          var button = document.getElementById("theme-toggle");
+          var theme = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+          if (!button) return;
+          button.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+          button.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+        })();
+      </script>
       <button class="menu" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
   </header>
@@ -54,28 +70,28 @@
     <section class="section">
       <div class="section-intro">
         <h2>Downloads</h2>
-        <p>These are the current CircleCI builds. The installation steps are on the <a href="guide.html">installation page</a>.</p>
+        <p>CircleCI artifact URLs expire, so this page does not link them. No persistent GitHub Release URL for these images is recorded in the project, and no checksum is listed here. When a release exists, the zip and the <code>SHA256SUMS</code> file inside it are on the Releases page. The installation steps are on the <a href="guide.html">installation page</a>.</p>
       </div>
       <div class="layout-2">
         <article class="entry">
           <h3>Fedora 45 GNOME</h3>
-          <p>3 December 2026. Root label <code>fedora-lapis</code>. Files are <code>fedora_esp.raw</code>, <code>fedora_boot.raw</code>, <code>fedora_linuxboot.raw</code>, and <code>fedora_rootfs.raw</code>.</p>
-          <p class="meta"><a href="https://output.circle-artifacts.com/output/job/0caf3a5d-e1c3-4f9c-8a52-0f0b6df87373/artifacts/0/output/fedora-lapis-gnome-20261203.zip">fedora-lapis-gnome-20261203.zip</a></p>
+          <p>Root label <code>fedora-lapis</code>. Files are <code>fedora_esp.raw</code>, <code>fedora_boot.raw</code>, <code>fedora_linuxboot.raw</code>, and <code>fedora_rootfs.raw</code>. The old CircleCI link for the 3 December 2026 zip has been removed because it expires.</p>
+          <p class="meta">Placeholder · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/Fedora-lapis/releases">Fedora-lapis releases</a></p>
         </article>
         <article class="entry">
           <h3>Fedora 45 Plasma</h3>
-          <p>3 December 2026. The same device stack as the GNOME image, with the Plasma session.</p>
-          <p class="meta"><a href="https://output.circle-artifacts.com/output/job/0caf3a5d-e1c3-4f9c-8a52-0f0b6df87373/artifacts/0/output/fedora-lapis-plasma-20261203.zip">fedora-lapis-plasma-20261203.zip</a></p>
+          <p>The same device stack as the GNOME image, with the Plasma session. The old CircleCI link for the 3 December 2026 zip has been removed because it expires.</p>
+          <p class="meta">Placeholder · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/Fedora-lapis/releases">Fedora-lapis releases</a></p>
         </article>
         <article class="entry">
           <h3>EndeavourOS GNOME</h3>
-          <p>3 December 2026. Root label <code>eos-lapis</code>. Files are <code>endeavouros_esp.raw</code>, <code>endeavouros_boot.raw</code>, <code>endeavouros_linuxboot.raw</code>, and <code>endeavouros_rootfs.raw</code>.</p>
-          <p class="meta"><a href="https://output.circle-artifacts.com/output/job/471f357d-2f97-427c-ab59-d86f3a3e7945/artifacts/0/images/endeavouros-lapis-gnome-20261203.zip">endeavouros-lapis-gnome-20261203.zip</a></p>
+          <p>Root label <code>eos-lapis</code>. Files are <code>endeavouros_esp.raw</code>, <code>endeavouros_boot.raw</code>, <code>endeavouros_linuxboot.raw</code>, and <code>endeavouros_rootfs.raw</code>. The old CircleCI link for the 3 December 2026 zip has been removed because it expires.</p>
+          <p class="meta">Placeholder · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/endeavouros-lapis/releases">EndeavourOS-lapis releases</a></p>
         </article>
         <article class="entry">
           <h3>EndeavourOS Plasma</h3>
-          <p>3 December 2026. The same device stack as the GNOME image, with the Plasma session.</p>
-          <p class="meta"><a href="https://output.circle-artifacts.com/output/job/471f357d-2f97-427c-ab59-d86f3a3e7945/artifacts/0/images/endeavouros-lapis-plasma-20261203.zip">endeavouros-lapis-plasma-20261203.zip</a></p>
+          <p>The same device stack as the GNOME image, with the Plasma session. The old CircleCI link for the 3 December 2026 zip has been removed because it expires.</p>
+          <p class="meta">Placeholder · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/endeavouros-lapis/releases">EndeavourOS-lapis releases</a></p>
         </article>
       </div>
     </section>
@@ -91,24 +107,24 @@
           <p>GDM, GNOME Shell, Firefox, and GNOME Initial Setup. Fingerprint enrollment is in Settings → System → Users. The image enables <code>gdm.service</code>.</p>
           <p class="meta">gnome-shell · gdm · firefox</p>
           <figure class="shot">
-            <img src="images/desktop.jpg" alt="EndeavourOS GNOME desktop on the Yoga Tab Plus." width="2000" height="1250">
+            <img loading="lazy" src="images/desktop.jpg" alt="EndeavourOS GNOME desktop on the Yoga Tab Plus." width="2000" height="1250">
             <figcaption>EndeavourOS GNOME on the bring-up tablet.</figcaption>
           </figure>
         </article>
         <article class="entry">
           <h3>Plasma</h3>
-          <p>SDDM and the Plasma desktop, with Firefox. The image enables <code>sddm.service</code>. The kernel, firmware, PipeWire, and device packages match the GNOME image.</p>
+          <p>SDDM and the Plasma desktop, with Firefox. The image enables <code>sddm.service</code>. Plasma has no GNOME initial-setup wizard. The image signs in once as root and runs a create-user dialog. EndeavourOS then locks root. Fedora’s dialog sets root’s password to the new user’s password and leaves root unlocked. The kernel, firmware, PipeWire, and device packages match the GNOME image.</p>
           <p class="meta">plasma-desktop · sddm · firefox</p>
         </article>
         <article class="entry">
           <h3>Shared userspace</h3>
-          <p>NetworkManager, BlueZ, PipeWire, Plymouth, and OpenSSH. The hostname is <code>lapis</code>. Fedora’s root password is <code>root</code>. EndeavourOS locks the root password and accepts the builder’s SSH key.</p>
-          <p class="meta">PermitRootLogin prohibit-password</p>
+          <p>NetworkManager, BlueZ, PipeWire, Plymouth, and OpenSSH. The hostname starts as <code>lapis</code>. A public EndeavourOS image does not install the maintainer SSH key and does not enable <code>sshd</code>. Set <code>LAPIS_INSTALL_SSH_KEY=1</code> on a local build to install that key and write <code>PermitRootLogin prohibit-password</code>. The EndeavourOS GNOME image locks root. Its Plasma image uses <code>root</code> / <code>root</code> only until the first-boot dialog locks root.</p>
+          <p class="meta">EndeavourOS public images: no maintainer key, sshd off</p>
         </article>
         <article class="entry">
           <h3>First session</h3>
-          <p>GNOME creates the desktop user through initial setup. A shell is available before that account exists: assign the computer an address in <code>172.16.42.0/24</code> and connect to <code>root@172.16.42.1</code>.</p>
-          <p class="meta">usb0 · 172.16.42.1/24</p>
+          <p>GNOME creates the desktop user through initial setup and locks root. Fedora’s Plasma image sets the root password to <code>root</code> so the first-boot dialog can sign in, then runs <code>passwd -l root</code>. A NetworkManager profile addresses <code>usb0</code> as <code>172.16.42.1/24</code> when the gadget is up. That path is not a public-image root login.</p>
+          <p class="meta">Fedora root password is temporary · lock or change it</p>
         </article>
       </div>
     </section>
@@ -151,7 +167,7 @@
             <tr><td>Session</td><td><code>lapis-configs</code>, <code>lapis-utils</code>, <code>lapis-hotspot</code>, <code>lapis-adbd</code></td><td>USB address, slot and charge tools, the hotspot, and the ADB gadget.</td></tr>
             <tr><td>Fingerprint</td><td><code>lapis-fingerprint</code>, <code>fprintd</code></td><td>Goodix trusted application and the GNOME enrollment path.</td></tr>
             <tr><td>Cameras and sensors</td><td><code>libcamera</code>, <code>qrtr</code>, <code>hexagonrpc</code>, <code>iio-sensor-proxy</code>, <code>lapis-sensor-proxy</code></td><td>Camera pipeline and the sensor processor services.</td></tr>
-            <tr><td>Graphics and other</td><td><code>mesa</code>, <code>wireless-regdb</code>, <code>waydroid</code></td><td>The Adreno userspace, the regulatory database, and Waydroid.</td></tr>
+            <tr><td>Graphics and other</td><td><code>mesa</code>, <code>wireless-regdb</code>, <code>waydroid</code> on Arch</td><td>The Adreno userspace and the regulatory database. The Arch metapackage depends on Waydroid. The Fedora metapackage and the Fedora image package lists do not install it.</td></tr>
           </tbody>
         </table>
       </div>
