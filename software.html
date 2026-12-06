@@ -4,12 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Software · Lapis</title>
-  <meta name="description" content="Fedora and EndeavourOS images for the Yoga Tab Plus, and the packages that support the tablet.">
+  <meta name="description" content="Fedora and EndeavourOS images, GNOME Shell extensions, Dolby/pen/camera utilities, and the packages that support the Yoga Tab Plus.">
   <link rel="canonical" href="https://lenovo-yoga-tab-plus.github.io/lapis/software.html">
   <meta property="og:title" content="Software · Lapis">
-  <meta property="og:description" content="Fedora and EndeavourOS images for the Yoga Tab Plus, and the packages that support the tablet.">
+  <meta property="og:description" content="Fedora and EndeavourOS images, GNOME Shell extensions, Dolby/pen/camera utilities, and the packages that support the Yoga Tab Plus.">
   <meta property="og:url" content="https://lenovo-yoga-tab-plus.github.io/lapis/software.html">
+  <meta property="og:image" content="https://lenovo-yoga-tab-plus.github.io/lapis/images/desktop.jpg">
   <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0c0e13">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,39 +66,79 @@
   </header>
   <main class="page" id="content">
     <p class="eyebrow">Software</p>
-    <h1 class="page-title">Images, repositories, and the device packages.</h1>
-    <p class="summary">Fedora 45 and EndeavourOS each have a GNOME archive and a Plasma archive. Both desktops install the lapis device stack. Single boot writes the root image to <code>userdata</code>. Multiboot writes it to a partition whose name you choose.</p>
+    <h1 class="page-title">Images, utilities, extensions, and device packages.</h1>
+    <p class="summary">Fedora 45 and EndeavourOS each provide a GNOME archive and a Plasma archive built on the same lapis device stack. Single boot writes the root image to <code>userdata</code>. Multiboot writes it to a partition whose name you choose.</p>
 
-    <section class="section">
+    <section class="section" id="downloads">
       <div class="section-intro">
         <h2>Downloads</h2>
-        <p>CircleCI artifact URLs expire, so this page does not link them. No persistent GitHub Release URL for these images is recorded in the project, and no checksum is listed here. When a release exists, the zip and the <code>SHA256SUMS</code> file inside it are on the Releases page. The installation steps are on the <a href="guide.html">installation page</a>.</p>
+        <p>CircleCI artifact URLs expire, so this page does not link them. Check the GitHub Releases page for published archives and <code>SHA256SUMS</code>. Flashing steps are on the <a href="guide.html">installation page</a>.</p>
       </div>
       <div class="layout-2">
         <article class="entry">
           <h3>Fedora 45 GNOME</h3>
-          <p>Root label <code>fedora-lapis</code>. Files are <code>fedora_esp.raw</code>, <code>fedora_boot.raw</code>, <code>fedora_linuxboot.raw</code>, and <code>fedora_rootfs.raw</code>. The old CircleCI link for the 3 December 2026 zip has been removed because it expires.</p>
-          <p class="meta">Placeholder · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/Fedora-lapis/releases">Fedora-lapis releases</a></p>
+          <p>Root label <code>fedora-lapis</code>. Files are <code>fedora_esp.raw</code>, <code>fedora_boot.raw</code>, <code>fedora_linuxboot.raw</code>, and <code>fedora_rootfs.raw</code>.</p>
+          <p class="meta"><a href="https://github.com/Lenovo-Yoga-Tab-Plus/Fedora-lapis/releases">Fedora-lapis releases</a></p>
         </article>
         <article class="entry">
           <h3>Fedora 45 Plasma</h3>
-          <p>The same device stack as the GNOME image, with the Plasma session. The old CircleCI link for the 3 December 2026 zip has been removed because it expires.</p>
-          <p class="meta">Placeholder · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/Fedora-lapis/releases">Fedora-lapis releases</a></p>
+          <p>The same device stack as the GNOME image, with the KDE Plasma session and SDDM.</p>
+          <p class="meta"><a href="https://github.com/Lenovo-Yoga-Tab-Plus/Fedora-lapis/releases">Fedora-lapis releases</a></p>
         </article>
         <article class="entry">
           <h3>EndeavourOS GNOME</h3>
-          <p>Root label <code>eos-lapis</code>. Files are <code>endeavouros_esp.raw</code>, <code>endeavouros_boot.raw</code>, <code>endeavouros_linuxboot.raw</code>, and <code>endeavouros_rootfs.raw</code>. The old CircleCI link for the 3 December 2026 zip has been removed because it expires.</p>
-          <p class="meta">Placeholder · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/endeavouros-lapis/releases">EndeavourOS-lapis releases</a></p>
+          <p>Root label <code>eos-lapis</code>. Files are <code>endeavouros_esp.raw</code>, <code>endeavouros_boot.raw</code>, <code>endeavouros_linuxboot.raw</code>, and <code>endeavouros_rootfs.raw</code>.</p>
+          <p class="meta"><a href="https://github.com/Lenovo-Yoga-Tab-Plus/endeavouros-lapis/releases">EndeavourOS-lapis releases</a></p>
         </article>
         <article class="entry">
           <h3>EndeavourOS Plasma</h3>
-          <p>The same device stack as the GNOME image, with the Plasma session. The old CircleCI link for the 3 December 2026 zip has been removed because it expires.</p>
-          <p class="meta">Placeholder · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/endeavouros-lapis/releases">EndeavourOS-lapis releases</a></p>
+          <p>The same device stack as the GNOME image, with the KDE Plasma session and SDDM.</p>
+          <p class="meta"><a href="https://github.com/Lenovo-Yoga-Tab-Plus/endeavouros-lapis/releases">EndeavourOS-lapis releases</a></p>
         </article>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="utilities">
+      <div class="section-intro">
+        <h2>Utilities &amp; GNOME extensions</h2>
+        <p><code>lapis-utils</code> and <code>lapis-hotspot</code> ship desktop settings apps, CLI tools, and three GNOME Shell Quick Settings extensions (<code>dolby@lapis</code>, <code>pen@lapis</code>, and <code>torch@lapis</code>, compatible with GNOME Shell 48–52).</p>
+      </div>
+      <div class="layout-2">
+        <article class="entry">
+          <h3>Dolby Audio (<code>lapis-dolby</code>)</h3>
+          <p>Live PipeWire filter-chain with event-driven sink following (<code>pactl subscribe</code>), per-output remembered settings for Speakers, Headphones, and Bluetooth, 20-band Lunaris EQ presets, bass curves (Balanced/Deep/Wide), dialogue enhancer, surround widening, and volume boost. Controlled from <code>lapis-dolby-settings</code> or the <code>dolby@lapis</code> Quick Settings profile menu.</p>
+          <pre data-label="dolby"><code>lapis-dolby status --json
+lapis-dolby profile movie
+lapis-dolby geq clear
+lapis-dolby dialog 8
+lapis-dolby surround 96
+lapis-dolby reset</code></pre>
+        </article>
+        <article class="entry">
+          <h3>Tab Pen Pro (<code>lapis-pen-settings</code>)</h3>
+          <p><code>pen@lapis</code> provides a Quick Settings menu (Floating Toolbox &amp; Palm Rejection switches, battery/dock readout, quick actions) and a rotation-aware, edge-snapping floating toolbox. <code>lapis-pen-button</code> adds Bluetooth tail-button actions (toolbox, screenshot, Easy Jot, undo, media play/pause, slide next/prev, palm toggle) plus NT36532E pen tip vibration, extended 483 µs uplink, and touch response modes.</p>
+          <p class="meta">pen@lapis · lapis-pen-button · lapis-pen-settings</p>
+        </article>
+        <article class="entry">
+          <h3>Cameras &amp; Torch (<code>lapis-camera</code>)</h3>
+          <p>Inspect all three camera sensors (GC13A0, SC202CS macro, GC13A2), privacy LED, torch brightness, and libcamera detection, or move the rear GT9772B voice-coil focus lens to calibrated presets (<code>infinity</code>, <code>normal</code>, <code>document</code>, <code>macro</code>, or <code>0..1023</code>). <code>torch@lapis</code> adds a Quick Settings brightness menu (20%, 45%, 75%, 100%) backed by <code>lapis-flashlight</code>.</p>
+          <pre data-label="camera"><code>lapis-camera status
+lapis-camera focus document
+lapis-flashlight toggle 75</code></pre>
+        </article>
+        <article class="entry">
+          <h3>Power, display, clock &amp; hotspot</h3>
+          <p><code>lapis-charge</code> controls hardware battery charge limits with named presets and a readable summary. <code>lapis-qdcm</code> manages display gamma and persisted white-point presets (<code>linear</code>, <code>warm</code>, <code>reading</code>, <code>cool</code>). <code>lapis-autobright</code> resets its learned slider offset on <code>SIGUSR1</code>. <code>lapis-clock status</code> inspects the PMIC RTC and UEFI offset, and <code>lapis-hotspot clients</code> lists connected stations.</p>
+          <pre data-label="utils"><code>lapis-charge summary
+sudo lapis-charge preset conservation --save
+lapis-qdcm warm
+lapis-clock status
+sudo lapis-hotspot clients</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="desktops">
       <div class="section-intro">
         <h2>Desktop images</h2>
         <p>Choose the session when the image is built. The device stack underneath the desktop is the same.</p>
@@ -104,7 +146,7 @@
       <div class="layout-2">
         <article class="entry">
           <h3>GNOME</h3>
-          <p>GDM, GNOME Shell, Firefox, and GNOME Initial Setup. Fingerprint enrollment is in Settings → System → Users. The image enables <code>gdm.service</code>.</p>
+          <p>GDM, GNOME Shell with <code>dolby@lapis</code>, <code>pen@lapis</code>, and <code>torch@lapis</code>, Firefox, and GNOME Initial Setup. Fingerprint enrollment is in Settings → System → Users. The image enables <code>gdm.service</code>.</p>
           <p class="meta">gnome-shell · gdm · firefox</p>
           <figure class="shot">
             <img loading="lazy" src="images/desktop.jpg" alt="EndeavourOS GNOME desktop on the Yoga Tab Plus." width="2000" height="1250">
@@ -129,7 +171,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="archives">
       <div class="section-intro">
         <h2>Archive contents</h2>
         <p>Each archive also contains <code>silicium.img</code>, <code>vbmeta_stock.img</code>, <code>BUILDINFO.txt</code>, and <code>SHA256SUMS</code>. The prefix is <code>fedora</code> or <code>endeavouros</code>. The flashing procedure is on the <a href="guide.html#flash">installation page</a>.</p>
@@ -152,7 +194,7 @@
       <p>The default package repository is <a href="https://lenovo-yoga-tab-plus.github.io/lapis-pkgs/repo/">lenovo-yoga-tab-plus.github.io/lapis-pkgs/repo/</a>. The pacman section name is <code>lapis-pkgs</code>.</p>
     </section>
 
-    <section class="section">
+    <section class="section" id="metapkg">
       <div class="section-intro">
         <h2>lapis-metapkg</h2>
         <p>The metapackage has no files of its own. Installing it pulls the packages that make the tablet usable. The image also adds the generic Qualcomm and ath12k firmware packages, which are not dependencies of the metapackage.</p>
@@ -163,17 +205,17 @@
           <tbody>
             <tr><td>Kernel and firmware</td><td><code>linux-lapis</code>, <code>lenovo-lapis-firmware</code></td><td>Kernel, modules, the TB520FU device tree, and the device firmware blobs.</td></tr>
             <tr><td>Boot</td><td><code>lapis-dracut</code>, <code>lapis-grub-config</code></td><td>The initramfs that mounts the root label, and the GRUB menu that loads it.</td></tr>
-            <tr><td>Audio</td><td><code>alsa-ucm-conf-sm8650</code>, <code>lapis-sound-conf</code></td><td>Speaker, headphone, and microphone profiles for the <code>Lenovo-TB520FU</code> card.</td></tr>
-            <tr><td>Session</td><td><code>lapis-configs</code>, <code>lapis-utils</code>, <code>lapis-hotspot</code>, <code>lapis-adbd</code></td><td>USB address, slot and charge tools, the hotspot, and the ADB gadget.</td></tr>
+            <tr><td>Audio</td><td><code>alsa-ucm-conf-sm8650</code>, <code>lapis-sound-conf</code></td><td>Speaker, headphone, and microphone UCM profiles, Audioreach topology, and WirePlumber rules for <code>Lenovo-TB520FU</code>.</td></tr>
+            <tr><td>Session and tools</td><td><code>lapis-configs</code>, <code>lapis-utils</code>, <code>lapis-hotspot</code>, <code>lapis-adbd</code></td><td>Soft ISP camera tuning (<code>gc13a0</code>, <code>gc13a2</code>, <code>sc202cs</code>), Dolby DSP &amp; settings, Tab Pen Pro tools, <code>lapis-camera</code>, torch, charge limits, QDCM gamma, clock, slot helper, GNOME extensions, concurrent hotspot, and USB gadget.</td></tr>
             <tr><td>Fingerprint</td><td><code>lapis-fingerprint</code>, <code>fprintd</code></td><td>Goodix trusted application and the GNOME enrollment path.</td></tr>
-            <tr><td>Cameras and sensors</td><td><code>libcamera</code>, <code>qrtr</code>, <code>hexagonrpc</code>, <code>iio-sensor-proxy</code>, <code>lapis-sensor-proxy</code></td><td>Camera pipeline and the sensor processor services.</td></tr>
-            <tr><td>Graphics and other</td><td><code>mesa</code>, <code>wireless-regdb</code>, <code>waydroid</code> on Arch</td><td>The Adreno userspace and the regulatory database. The Arch metapackage depends on Waydroid. The Fedora metapackage and the Fedora image package lists do not install it.</td></tr>
+            <tr><td>Cameras and sensors</td><td><code>libcamera</code>, <code>qrtr</code>, <code>hexagonrpc</code>, <code>iio-sensor-proxy</code>, <code>lapis-sensor-proxy</code></td><td>Camera pipeline (with <code>libcamera-lapis</code> GC13A0/GC13A2/SC202CS helper patches) and the sensor processor services.</td></tr>
+            <tr><td>Graphics and other</td><td><code>mesa</code>, <code>wireless-regdb</code>, <code>waydroid</code> on Arch</td><td>The Adreno userspace and the regulatory database. The Arch metapackage depends on Waydroid. The Fedora metapackage and image package lists do not install it.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="slot-tools">
       <div class="section-intro">
         <h2>Slot tools</h2>
         <p><code>lapis-utils</code> installs <code>lapis-slot</code>. <code>lapis-slot status</code> prints the current slot. <code>mark-boot-successful.service</code> runs <code>lapis-slot mark-successful</code> after Linux has booted, which records success for the running slot. Changing the active slot remains a fastboot operation.</p>
@@ -183,28 +225,28 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="kshim-note">
       <div class="section-intro">
         <h2>kShim</h2>
         <p>kShim is the optional boot menu on the stock B slot. It is not part of the device metapackage and it is not written by the image flasher. The build, the signature rules, and the restore command are on the <a href="kshim.html">kShim page</a>.</p>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="repos">
       <div class="section-intro">
         <h2>Repositories</h2>
         <p>Kernel development, package builds, and this website are separate repositories under the same project.</p>
       </div>
       <div class="sources">
         <a class="source" href="https://github.com/Lenovo-Yoga-Tab-Plus/linux-lapis"><strong>linux-lapis</strong><span>Kernel source. The defconfig is <code>lapis_defconfig</code> and <code>LOCALVERSION</code> is <code>-lapis</code>.</span></a>
-        <a class="source" href="https://github.com/Lenovo-Yoga-Tab-Plus/lapis-pkgs"><strong>lapis-pkgs</strong><span>PKGBUILDs for the device stack and the pacman database published on GitHub Pages.</span></a>
+        <a class="source" href="https://github.com/Lenovo-Yoga-Tab-Plus/lapis-pkgs"><strong>lapis-pkgs</strong><span>Arch PKGBUILDs, Fedora RPM specs, and the package database published on GitHub Pages.</span></a>
         <a class="source" href="https://github.com/Lenovo-Yoga-Tab-Plus/lapis"><strong>lapis</strong><span>This website, the installation guide, and <code>unlock-bootloader.py</code>.</span></a>
       </div>
     </section>
   </main>
   <footer class="footer">
     <span>Lapis · Lenovo Yoga Tab Plus · TB520FU</span>
-    <span><a href="guide.html">Installation</a></span>
+    <span><a href="guide.html">Installation</a> · <a href="hardware.html">Hardware</a> · <a href="kshim.html">kShim</a> · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/lapis">Site source</a></span>
   </footer>
   <script src="js/site.js"></script>
 </body>
