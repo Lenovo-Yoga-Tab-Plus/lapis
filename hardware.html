@@ -9,7 +9,9 @@
   <meta property="og:title" content="Hardware · Lapis">
   <meta property="og:description" content="Platform, boot chain, partition map, and device status for the Lenovo Yoga Tab Plus Linux port.">
   <meta property="og:url" content="https://lenovo-yoga-tab-plus.github.io/lapis/hardware.html">
+  <meta property="og:image" content="https://lenovo-yoga-tab-plus.github.io/lapis/images/tablet-front.jpg">
   <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0c0e13">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,7 +69,7 @@
     <h1 class="page-title">The board, the boot chain, and what is supported.</h1>
     <p class="summary">Lapis targets the Lenovo Yoga Tab Plus, codename lapis, model TB520FU. The SoC is the Wi-Fi Snapdragon 8 Gen 3. The device tree is <code>sm8650-lenovo-tb520fu</code>. Silicium starts from the A slot, GRUB loads the kernel and initramfs from the volume labeled <code>boot</code>, and the root filesystem is labeled <code>fedora-lapis</code> or <code>eos-lapis</code>.</p>
 
-    <section class="section">
+    <section class="section" id="platform">
       <div class="section-intro">
         <h2>Platform</h2>
         <p>Memory and storage figures are from the bring-up unit. The display, wireless, audio, and camera parts are board-level components of the TB520FU.</p>
@@ -79,17 +81,18 @@
             <tr><td>System on chip</td><td>Qualcomm SM8650P / APQ8650, Adreno 750. Compatible string <code>lenovo,tb520fu</code>, <code>qcom,sm8650</code>.</td></tr>
             <tr><td>Memory</td><td>16 GB LPDDR5X on the bring-up tablet.</td></tr>
             <tr><td>Storage</td><td>256 GB UFS 4.0. Logical and physical sector size 4096 bytes.</td></tr>
-            <tr><td>Display</td><td>Tianma or BOE NT36532, 2944 × 1840, dual DSI, DSC, refresh rates up to 144 Hz. Compatibles <code>lenovo,tb520fu-tianma-nt36532</code> and <code>lenovo,tb520fu-boe-nt36532</code>. Backlight is a pair of Kinetic KTZ8866 controllers.</td></tr>
-            <tr><td>Touch and pen</td><td>Novatek NT36532E over SPI. Touch and pen input are <code>nt36532e_ts</code>. <code>lenovo_tb520fu_pen</code> is the pen-dock charger.</td></tr>
-            <tr><td>Keyboard cover</td><td>Pogo keyboard and clickpad. The hall sensor reports <code>SW_LID</code>. Closing the cover suspends, including on external power. <code>HandleLidSwitch=suspend</code> and <code>HandleLidSwitchExternalPower=suspend</code>.</td></tr>
-            <tr><td>Wireless</td><td>WCN7850. Wi-Fi 7 via ath12k, Bluetooth via hci_qca. Factory addresses are stored in persist.</td></tr>
+            <tr><td>Display</td><td>Tianma or BOE NT36532, 2944 × 1840, dual DSI, DSC, seamless live 144 Hz / 120 Hz DFPS (automatic 120 Hz on pen proximity, 144 Hz on lift). Compatibles <code>lenovo,tb520fu-tianma-nt36532</code> and <code>lenovo,tb520fu-boe-nt36532</code>. Backlight is a pair of Kinetic KTZ8866 controllers; gamma/white-point modes via <code>lapis-qdcm</code>.</td></tr>
+            <tr><td>Touch and pen</td><td>Novatek NT36532E over SPI (<code>nt36532e_ts</code>) with sysfs controls for <code>pen_vibrator</code>, <code>pen_uplink</code> (372 µs / 483 µs), <code>game_mode</code> (0–2), and <code>pen_id</code>. <code>lenovo_tb520fu_pen</code> is the pen-dock charger.</td></tr>
+            <tr><td>Keyboard cover</td><td>Pogo keyboard, clickpad, and <code>SW_TABLET_MODE</code>. The hall sensor reports <code>SW_LID</code>. Closing the cover suspends, including on external power (<code>HandleLidSwitch=suspend</code> and <code>HandleLidSwitchExternalPower=suspend</code>).</td></tr>
+            <tr><td>Wireless</td><td>WCN7850. Wi-Fi 7 via <code>ath12k</code>, Bluetooth via <code>hci_qca</code>, concurrent STA+AP hotspot (including 6 GHz WPA3 SAE) via <code>lapis-hotspot</code>. Factory addresses are stored in persist.</td></tr>
             <tr><td>USB</td><td>USB-C, USB Power Delivery, dual data role. Gadget networking uses <code>usb0</code> at <code>172.16.42.1/24</code>.</td></tr>
-            <tr><td>Audio</td><td>Six AW88461 smart amplifiers. Card, UCM, and topology name: <code>Lenovo-TB520FU</code>. Internal microphones are AMIC1 and AMIC4 on the WCD9395.</td></tr>
-            <tr><td>Cameras</td><td>Rear GalaxyCore GC13A0. Rear macro SmartSens SC202CS, 1600 × 1200, one MIPI lane. Front GalaxyCore GC13A2. The main and front cameras are exposed through libcamera.</td></tr>
-            <tr><td>Fingerprint</td><td>Goodix sensor in the power button. Match and storage stay inside the TEE. Integrated with fprintd and GNOME. Beta.</td></tr>
-            <tr><td>Sensors</td><td>Ambient light, accelerometer, and proximity, through iio-sensor-proxy. <code>90-lapis-ssc.rules</code> sets <code>ssc-accel</code>, <code>ssc-light</code>, and <code>ssc-proximity</code>. The compass is not in that list.</td></tr>
+            <tr><td>Audio</td><td>Six AW88461 smart amplifiers. Card, UCM, and topology name: <code>Lenovo-TB520FU</code>. Internal microphones are AMIC1 and AMIC4 on the WCD9395. Live per-output Dolby DSP runs in PipeWire via <code>lapis-dolby</code>.</td></tr>
+            <tr><td>Cameras and torch</td><td>Rear 13 MP GalaxyCore GC13A0 (<code>0x11</code>) paired with Giantec GT9772B voice-coil focus actuator (<code>0x0c</code>, calibrated infinity ~210 / macro ~480); rear 2 MP macro SmartSens SC202CS (<code>0x36</code>, 1600 × 1200, 1 MIPI lane @ 288 MHz, writable <code>V4L2_CID_VBLANK</code>, Soft ISP tuning); front 13 MP GC13A2 (<code>0x39</code>). Kernel drives the front privacy indicator LED; PM8550 flash channels 0+3 drive <code>white:torch</code>.</td></tr>
+            <tr><td>Battery and charging</td><td><code>qcom-battmgr-bat</code> with hardware start/end charge thresholds managed by <code>lapis-charge</code> (<code>conservation</code>, <code>balanced</code>, <code>travel</code>, <code>full</code>).</td></tr>
+            <tr><td>Fingerprint</td><td>Goodix sensor in the power button. Match and storage stay inside the TEE. Integrated with <code>fprintd</code> and GNOME. Beta.</td></tr>
+            <tr><td>Sensors</td><td>Ambient light, accelerometer, and proximity through <code>iio-sensor-proxy</code>. <code>90-lapis-ssc.rules</code> sets <code>ssc-accel</code>, <code>ssc-light</code>, and <code>ssc-proximity</code>. The compass is not in that list.</td></tr>
             <tr><td>Vibrator</td><td><code>qcom-hv-haptics</code> on PM8550B, <code>qcom,vmax-mv</code> 1700.</td></tr>
-            <tr><td>Suspend</td><td>s2idle, from <code>mem_sleep_default=s2idle</code> on the image command line. The power button is a wake source. Closing the folio also suspends.</td></tr>
+            <tr><td>Suspend</td><td><code>s2idle</code>, from <code>mem_sleep_default=s2idle</code> on the image command line. The power button and pogo cover wake the tablet.</td></tr>
           </tbody>
         </table>
       </div>
@@ -125,7 +128,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="boot-chain">
       <div class="section-intro">
         <h2>Boot chain</h2>
         <p><code>pstoredump</code> is shared by every Linux install. Single boot also uses the stock <code>lenovocust</code> volume for the kernel. Multiboot uses <code>linuxboot</code> instead. The Android boot image on <code>boot_b</code> is independent of those volumes.</p>
@@ -165,7 +168,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="partitions">
       <div class="section-intro">
         <h2>Images and partitions</h2>
         <p>These images are in every archive. Single boot sends the root image to <code>userdata</code>. Multiboot sends it to the partition name you chose. Both paths erase <code>dtbo_a</code> and write <code>vbmeta_stock.img</code> to <code>vbmeta_a</code> with verity and verification disabled.</p>
@@ -185,43 +188,52 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="matrix">
       <div class="section-intro">
         <h2>Support matrix</h2>
-        <p>Eighteen of the twenty tracked devices are working in the desktop session. Fingerprint enrollment and verification are integrated and remain beta. The compass is omitted from the sensor-proxy rule.</p>
+        <p>Filter by state to inspect every tracked subsystem on the TB520FU. Fingerprint enrollment and verification are integrated and remain beta; the compass is omitted from the sensor-proxy rule.</p>
       </div>
-      <div class="table-scroll">
-        <table>
-          <thead><tr><th>Group</th><th>Device</th><th>State</th></tr></thead>
-          <tbody>
-            <tr><td class="group" rowspan="7">Display and input</td><td>Panel</td><td><span class="state ok">Working</span></td></tr>
-            <tr><td>Touch</td><td><span class="state ok">Working</span></td></tr>
-            <tr><td>Pen</td><td><span class="state ok">Working</span></td></tr>
-            <tr><td>Folio cover</td><td><span class="state ok">Working</span></td></tr>
-            <tr><td>Keyboard</td><td><span class="state ok">Working</span></td></tr>
-            <tr><td>Clickpad</td><td><span class="state ok">Working</span></td></tr>
-            <tr><td>Fingerprint</td><td><span class="state beta">Beta</span></td></tr>
-            <tr><td class="group" rowspan="3">Connectivity</td><td>Wi-Fi</td><td><span class="state ok">Working</span></td></tr>
-            <tr><td>Bluetooth</td><td><span class="state ok">Working</span></td></tr>
-            <tr><td>USB network</td><td><span class="state ok">Working</span></td></tr>
-            <tr><td class="group" rowspan="5">Camera and audio</td><td>Rear camera</td><td><span class="state ok">Working</span></td></tr>
-            <tr><td>Front camera</td><td><span class="state ok">Working</span></td></tr>
-            <tr><td>Speakers</td><td><span class="state ok">Working</span></td></tr>
-            <tr><td>Internal microphones</td><td><span class="state ok">Working</span></td></tr>
-            <tr><td>Headset microphone</td><td><span class="state ok">Working</span></td></tr>
-            <tr><td class="group" rowspan="5">Sensors and power</td><td>Light sensor</td><td><span class="state ok">Working</span></td></tr>
-            <tr><td>Orientation</td><td><span class="state ok">Working</span></td></tr>
-            <tr><td>Proximity</td><td><span class="state ok">Working</span></td></tr>
-            <tr><td>Compass</td><td><span class="state gap">Not exposed</span></td></tr>
-            <tr><td>Suspend</td><td><span class="state ok">Working</span></td></tr>
-          </tbody>
-        </table>
+      <div data-status-table>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Group</th><th>Device</th><th>State</th></tr></thead>
+            <tbody>
+              <tr><td class="group" rowspan="7">Display and input</td><td>Panel (2944 × 1840, 144/120 Hz DFPS)</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Touchscreen</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Tab Pen Pro &amp; dock charger</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Folio cover &amp; hall sensor</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Pogo keyboard</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Clickpad</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Fingerprint (Goodix TEE)</td><td><span class="state beta">Beta</span></td></tr>
+              <tr><td class="group" rowspan="4">Connectivity</td><td>Wi-Fi 7 (WCN7850)</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Concurrent hotspot (2.4 / 5 / 6 GHz)</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Bluetooth</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>USB gadget networking</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td class="group" rowspan="9">Camera and audio</td><td>Rear 13 MP camera (GC13A0)</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Rear camera focus lens (GT9772B)</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Rear 2 MP macro camera (SC202CS)</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Front 13 MP camera (GC13A2)</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Rear torch &amp; camera privacy LED</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>6-speaker array &amp; Dolby DSP</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Headphone output</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Internal microphones</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Headset microphone</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td class="group" rowspan="7">Sensors and power</td><td>Ambient light &amp; auto-brightness</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Accelerometer / auto-rotation</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Proximity sensor</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Haptics motor (PM8550B)</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Charge limits (battmgr)</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Suspend (s2idle)</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Compass</td><td><span class="state gap">Not exposed</span></td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
   </main>
   <footer class="footer">
     <span>Lapis · Lenovo Yoga Tab Plus · TB520FU</span>
-    <span><a href="guide.html">Installation</a> · <a href="software.html">Software</a></span>
+    <span><a href="guide.html">Installation</a> · <a href="software.html">Software</a> · <a href="kshim.html">kShim</a> · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/lapis">Site source</a></span>
   </footer>
   <script src="js/site.js"></script>
 </body>
