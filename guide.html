@@ -250,8 +250,8 @@ fprintd-verify</code></pre>
         <p>The login screen and the lock screen use <code>pam_fprintd</code>. Keep the account password as the fallback. The reader is in beta.</p>
 
         <h2 id="first-boot">First boot</h2>
-        <p>Wait until the Silicium menu is visible and Internal Storage is highlighted. A short press of the power button is Enter and continues the boot. A long press resets. From the GRUB menu, a long press returns to fastboot. EndeavourOS and Fedora GRUB each wait 15 seconds. Both default to Linux.</p>
-        <p>Leave the GRUB selection on Linux. An Android entry in that menu does not boot ZUI. Android is selected from fastboot, by activating the B slot.</p>
+        <p>Wait until the Silicium menu is visible and Internal Storage is highlighted. A short press of the power button is Enter and continues the boot. A long press resets. From the GRUB menu, a long press returns to fastboot. EndeavourOS (entry <strong>EndeavourOS</strong>) and Fedora GRUB each wait 15 seconds.</p>
+        <p>Android is not booted from GRUB — select Android from fastboot with <code>fastboot set_active b</code> (or install the optional <a href="kshim.html">kShim</a> menu on the B slot).</p>
         <p>GNOME runs initial setup and creates the desktop account. Plasma signs in once as root and asks for a user, then locks root. The GNOME EndeavourOS image locks root at build time. A public EndeavourOS image does not install the maintainer SSH key and does not enable <code>sshd</code>. A local build can opt in with <code>LAPIS_INSTALL_SSH_KEY=1</code>, which also sets <code>PermitRootLogin prohibit-password</code>. This guide does not use <code>ssh root@172.16.42.1</code> as a login.</p>
         <p>Fedora’s GNOME image locks root. Fedora’s Plasma image sets the root password to <code>root</code> only so the first-boot dialog can sign in, then runs <code>passwd -l root</code> after the user account exists. The hostname starts as <code>lapis</code>. <code>usb0</code> is <code>172.16.42.1/24</code> when the USB gadget is up: NetworkManager on Fedora, systemd-networkd on EndeavourOS. That address is not a root login for a public image.</p>
         <p>EndeavourOS GRUB ships this kernel command line:</p>
@@ -261,7 +261,7 @@ fprintd-verify</code></pre>
         <p>On first boot, systemd grows the root filesystem until it fills the partition that holds that label. That partition is <code>userdata</code> after a single boot, or <code>LINUX_NAME</code> after a multiboot install.</p>
 
         <h2 id="post-install">Post-install tools</h2>
-        <p>Once you are in the desktop session, GNOME Quick Settings includes menu tiles for <strong>Dolby</strong> (per-output profiles and EQ), <strong>Tab Pen Pro</strong> (floating toolbox, palm rejection, battery), and <strong>Torch</strong> (brightness presets). The companion CLI helpers are installed by <code>lapis-utils</code> and <code>lapis-hotspot</code>:</p>
+        <p>Once you are in the desktop session, GNOME includes extensions for <strong>Dolby</strong> (per-output profiles and EQ), <strong>Tab Pen Pro</strong> (floating toolbox, palm rejection, battery), <strong>Torch</strong> (brightness presets), and <strong>Lapis OSK</strong> (<code>osk@lapis</code> desktop/compact touch keyboard). GNOME Power Mode switches between the tablet-tuned <code>lapis-balanced</code> and <code>lapis-performance</code> <code>tuned</code> profiles. Companion CLI helpers are installed by <code>lapis-utils</code> and <code>lapis-hotspot</code>:</p>
         <pre data-label="shell"><code>lapis-charge summary                       # battery health, power draw, and limits
 sudo lapis-charge preset conservation --save  # cap charging at 75–80% across reboots
 lapis-dolby profile movie                  # switch Dolby profile (or open Dolby Settings)

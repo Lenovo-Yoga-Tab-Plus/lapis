@@ -71,42 +71,45 @@
 
     <section class="section" id="downloads">
       <div class="section-intro">
-        <h2>Downloads</h2>
-        <p>CircleCI artifact URLs expire, so this page does not link them. Check the GitHub Releases page for published archives and <code>SHA256SUMS</code>. Flashing steps are on the <a href="guide.html">installation page</a>.</p>
+        <h2>Downloads · 2026-12-07</h2>
+        <p>Direct CircleCI build archives from <strong>2026-12-07</strong>. CircleCI artifact links eventually expire — if a link expires, grab the archived release and <code>SHA256SUMS</code> from GitHub Releases. Flashing steps are on the <a href="guide.html">installation page</a>.</p>
       </div>
       <div class="layout-2">
         <article class="entry">
           <h3>Fedora 45 GNOME</h3>
           <p>Root label <code>fedora-lapis</code>. Files are <code>fedora_esp.raw</code>, <code>fedora_boot.raw</code>, <code>fedora_linuxboot.raw</code>, and <code>fedora_rootfs.raw</code>.</p>
-          <p class="meta"><a href="https://github.com/Lenovo-Yoga-Tab-Plus/Fedora-lapis/releases">Fedora-lapis releases</a></p>
+          <p class="meta"><a href="https://output.circle-artifacts.com/output/job/69ee967f-f96f-4d59-a07c-f74026eb91c1/artifacts/0/output/fedora-lapis-gnome-20261207.zip">Download fedora-lapis-gnome-20261207.zip</a> · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/Fedora-lapis/releases">GitHub Releases</a></p>
         </article>
         <article class="entry">
           <h3>Fedora 45 Plasma</h3>
           <p>The same device stack as the GNOME image, with the KDE Plasma session and SDDM.</p>
-          <p class="meta"><a href="https://github.com/Lenovo-Yoga-Tab-Plus/Fedora-lapis/releases">Fedora-lapis releases</a></p>
+          <p class="meta"><a href="https://output.circle-artifacts.com/output/job/69ee967f-f96f-4d59-a07c-f74026eb91c1/artifacts/0/output/fedora-lapis-plasma-20261207.zip">Download fedora-lapis-plasma-20261207.zip</a> · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/Fedora-lapis/releases">GitHub Releases</a></p>
         </article>
         <article class="entry">
           <h3>EndeavourOS GNOME</h3>
           <p>Root label <code>eos-lapis</code>. Files are <code>endeavouros_esp.raw</code>, <code>endeavouros_boot.raw</code>, <code>endeavouros_linuxboot.raw</code>, and <code>endeavouros_rootfs.raw</code>.</p>
-          <p class="meta"><a href="https://github.com/Lenovo-Yoga-Tab-Plus/endeavouros-lapis/releases">EndeavourOS-lapis releases</a></p>
+          <p class="meta"><a href="https://output.circle-artifacts.com/output/job/3c5651ef-b9be-47f6-9a2f-dabf58256813/artifacts/0/images/endeavouros-lapis-gnome-20261207.zip">Download endeavouros-lapis-gnome-20261207.zip</a> · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/endeavouros-lapis/releases">GitHub Releases</a></p>
         </article>
         <article class="entry">
           <h3>EndeavourOS Plasma</h3>
           <p>The same device stack as the GNOME image, with the KDE Plasma session and SDDM.</p>
-          <p class="meta"><a href="https://github.com/Lenovo-Yoga-Tab-Plus/endeavouros-lapis/releases">EndeavourOS-lapis releases</a></p>
+          <p class="meta"><a href="https://output.circle-artifacts.com/output/job/3c5651ef-b9be-47f6-9a2f-dabf58256813/artifacts/0/images/endeavouros-lapis-plasma-20261207.zip">Download endeavouros-lapis-plasma-20261207.zip</a> · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/endeavouros-lapis/releases">GitHub Releases</a></p>
         </article>
+      </div>
+      <div class="callout" style="margin-top:1.2rem">
+        <p><strong>What’s new in 2026-12-07:</strong> <strong>1000 Hz + MGLRU + THP=madvise + fq_codel</strong> kernel; custom <code>lapis-balanced</code> / <code>lapis-performance</code> <code>tuned</code> profiles (10 ms GPU/UFS devfreq polling, UFS <code>none</code> scheduler, ZRAM tuning, ~13 s boot with the 90 s <code>ttyGS0</code> stall removed); <strong>Turnip Vulkan</strong> (<code>vulkan-freedreno</code> / <code>mesa-vulkan-drivers</code>) in <code>lapis-metapkg</code>; new <strong>Lapis OSK (<code>osk@lapis</code>)</strong> GNOME Shell keyboard extension; pop-free <strong>AW88461</strong> cold-start audio and <code>lapis-dolby</code> sink binding; <strong>SC202CS macro camera</strong> 30.3 fps timing, 1×–31.875× gain control, and privacy LED; <strong>50 Hz camera anti-banding</strong> in <code>libcamera-lapis</code>; <strong>HDR</strong> black-level and BT.2020-to-P3 fixes; and clean <strong>EndeavourOS</strong> GRUB menu naming.</p>
       </div>
     </section>
 
     <section class="section" id="utilities">
       <div class="section-intro">
         <h2>Utilities &amp; GNOME extensions</h2>
-        <p><code>lapis-utils</code> and <code>lapis-hotspot</code> ship desktop settings apps, CLI tools, and three GNOME Shell Quick Settings extensions (<code>dolby@lapis</code>, <code>pen@lapis</code>, and <code>torch@lapis</code>, compatible with GNOME Shell 48–52).</p>
+        <p><code>lapis-utils</code> and <code>lapis-hotspot</code> ship desktop settings apps, CLI tools, and four GNOME Shell extensions (<code>dolby@lapis</code>, <code>pen@lapis</code>, <code>torch@lapis</code>, and <code>osk@lapis</code>, compatible with GNOME Shell 48–52).</p>
       </div>
       <div class="layout-2">
         <article class="entry">
           <h3>Dolby Audio (<code>lapis-dolby</code>)</h3>
-          <p>Live PipeWire filter-chain with event-driven sink following (<code>pactl subscribe</code>), per-output remembered settings for Speakers, Headphones, and Bluetooth, 20-band Lunaris EQ presets, bass curves (Balanced/Deep/Wide), dialogue enhancer, surround widening, and volume boost. Controlled from <code>lapis-dolby-settings</code> or the <code>dolby@lapis</code> Quick Settings profile menu.</p>
+          <p>Live PipeWire filter-chain that binds <code>filter.smart.target</code> directly to the active default sink (eliminating first-quantum sample chops on UI sounds and playback), with event-driven sink following (<code>pactl subscribe</code>), per-output remembered settings for Speakers, Headphones, and Bluetooth, 20-band Lunaris EQ presets, bass curves (Balanced/Deep/Wide), dialogue enhancer, surround widening, volume boost, and a <code>dolby@lapis</code> Quick Settings profile menu.</p>
           <pre data-label="dolby"><code>lapis-dolby status --json
 lapis-dolby profile movie
 lapis-dolby geq clear
@@ -115,20 +118,25 @@ lapis-dolby surround 96
 lapis-dolby reset</code></pre>
         </article>
         <article class="entry">
+          <h3>Lapis OSK (<code>osk@lapis</code>)</h3>
+          <p>Tablet-optimized GNOME Shell on-screen keyboard extension with a <strong>Full desktop layout</strong> (number row, shifted punctuation pairs, dual-label keycaps, <code>Esc</code>/<code>Tab</code>/<code>Caps</code>/<code>Ctrl</code>/<code>Alt</code>, 4-way arrows), a <strong>Compact Samsung/Gboard layout</strong> (with working <code>1–0</code> long-press digits on <code>q–p</code>), <strong>Auto Light/Dark</strong> theming following GNOME’s color scheme, one-handed docking, and a top toolbar (Paste, Emoji, live language badge, compact cursor arrows, 1-tap Full/Mini toggle, Settings, Hide).</p>
+          <p class="meta">osk@lapis · org.gnome.shell.extensions.lapis-osk</p>
+        </article>
+        <article class="entry">
           <h3>Tab Pen Pro (<code>lapis-pen-settings</code>)</h3>
           <p><code>pen@lapis</code> provides a Quick Settings menu (Floating Toolbox &amp; Palm Rejection switches, battery/dock readout, quick actions) and a rotation-aware, edge-snapping floating toolbox. <code>lapis-pen-button</code> adds Bluetooth tail-button actions (toolbox, screenshot, Easy Jot, undo, media play/pause, slide next/prev, palm toggle) plus NT36532E pen tip vibration, extended 483 µs uplink, and touch response modes.</p>
           <p class="meta">pen@lapis · lapis-pen-button · lapis-pen-settings</p>
         </article>
         <article class="entry">
           <h3>Cameras &amp; Torch (<code>lapis-camera</code>)</h3>
-          <p>Inspect all three camera sensors (GC13A0, SC202CS macro, GC13A2), privacy LED, torch brightness, and libcamera detection, or move the rear GT9772B voice-coil focus lens to calibrated presets (<code>infinity</code>, <code>normal</code>, <code>document</code>, <code>macro</code>, or <code>0..1023</code>). <code>torch@lapis</code> adds a Quick Settings brightness menu (20%, 45%, 75%, 100%) backed by <code>lapis-flashlight</code>.</p>
+          <p>Inspect all three camera sensors (GC13A0, 30.3 fps SC202CS macro with 1×–31.875× gain &amp; privacy LED, GC13A2), 50 Hz anti-banding Soft ISP tuning, privacy LED, torch brightness, and libcamera detection, or move the rear GT9772B voice-coil focus lens to calibrated presets (<code>infinity</code>, <code>normal</code>, <code>document</code>, <code>macro</code>, or <code>0..1023</code>). <code>torch@lapis</code> adds a Quick Settings brightness menu (20%, 45%, 75%, 100%) backed by <code>lapis-flashlight</code>.</p>
           <pre data-label="camera"><code>lapis-camera status
 lapis-camera focus document
 lapis-flashlight toggle 75</code></pre>
         </article>
         <article class="entry">
-          <h3>Power, display, clock &amp; hotspot</h3>
-          <p><code>lapis-charge</code> controls hardware battery charge limits with named presets and a readable summary. <code>lapis-qdcm</code> manages display gamma and persisted white-point presets (<code>linear</code>, <code>warm</code>, <code>reading</code>, <code>cool</code>). <code>lapis-autobright</code> resets its learned slider offset on <code>SIGUSR1</code>. <code>lapis-clock status</code> inspects the PMIC RTC and UEFI offset, and <code>lapis-hotspot clients</code> lists connected stations.</p>
+          <h3>Performance, power, display &amp; hotspot</h3>
+          <p><code>lapis-configs</code> ships <code>lapis-balanced</code> (<code>schedutil</code> 500 µs ramp, 10 ms GPU/UFS devfreq polling, UFS <code>none</code> scheduler, ZRAM/VM tuning, <code>THP=madvise</code>) and <code>lapis-performance</code> (500 MHz Adreno 750 floor) <code>tuned</code> profiles mapped to GNOME Power Mode. <code>lapis-charge</code> manages hardware charge limits, <code>lapis-qdcm</code> manages display white-point presets, <code>lapis-clock status</code> checks the PMIC RTC, and <code>lapis-hotspot clients</code> lists connected stations.</p>
           <pre data-label="utils"><code>lapis-charge summary
 sudo lapis-charge preset conservation --save
 lapis-qdcm warm
@@ -146,7 +154,7 @@ sudo lapis-hotspot clients</code></pre>
       <div class="layout-2">
         <article class="entry">
           <h3>GNOME</h3>
-          <p>GDM, GNOME Shell with <code>dolby@lapis</code>, <code>pen@lapis</code>, and <code>torch@lapis</code>, Firefox, and GNOME Initial Setup. Fingerprint enrollment is in Settings → System → Users. The image enables <code>gdm.service</code>.</p>
+          <p>GDM, GNOME Shell with <code>dolby@lapis</code>, <code>pen@lapis</code>, <code>torch@lapis</code>, and <code>osk@lapis</code>, Firefox, and GNOME Initial Setup. Fingerprint enrollment is in Settings → System → Users. The image enables <code>gdm.service</code>.</p>
           <p class="meta">gnome-shell · gdm · firefox</p>
           <figure class="shot">
             <img loading="lazy" src="images/desktop.jpg" alt="EndeavourOS GNOME desktop on the Yoga Tab Plus." width="2000" height="1250">
@@ -206,10 +214,10 @@ sudo lapis-hotspot clients</code></pre>
             <tr><td>Kernel and firmware</td><td><code>linux-lapis</code>, <code>lenovo-lapis-firmware</code></td><td>Kernel, modules, the TB520FU device tree, and the device firmware blobs.</td></tr>
             <tr><td>Boot</td><td><code>lapis-dracut</code>, <code>lapis-grub-config</code></td><td>The initramfs that mounts the root label, and the GRUB menu that loads it.</td></tr>
             <tr><td>Audio</td><td><code>alsa-ucm-conf-sm8650</code>, <code>lapis-sound-conf</code></td><td>Speaker, headphone, and microphone UCM profiles, Audioreach topology, and WirePlumber rules for <code>Lenovo-TB520FU</code>.</td></tr>
-            <tr><td>Session and tools</td><td><code>lapis-configs</code>, <code>lapis-utils</code>, <code>lapis-hotspot</code>, <code>lapis-adbd</code></td><td>Soft ISP camera tuning (<code>gc13a0</code>, <code>gc13a2</code>, <code>sc202cs</code>), Dolby DSP &amp; settings, Tab Pen Pro tools, <code>lapis-camera</code>, torch, charge limits, QDCM gamma, clock, slot helper, GNOME extensions, concurrent hotspot, and USB gadget.</td></tr>
+            <tr><td>Session and tools</td><td><code>lapis-configs</code>, <code>lapis-utils</code>, <code>lapis-hotspot</code>, <code>lapis-adbd</code></td><td>144 Hz tablet <code>tuned</code>/udev/VM tuning, Soft ISP camera tuning with 50 Hz anti-banding (<code>gc13a0</code>, <code>gc13a2</code>, <code>sc202cs</code>), Dolby DSP &amp; settings, Tab Pen Pro tools, Lapis OSK (<code>osk@lapis</code>), <code>lapis-camera</code>, torch, charge limits, QDCM gamma, clock, slot helper, GNOME extensions, concurrent hotspot, and USB gadget.</td></tr>
             <tr><td>Fingerprint</td><td><code>lapis-fingerprint</code>, <code>fprintd</code></td><td>Goodix trusted application and the GNOME enrollment path.</td></tr>
-            <tr><td>Cameras and sensors</td><td><code>libcamera</code>, <code>qrtr</code>, <code>hexagonrpc</code>, <code>iio-sensor-proxy</code>, <code>lapis-sensor-proxy</code></td><td>Camera pipeline (with <code>libcamera-lapis</code> GC13A0/GC13A2/SC202CS helper patches) and the sensor processor services.</td></tr>
-            <tr><td>Graphics and other</td><td><code>mesa</code>, <code>wireless-regdb</code>, <code>waydroid</code> on Arch</td><td>The Adreno userspace and the regulatory database. The Arch metapackage depends on Waydroid. The Fedora metapackage and image package lists do not install it.</td></tr>
+            <tr><td>Cameras and sensors</td><td><code>libcamera</code>, <code>qrtr</code>, <code>hexagonrpc</code>, <code>iio-sensor-proxy</code>, <code>lapis-sensor-proxy</code></td><td>Camera pipeline (with <code>libcamera-lapis</code> GC13A0/GC13A2/SC202CS helper &amp; 50 Hz anti-banding patches) and the sensor processor services.</td></tr>
+            <tr><td>Graphics and other</td><td><code>mesa</code>, <code>vulkan-freedreno</code> / <code>mesa-vulkan-drivers</code>, <code>wireless-regdb</code>, <code>waydroid</code> on Arch</td><td>Adreno 750 Freedreno &amp; Turnip Vulkan userspace and the regulatory database. The Arch metapackage depends on Waydroid. The Fedora metapackage and image package lists do not install it.</td></tr>
           </tbody>
         </table>
       </div>
