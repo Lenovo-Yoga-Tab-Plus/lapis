@@ -100,9 +100,9 @@
         <p>The bootloader still loads <code>init_boot_b</code>, <code>vendor_boot_b</code>, and <code>dtbo_b</code> before the menu runs. Choosing Android returns to the stock kernel with that tree. There is no slot switch and no extra reboot.</p>
         <p>Choosing Linux starts the embedded Silicium image. Silicium continues through GRUB on <code>pstoredump</code> and the root filesystem created by the <a href="guide.html">installation guide</a>. EndeavourOS is labeled <code>eos-lapis</code>. The unpublished <code>config/lapis.env</code> still writes this line into the packed DTB:</p>
         <pre data-label="cmdline"><code>root=LABEL=eos-lapis rw rootwait console=tty0 quiet splash plymouth.force-scale=1</code></pre>
-        <p>That profile line has no <code>mem_sleep_default</code>. The kernel command line GRUB actually boots is the one from the image. EndeavourOS and Fedora both pass <code>plymouth.force-scale=2 mem_sleep_default=s2idle</code>:</p>
-        <pre data-label="cmdline"><code>root=LABEL=eos-lapis rw rootwait console=tty0 quiet splash plymouth.force-scale=2 mem_sleep_default=s2idle</code></pre>
-        <pre data-label="cmdline"><code>root=LABEL=fedora-lapis rw rootwait boot=LABEL=boot console=tty0 quiet splash plymouth.force-scale=2 mem_sleep_default=s2idle</code></pre>
+        <p>That profile line has no <code>mem_sleep_default</code>. The kernel command line GRUB actually boots is the one from the image. EndeavourOS and Fedora both pass <code>plymouth.force-scale=2 mem_sleep_default=s2idle qcom_scm.drop_uefi_rpmb_listener=1</code>:</p>
+        <pre data-label="cmdline"><code>root=LABEL=eos-lapis rw rootwait console=tty0 quiet splash plymouth.force-scale=2 mem_sleep_default=s2idle qcom_scm.drop_uefi_rpmb_listener=1</code></pre>
+        <pre data-label="cmdline"><code>root=LABEL=fedora-lapis rw rootwait boot=LABEL=boot console=tty0 quiet splash plymouth.force-scale=2 mem_sleep_default=s2idle qcom_scm.drop_uefi_rpmb_listener=1</code></pre>
         <p>kShim does not replace <code>fastboot set_active</code> as the way to change the active slot, and it does not use <code>qbootctl</code>. The A slot can still hold Silicium. The menu lives on the B slot so verified Android stays the signed boot image.</p>
 
         <h2 id="build">Build the image</h2>
