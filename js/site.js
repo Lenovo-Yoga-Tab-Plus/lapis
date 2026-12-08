@@ -320,9 +320,27 @@
     var cmdEl = document.getElementById("calc-cmd");
 
     var RESERVED = [
-      "userdata", "linuxboot", "boot_a", "boot_b", "vbmeta", "vbmeta_a",
-      "vbmeta_b", "persist", "xbl", "abl", "pstoredump", "lenovocust"
+      "userdata", "linuxboot", "lenovocust", "pstoredump",
+      "boot", "boot_a", "boot_b",
+      "dtbo", "dtbo_a", "dtbo_b",
+      "vbmeta", "vbmeta_a", "vbmeta_b",
+      "vbmeta_system", "vbmeta_system_a", "vbmeta_system_b",
+      "persist", "fsg", "fsc", "modemst1", "modemst2", "metadata", "super",
+      "xbl", "xbl_a", "xbl_b",
+      "abl", "abl_a", "abl_b",
+      "misc", "frp", "ddr", "devinfo", "logfs", "splash"
     ];
+    var RESERVED_PREFIXES = [
+      "vendor_boot", "init_boot", "recovery", "tz", "hyp", "aop",
+      "uefi", "keymaster", "devcfg", "modem", "dsp"
+    ];
+    function isReservedName(name) {
+      if (RESERVED.indexOf(name) !== -1) return true;
+      for (var i = 0; i < RESERVED_PREFIXES.length; i++) {
+        if (name.indexOf(RESERVED_PREFIXES[i]) === 0) return true;
+      }
+      return false;
+    }
     var SECTORS_PER_GIB = 262144; // 1 GiB / 4096 B
 
     function recompute() {
@@ -342,9 +360,9 @@
         statusEl.textContent = "Linux root should be at least 16 GiB.";
         return;
       }
-      if (!/^[a-z][a-z0-9_-]{0,19}$/.test(name) || RESERVED.indexOf(name) !== -1) {
+      if (!/^[a-z][a-z0-9_]{0,19}$/.test(name) || isReservedName(name)) {
         statusEl.className = "calc-status is-error";
-        statusEl.textContent = "Pick a short lowercase partition name that is not reserved (for example: linux, fedora, or eos).";
+        statusEl.textContent = "Pick a short lowercase name using letters, digits, or underscores only (no hyphens) and not a reserved partition name (for example: linux, fedora, or eos).";
         return;
       }
 
