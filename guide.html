@@ -136,7 +136,7 @@ fastboot flashing unlock</code></pre>
         </div>
 
         <h2 id="multiboot">Multiboot</h2>
-        <p>The Linux root and the 1 GiB <code>linuxboot</code> partition are created together, from the end of userdata, in one <code>sgdisk</code> invocation. Pick the root’s fastboot name before you edit the table. Use a short lowercase name of your own, such as <code>linux</code>, <code>fedora</code>, or <code>eos</code>. Do not reuse <code>userdata</code>, <code>linuxboot</code>, <code>boot_a</code>, <code>boot_b</code>, <code>vbmeta</code>, <code>vbmeta_a</code>, <code>vbmeta_b</code>, <code>persist</code>, <code>xbl</code>, <code>abl</code>, <code>pstoredump</code>, or <code>lenovocust</code>. The rest of this section calls that name <code>LINUX_NAME</code>. Single boot uses the stock <code>lenovocust</code> volume and does not create <code>linuxboot</code>.</p>
+        <p>The Linux root and the 1 GiB <code>linuxboot</code> partition are created together, from the end of userdata, in one <code>sgdisk</code> invocation. Pick the root’s fastboot name before you edit the table. Use a short lowercase name of your own containing only letters, digits, or underscores (no hyphens), such as <code>linux</code>, <code>fedora</code>, or <code>eos</code>. <code>flash-multiboot.sh</code> and the calculator below refuse reserved system and bootloader partition names (<code>userdata</code>, <code>linuxboot</code>, <code>lenovocust</code>, <code>pstoredump</code>, <code>boot*</code>, <code>dtbo*</code>, <code>vbmeta*</code>, <code>persist</code>, <code>fsg</code>, <code>fsc</code>, <code>modem*</code>, <code>metadata</code>, <code>super</code>, <code>xbl*</code>, <code>abl*</code>, <code>misc</code>, <code>frp</code>, <code>ddr</code>, <code>devinfo</code>, <code>logfs</code>, <code>splash</code>, <code>vendor_boot*</code>, <code>init_boot*</code>, <code>recovery*</code>, <code>tz*</code>, <code>hyp*</code>, <code>aop*</code>, <code>uefi*</code>, <code>keymaster*</code>, <code>devcfg*</code>, and <code>dsp*</code>). The rest of this section calls that name <code>LINUX_NAME</code>. Single boot uses the stock <code>lenovocust</code> volume and does not create <code>linuxboot</code>.</p>
         <div class="callout danger">
           <p>Partition 16 is Android userdata, an FBE volume on F2FS. Truncating that partition corrupts the filesystem. Copy personal files off the tablet before you change the table.</p>
           <p>Preserve partition 16’s type GUID. <code>sgdisk</code> gives a recreated partition type code <code>8300</code> unless you pass <code>-t</code>. Do not reset userdata to <code>8300</code>. From <code>sgdisk -i 16</code>, copy the partition GUID code, the hexadecimal value before the parenthetical name, and pass that value to <code>-t 16:</code>. The unique GUID on the following line is a different field. Type <code>8300</code> belongs on the new Linux partitions only.</p>
@@ -212,15 +212,16 @@ blockdev --rereadpt /dev/sda</code></pre>
           </li>
         </ol>
         <div class="callout">
-          <p>GRUB selects the filesystem labeled <code>boot</code>. Multiboot applies that label to <code>linuxboot</code>. If <code>lenovocust</code> is still labeled <code>boot</code>, rename it before rebooting so GRUB opens <code>linuxboot</code>.</p>
+          <p><strong>Boot partition labels:</strong> Fedora multiboot gives <code>fedora_linuxboot.raw</code> its own label <code>LABEL=linuxboot</code> (and a distinct UUID), loads <code>/initramfs-linux-lapis.img</code>, and mounts <code>/boot</code> via the <code>lapis-boot-mount</code> systemd generator — so it does not collide with <code>lenovocust</code> (<code>LABEL=boot</code>), provided you flash <code>fedora_esp_multiboot.raw</code> to <code>pstoredump</code>.</p>
+          <p>EndeavourOS uses <code>LABEL=boot</code> on both <code>endeavouros_boot.raw</code> and <code>endeavouros_linuxboot.raw</code> (loading <code>/initramfs.img</code>). When installing EndeavourOS multiboot, if <code>lenovocust</code> is still labeled <code>boot</code>, rename it before rebooting so GRUB opens <code>linuxboot</code>:</p>
           <pre data-label="e2label"><code>blkid
 e2label /dev/block/by-name/lenovocust bootold</code></pre>
           <p>Skip the rename when <code>blkid</code> does not show <code>LABEL="boot"</code> on <code>lenovocust</code>. Keep the partition.</p>
         </div>
 
         <h2 id="flash">Flash the A slot</h2>
-        <p>Open the archive from the <a href="software.html">software page</a>. Fedora’s files are <code>fedora_esp.raw</code>, <code>fedora_boot.raw</code>, <code>fedora_linuxboot.raw</code>, and <code>fedora_rootfs.raw</code>. EndeavourOS uses <code>endeavouros_esp.raw</code>, <code>endeavouros_boot.raw</code>, <code>endeavouros_linuxboot.raw</code>, and <code>endeavouros_rootfs.raw</code>. Every archive also contains <code>silicium.img</code> and <code>vbmeta_stock.img</code>. <code>flash.sh</code> runs the single-boot list. <code>flash-multiboot.sh</code> asks for <code>LINUX_NAME</code> and runs the multiboot list.</p>
-        <p>Single boot writes the root image to <code>userdata</code>.</p>
+        <p>Open the archive from the <a href="software.html">software page</a>. Fedora’s files are <code>fedora_esp.raw</code> (single boot), <code>fedora_esp_multiboot.raw</code> (multiboot), <code>fedora_boot.raw</code>, <code>fedora_linuxboot.raw</code>, and <code>fedora_rootfs.raw</code>. EndeavourOS uses <code>endeavouros_esp.raw</code>, <code>endeavouros_boot.raw</code>, <code>endeavouros_linuxboot.raw</code>, and <code>endeavouros_rootfs.raw</code>. Every archive also contains <code>silicium.img</code> and <code>vbmeta_stock.img</code>. <code>flash.sh</code> runs the single-boot list. <code>flash-multiboot.sh</code> asks for <code>LINUX_NAME</code> and runs the multiboot list.</p>
+        <p>Single boot writes the root image to <code>userdata</code> and uses <code>fedora_esp.raw</code> or <code>endeavouros_esp.raw</code> for <code>pstoredump</code>.</p>
         <pre data-label="fastboot"><code>fastboot devices
 fastboot flash boot_a silicium.img
 fastboot flash pstoredump ESP_IMAGE
@@ -229,46 +230,63 @@ fastboot flash userdata ROOT_IMAGE
 fastboot erase dtbo_a
 fastboot --disable-verity --disable-verification flash vbmeta_a vbmeta_stock.img</code></pre>
         <p>Multiboot writes the root image to <code>LINUX_NAME</code>, the name you set with <code>sgdisk -c</code>. It does not write <code>userdata</code>.</p>
-        <pre data-label="fastboot"><code>fastboot devices
+        <div class="callout caution">
+          <p><strong>Fedora multiboot requires <code>fedora_esp_multiboot.raw</code>:</strong> Do <strong>not</strong> flash <code>fedora_esp.raw</code> when installing Fedora in multiboot layout. <code>fedora_esp.raw</code> searches for <code>LABEL=boot</code> on <code>lenovocust</code> and will fail to boot a multiboot install. <code>fedora_esp_multiboot.raw</code> searches for <code>LABEL=linuxboot</code> on <code>linuxboot</code> and boots <code>/Image</code> with <code>/initramfs-linux-lapis.img</code> and <code>boot=LABEL=linuxboot</code>.</p>
+        </div>
+        <pre data-label="fastboot (fedora multiboot)"><code>fastboot devices
 fastboot flash boot_a silicium.img
-fastboot flash pstoredump ESP_IMAGE
-fastboot flash linuxboot LINUXBOOT_IMAGE
-fastboot flash LINUX_NAME ROOT_IMAGE
+fastboot flash pstoredump fedora_esp_multiboot.raw
+fastboot flash linuxboot fedora_linuxboot.raw
+fastboot flash LINUX_NAME fedora_rootfs.raw
 fastboot erase dtbo_a
 fastboot --disable-verity --disable-verification flash vbmeta_a vbmeta_stock.img</code></pre>
-        <p><code>vbmeta_stock.img</code> is a copy of the signed stock vbmeta, the same bytes that remain on <code>vbmeta_b</code>. The disable flags apply only to <code>vbmeta_a</code>. <code>dtbo_b</code> stays. <code>BOOT_IMAGE</code> is the 256 MiB <code>*_boot.raw</code>, written to <code>lenovocust</code>. <code>LINUXBOOT_IMAGE</code> is the 1 GiB <code>*_linuxboot.raw</code>, written to <code>linuxboot</code>.</p>
+        <pre data-label="fastboot (endeavouros multiboot)"><code>fastboot devices
+fastboot flash boot_a silicium.img
+fastboot flash pstoredump endeavouros_esp.raw
+fastboot flash linuxboot endeavouros_linuxboot.raw
+fastboot flash LINUX_NAME endeavouros_rootfs.raw
+fastboot erase dtbo_a
+fastboot --disable-verity --disable-verification flash vbmeta_a vbmeta_stock.img</code></pre>
+        <p><code>vbmeta_stock.img</code> is a copy of the signed stock vbmeta, the same bytes that remain on <code>vbmeta_b</code>. The disable flags apply only to <code>vbmeta_a</code>. <code>dtbo_b</code> stays. <code>BOOT_IMAGE</code> is the 256 MiB <code>*_boot.raw</code>, written to <code>lenovocust</code>. <code>*_linuxboot.raw</code> is the 1 GiB boot image written to <code>linuxboot</code> (labeled <code>linuxboot</code> on Fedora with <code>/initramfs-linux-lapis.img</code>, and <code>boot</code> on EndeavourOS with <code>/initramfs.img</code>).</p>
         <p>Read the current slot. Leave it when it is already <code>a</code>. Switch once when it is <code>b</code>.</p>
         <pre data-label="fastboot"><code>fastboot getvar current-slot
 fastboot set_active a</code></pre>
         <p><code>set_active</code> clears the successful-boot flag. After the first Linux boot, the image marks the A slot successful.</p>
 
         <h2 id="fingerprint">Enroll a fingerprint</h2>
-        <p><code>lapis-fingerprint</code> is installed with <code>lapis-metapkg</code>. It talks to the Goodix trusted application through <code>lapis-qtee.service</code> and provides <code>fprintd</code> with a patched <code>libfprint</code>. Templates are stored in the secure world.</p>
-        <p>After the desktop user exists, open GNOME Settings → System → Users → Fingerprint Login. Touch the power-button sensor about twenty times, lifting between touches. The same enrollment can be run from a terminal.</p>
+        <p><code>lapis-fingerprint</code> is installed with <code>lapis-metapkg</code> and works out of the box — both images pass <code>qcom_scm.drop_uefi_rpmb_listener=1</code> on the kernel command line, so no manual RPMB listener workarounds or out-of-tree kernel modules are needed. It talks to the Goodix trusted application through <code>lapis-qtee.service</code> (with <code>lapis-gk-state.service</code> syncing Gatekeeper state) and provides <code>fprintd</code> with a patched <code>libfprint</code>. Templates remain in the secure world.</p>
+        <p>After the desktop user exists, open GNOME Settings → System → Users → Fingerprint Login (or KDE System Settings → Users on Plasma). Touch the power-button sensor about twenty times, lifting between touches. The same enrollment can be run from a terminal.</p>
         <pre data-label="shell"><code>fprintd-enroll
 fprintd-verify</code></pre>
-        <p>The login screen and the lock screen use <code>pam_fprintd</code>. Keep the account password as the fallback. The reader is in beta.</p>
+        <p>The login screen and lock screen use <code>pam_fprintd</code> on both GNOME and Plasma. Keep the account password as the fallback while the reader remains marked beta.</p>
 
         <h2 id="first-boot">First boot</h2>
         <p>Wait until the Silicium menu is visible and Internal Storage is highlighted. A short press of the power button is Enter and continues the boot. A long press resets. From the GRUB menu, a long press returns to fastboot. EndeavourOS (entry <strong>EndeavourOS</strong>) and Fedora GRUB each wait 15 seconds.</p>
         <p>Android is not booted from GRUB — select Android from fastboot with <code>fastboot set_active b</code> (or install the optional <a href="kshim.html">kShim</a> menu on the B slot).</p>
-        <p>GNOME runs initial setup and creates the desktop account. Plasma signs in once as root and asks for a user, then locks root. The GNOME EndeavourOS image locks root at build time. A public EndeavourOS image does not install the maintainer SSH key and does not enable <code>sshd</code>. A local build can opt in with <code>LAPIS_INSTALL_SSH_KEY=1</code>, which also sets <code>PermitRootLogin prohibit-password</code>. This guide does not use <code>ssh root@172.16.42.1</code> as a login.</p>
-        <p>Fedora’s GNOME image locks root. Fedora’s Plasma image sets the root password to <code>root</code> only so the first-boot dialog can sign in, then runs <code>passwd -l root</code> after the user account exists. The hostname starts as <code>lapis</code>. <code>usb0</code> is <code>172.16.42.1/24</code> when the USB gadget is up: NetworkManager on Fedora, systemd-networkd on EndeavourOS. That address is not a root login for a public image.</p>
+        <p>GNOME runs GNOME Initial Setup and locks root at build time. Plasma (<code>plasmalogin.service</code> on Fedora 45, <code>sddm.service</code> on EndeavourOS) signs in once as root with a temporary password to run the create-user dialog, then runs <code>passwd -l root</code> once the user account exists.</p>
+        <p>Public Fedora and EndeavourOS images both leave <code>sshd</code> disabled by default and do not install maintainer SSH keys. A local EndeavourOS build can opt in with <code>LAPIS_INSTALL_SSH_KEY=1</code> (which enables <code>sshd</code> with <code>PermitRootLogin prohibit-password</code>). The hostname starts as <code>lapis</code>. <code>usb0</code> is <code>172.16.42.1/24</code> when the USB gadget is up: NetworkManager on Fedora, systemd-networkd on EndeavourOS. That address is not a root login for a public image.</p>
         <p>EndeavourOS GRUB ships this kernel command line:</p>
-        <pre data-label="cmdline"><code>root=LABEL=eos-lapis rw rootwait console=tty0 quiet splash plymouth.force-scale=2 mem_sleep_default=s2idle</code></pre>
-        <p>Fedora GRUB ships this one:</p>
-        <pre data-label="cmdline"><code>root=LABEL=fedora-lapis rw rootwait boot=LABEL=boot console=tty0 quiet splash plymouth.force-scale=2 mem_sleep_default=s2idle</code></pre>
+        <pre data-label="cmdline"><code>root=LABEL=eos-lapis rw rootwait console=tty0 quiet splash plymouth.force-scale=2 mem_sleep_default=s2idle qcom_scm.drop_uefi_rpmb_listener=1</code></pre>
+        <p>Fedora GRUB ships this command line (single boot uses <code>boot=LABEL=boot</code>; multiboot uses <code>boot=LABEL=linuxboot</code> with <code>/initramfs-linux-lapis.img</code>):</p>
+        <pre data-label="cmdline"><code>root=LABEL=fedora-lapis rw rootwait boot=LABEL=boot console=tty0 quiet splash plymouth.force-scale=2 mem_sleep_default=s2idle qcom_scm.drop_uefi_rpmb_listener=1</code></pre>
         <p>On first boot, systemd grows the root filesystem until it fills the partition that holds that label. That partition is <code>userdata</code> after a single boot, or <code>LINUX_NAME</code> after a multiboot install.</p>
 
         <h2 id="post-install">Post-install tools</h2>
-        <p>Once you are in the desktop session, GNOME includes extensions for <strong>Dolby</strong> (per-output profiles and EQ), <strong>Tab Pen Pro</strong> (floating toolbox, palm rejection, battery), <strong>Torch</strong> (brightness presets), and <strong>Lapis OSK</strong> (<code>osk@lapis</code> desktop/compact touch keyboard). GNOME Power Mode switches between the tablet-tuned <code>lapis-balanced</code> and <code>lapis-performance</code> <code>tuned</code> profiles. Companion CLI helpers are installed by <code>lapis-utils</code> and <code>lapis-hotspot</code>:</p>
-        <pre data-label="shell"><code>lapis-charge summary                       # battery health, power draw, and limits
+        <p>Once you are in the desktop session, GNOME enables its bundled extensions by default via <code>zz-lapis-extensions.gschema.override</code>: <strong>Dolby</strong> (<code>dolby@lapis</code>), <strong>Tab Pen Pro</strong> (<code>pen@lapis</code>), <strong>Torch</strong> (<code>torch@lapis</code>), and <strong>Lapis OSK</strong> (<code>osk@lapis</code>, enabled on the lock screen and auto-suppressed when the Pogo keyboard is attached), plus a Conservation/Bypass charging Quick Settings toggle. GNOME Power Mode switches between the tablet-tuned <code>lapis-balanced</code> and <code>lapis-performance</code> <code>tuned</code> profiles. Companion CLI helpers are installed by <code>lapis-utils</code>, <code>lapis-configs</code>, and <code>lapis-hotspot</code>:</p>
+        <pre data-label="shell"><code>lapis-charge summary                          # battery health, power draw, limits, and bypass state
 sudo lapis-charge preset conservation --save  # cap charging at 75–80% across reboots
-lapis-dolby profile movie                  # switch Dolby profile (or open Dolby Settings)
-lapis-camera status                        # check GC13A0, SC202CS macro, GC13A2, GT9772B
-lapis-camera focus document                # move rear camera focus lens
-lapis-qdcm warm                            # display white-point preset (linear|warm|reading|cool)
-lapis-slot status                          # verify A/B slot consistency</code></pre>
+sudo lapis-charge bypass on                   # power tablet directly from USB-C (bypass battery)
+sudo lapis-charge bypass off                  # restore normal charging
+sudo lapis-pen-sync-bt                        # copy Tab Pen Pro Bluetooth link key from Android
+lapis-dolby profile movie                     # switch Dolby profile (or open Dolby Settings)
+lapis-camera status                           # check GC13A0 (CDAF), SC202CS macro, GC13A2, GT9772B
+lapis-camera focus document                   # manual focus via GT9772B (or native libcamera LensPosition)
+lapis-qdcm warm                               # display white-point preset (linear|warm|reading|cool)
+lapis-slot status                             # verify A/B slot consistency</code></pre>
+        <p><strong>5 GHz Wi-Fi regulatory domain:</strong> <code>90-lapis-wifi-regdom.rules</code> applies a user regulatory hint whenever <code>ath12k</code> brings up <code>phy*</code> so broken neighbor 802.11d country beacons cannot disable 5 GHz scanning. It defaults to <code>US</code>; write your two-letter ISO country code to <code>/etc/lapis-wifi-regdom</code> to customize it across reboots:</p>
+        <pre data-label="wifi regdom"><code>echo US | sudo tee /etc/lapis-wifi-regdom
+sudo iw reg set US</code></pre>
+        <p><strong>Dual-boot Tab Pen Pro sync:</strong> If you use Android on slot B and Linux on slot A, pair the stylus once in Android and run <code>sudo lapis-pen-sync-bt</code> in Linux to import its Bluetooth link key into BlueZ so the pen reconnects cleanly on both OSes without re-pairing loops.</p>
         <p>See the <a href="software.html#utilities">software page</a> for the full list of extensions and utilities.</p>
 
         <h2 id="slots">Select Linux or Android</h2>
