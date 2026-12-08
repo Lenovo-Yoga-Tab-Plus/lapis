@@ -73,14 +73,14 @@
         <p class="summary">Lapis is a mainline Linux port of the Lenovo Yoga Tab Plus. Fedora and EndeavourOS boot from the tablet’s A slot. Android remains on the B slot, and either system can be selected from fastboot.</p>
         <p>The firmware path is Mu-Silicium UEFI, GRUB, and a Dracut initramfs. The kernel is published as linux-lapis. Firmware, Dolby audio, Tab Pen Pro tools, cameras, sensors, and the fingerprint reader are packaged in the lapis-pkgs repository. The bootloader unlock image is generated on your computer from the tablet’s fastboot serial.</p>
         <div class="chips" aria-label="Highlights">
-          <span class="chip"><b>144 / 120 Hz</b> seamless pen DFPS + HDR</span>
-          <span class="chip"><b>6 amps</b> pop-free Dolby PipeWire DSP</span>
-          <span class="chip"><b>3 cameras</b> 30 fps macro + 50 Hz anti-banding</span>
-          <span class="chip"><b>1000 Hz + Turnip</b> MGLRU &amp; Vulkan ready</span>
-          <span class="chip"><b>4 extensions</b> Dolby, Pen, Torch &amp; Lapis OSK</span>
+          <span class="chip"><b>144 / 120 Hz</b> DFPS, HDR, CABC &amp; 4-lane DP</span>
+          <span class="chip"><b>6 amps + DP</b> pop-free Dolby PipeWire DSP</span>
+          <span class="chip"><b>libcamera 0.7.2</b> CDAF autofocus &amp; 50/60 Hz</span>
+          <span class="chip"><b>Turnip + Iris</b> Vulkan &amp; VA-API decode</span>
+          <span class="chip"><b>True bypass</b> charging &amp; out-of-box fingerprint</span>
         </div>
         <div class="actions">
-          <a class="button" href="software.html#downloads">Download 2026-12-07 images</a>
+          <a class="button" href="software.html#downloads">Download images</a>
           <a class="button quiet" href="guide.html">Installation guide</a>
           <a class="button quiet" href="hardware.html">Hardware reference</a>
         </div>
@@ -91,7 +91,7 @@
           <div><dt>Codename</dt><dd>lapis</dd></div>
           <div><dt>SoC</dt><dd>Snapdragon 8 Gen 3 · SM8650P</dd></div>
           <div><dt>System</dt><dd>Fedora 45 or EndeavourOS · aarch64</dd></div>
-          <div><dt>Latest build</dt><dd>2026-12-07 (GNOME &amp; Plasma)</dd></div>
+          <div><dt>Releases</dt><dd>GitHub Releases (GNOME &amp; Plasma)</dd></div>
           <div><dt>Kernel</dt><dd>linux-lapis (Linux 7.3 · 1000 Hz · MGLRU)</dd></div>
           <div><dt>Boot firmware</dt><dd>Mu-Silicium, GRUB, Dracut</dd></div>
           <div><dt>Linux slot</dt><dd>A · boot_a</dd></div>
@@ -139,17 +139,17 @@
         <table>
           <thead><tr><th>Component</th><th>Detail</th></tr></thead>
           <tbody>
-            <tr><td>Processor</td><td>Qualcomm Snapdragon 8 Gen 3, Wi-Fi variant SM8650P / APQ8650, Adreno 750 with Freedreno &amp; Turnip Vulkan (<code>vulkan-freedreno</code> / <code>mesa-vulkan-drivers</code>).</td></tr>
+            <tr><td>Processor</td><td>Qualcomm Snapdragon 8 Gen 3, Wi-Fi variant SM8650P / APQ8650, Adreno 750 with Freedreno &amp; Turnip Vulkan (<code>vulkan-freedreno</code> / <code>mesa-vulkan-drivers</code>), plus <code>qcom-iris</code> VA-API hardware video decoding (H.264/HEVC/VP9/AV1).</td></tr>
             <tr><td>Memory and storage</td><td>16 GB LPDDR5X and 256 GB UFS 4.0 on the bring-up unit (logical sector size 4096 bytes), tuned with MGLRU, ZRAM, UFS <code>none</code> scheduler, and 10 ms devfreq polling.</td></tr>
-            <tr><td>Display</td><td>Tianma or BOE NT36532, 2944 × 1840, dual DSI, DSC, seamless live 144 Hz / 120 Hz DFPS, and corrected HDR black-level &amp; BT.2020-to-P3 gamut mapping. Compatibles: <code>lenovo,tb520fu-tianma-nt36532</code> and <code>lenovo,tb520fu-boe-nt36532</code>. White-point presets via <code>lapis-qdcm</code>.</td></tr>
-            <tr><td>Touch and pen</td><td>Novatek NT36532E (<code>nt36532e_ts</code>) with automatic 144 → 120 Hz DFPS on pen hover, <code>lenovo_tb520fu_pen</code> dock charger, stylus tip vibration, extended 483 µs uplink, touch game modes, <code>pen@lapis</code> floating toolbox, and <code>osk@lapis</code> tablet keyboard.</td></tr>
-            <tr><td>Keyboard</td><td>Pogo-pin keyboard cover (keys, clickpad, tablet-mode switch, hall-sensor lid suspend) plus <code>osk@lapis</code> (Lapis OSK) full desktop &amp; compact touch keyboard extension.</td></tr>
-            <tr><td>Wireless</td><td>Qualcomm WCN7850. Wi-Fi 7 through <code>ath12k</code>, Bluetooth through <code>hci_qca</code>, <code>fq_codel</code> qdisc, and concurrent AP hotspot via <code>lapis-hotspot</code>. Factory addresses are read from persist.</td></tr>
-            <tr><td>USB</td><td>USB-C with USB Power Delivery. In gadget mode the tablet is <code>usb0</code> at <code>172.16.42.1/24</code>, with on-demand <code>ttyGS0</code> udev activation (~13 s boot).</td></tr>
-            <tr><td>Audio</td><td>Six AW88461 amplifiers (preloaded ACF profile in <code>prepare()</code> and synchronous start/stop to prevent cold-start crackles) and WCD9395 microphones under card <code>Lenovo-TB520FU</code>, paired with live per-output Dolby PipeWire DSP (<code>lapis-dolby</code>, <code>lapis-dolby-settings</code>, <code>dolby@lapis</code>).</td></tr>
-            <tr><td>Cameras and torch</td><td>Rear 13 MP GalaxyCore GC13A0 with GT9772B voice-coil focus actuator, rear 2 MP macro SmartSens SC202CS (1600 × 1200 @ 30.3 fps, 360 MHz link / 72 MHz pixel clock, 1×–31.875× gain control), front 13 MP GC13A2, 50 Hz Soft ISP anti-banding across all three cameras, kernel privacy LED on all three sensors, and PM8550 rear torch (<code>torch@lapis</code>, <code>lapis-camera</code>).</td></tr>
+            <tr><td>Display</td><td>Tianma or BOE NT36532, 2944 × 1840, dual DSI, DSC, seamless live 144 Hz / 120 Hz DFPS, Panel CABC control, and corrected HDR black-level &amp; BT.2020-to-P3 gamut mapping. Compatibles: <code>lenovo,tb520fu-tianma-nt36532</code> and <code>lenovo,tb520fu-boe-nt36532</code>. White-point presets via <code>lapis-qdcm</code>; external displays via 4-lane USB-C DisplayPort Alt Mode.</td></tr>
+            <tr><td>Touch and pen</td><td>Novatek NT36532E (<code>nt36532e_ts</code>) with automatic 144 → 120 Hz DFPS on pen hover, <code>lenovo_tb520fu_pen</code> dock charger, stylus tip vibration, extended 483 µs uplink, touch game modes, <code>pen@lapis</code> floating toolbox, <code>lapis-pen-sync-bt</code> dual-boot Bluetooth key sync, and lockscreen/Pogo-aware <code>osk@lapis</code> tablet keyboard.</td></tr>
+            <tr><td>Keyboard</td><td>Pogo-pin keyboard cover (keys, clickpad, tablet-mode switch, folio Hall + ALS guard sleep/wake) plus default-enabled <code>osk@lapis</code> (Lapis OSK) full desktop &amp; compact touch keyboard extension that auto-suppresses when the Pogo keyboard is attached.</td></tr>
+            <tr><td>Wireless</td><td>Qualcomm WCN7850. Wi-Fi 7 through <code>ath12k</code> with permanent 5 GHz regulatory-domain lock (<code>90-lapis-wifi-regdom.rules</code>, <code>/etc/lapis-wifi-regdom</code>), Bluetooth through <code>hci_qca</code>, <code>fq_codel</code> qdisc, and concurrent AP hotspot via <code>lapis-hotspot</code>. Factory addresses are read from persist.</td></tr>
+            <tr><td>USB</td><td>USB-C with 4-lane DisplayPort Alt Mode, USB-C DisplayPort audio, and USB Power Delivery. In gadget mode the tablet is <code>usb0</code> at <code>172.16.42.1/24</code>, with on-demand <code>ttyGS0</code> udev activation (~13 s boot).</td></tr>
+            <tr><td>Audio</td><td>Six AW88461 amplifiers (preloaded ACF profile in <code>prepare()</code> and synchronous start/stop to prevent cold-start crackles), USB-C DisplayPort audio, and WCD9395 microphones under card <code>Lenovo-TB520FU</code>, paired with live per-output Dolby PipeWire DSP (<code>lapis-dolby</code>, <code>lapis-dolby-settings</code>, <code>dolby@lapis</code>).</td></tr>
+            <tr><td>Cameras and torch</td><td>Rear 13 MP GalaxyCore GC13A0 with GT9772B voice-coil focus actuator (CDAF autofocus, native <code>LensPosition</code>, on-demand VCM power in patched <code>libcamera 0.7.2</code> for Arch &amp; Fedora), rear 2 MP macro SmartSens SC202CS (1600 × 1200 @ 30.3 fps, 1×–31.875× gain), front 13 MP GC13A2, 50/60 Hz Soft ISP anti-banding across all three cameras, kernel privacy LED, and PM8550 rear torch (<code>torch@lapis</code>, <code>lapis-camera</code>).</td></tr>
             <tr><td>Vibrator</td><td><code>qcom-hv-haptics</code> on PM8550B (1700 mV device-tree limit), used for system and pen writing haptics.</td></tr>
-            <tr><td>Fingerprint</td><td>Goodix sensor in the power button. Matching is performed inside the trusted execution environment. Enrollment is in beta.</td></tr>
+            <tr><td>Fingerprint</td><td>Goodix sensor in the power button. Works out of the box via <code>qcom_scm.drop_uefi_rpmb_listener=1</code> (no manual RPMB workarounds). Matching stays inside the trusted execution environment; enrollment is in beta.</td></tr>
           </tbody>
         </table>
       </div>
@@ -172,14 +172,14 @@
           <b>pstoredump</b>
           <div>
             <strong>EFI system partition</strong>
-            <p>128 MB, FAT16, 4096-byte sectors. Fedora’s label is <code>FEDORALAPIS</code> and EndeavourOS uses <code>EOSLAPIS</code>. Silicium loads <code>EFI/BOOT/BOOTAA64.EFI</code>, which is GRUB. EndeavourOS and Fedora each wait 15 seconds.</p>
+            <p>128 MB, FAT16, 4096-byte sectors. Fedora’s label is <code>FEDORALAPIS</code> (with <code>fedora_esp.raw</code> for single boot and <code>fedora_esp_multiboot.raw</code> for multiboot) and EndeavourOS uses <code>EOSLAPIS</code>. Silicium loads <code>EFI/BOOT/BOOTAA64.EFI</code>, which is GRUB. EndeavourOS and Fedora each wait 15 seconds.</p>
           </div>
         </li>
         <li>
           <b>lenovocust</b>
           <div>
             <strong>Kernel and initramfs</strong>
-            <p>Single boot uses the stock 300 MiB <code>lenovocust</code> volume. That image is 256 MiB and labeled <code>boot</code>. GRUB loads <code>/Image</code>, <code>/initramfs.img</code>, and <code>/dtbs/qcom/sm8650-lenovo-tb520fu.dtb</code>. Multiboot writes a 1 GiB copy of the same filesystem to <code>linuxboot</code>.</p>
+            <p>Single boot uses the stock 300 MiB <code>lenovocust</code> volume (256 MiB image, labeled <code>boot</code>). Multiboot writes a 1 GiB image to <code>linuxboot</code>: Fedora labels it <code>LABEL=linuxboot</code> and boots <code>/Image</code> + <code>/initramfs-linux-lapis.img</code> via <code>fedora_esp_multiboot.raw</code>, while EndeavourOS labels it <code>LABEL=boot</code> and boots <code>/Image</code> + <code>/initramfs.img</code>.</p>
           </div>
         </li>
         <li>
@@ -207,9 +207,9 @@
       </div>
       <div class="layout-2">
         <article class="entry">
-          <h3>Display and touch</h3>
-          <p>The 12.7-inch panel runs at native 2944 × 1840 and up to 144 Hz under mainline KMS with live DFPS timing transitions (zero blanking between 144 Hz and 120 Hz) and fixed HDR black-level / BT.2020-to-P3 gamut mapping. Both Tianma and BOE SKUs are supported, alongside Android-curve auto-brightness, <code>lapis-qdcm</code> white-point modes, and the <code>osk@lapis</code> tablet keyboard.</p>
-          <p class="meta">panel-novatek-nt36532 · ktz8866 · lapis-qdcm · osk@lapis</p>
+          <h3>Display, video &amp; external DP</h3>
+          <p>The 12.7-inch panel runs at native 2944 × 1840 and up to 144 Hz under mainline KMS with live DFPS transitions (144 ↔ 120 Hz), Panel CABC control, and fixed HDR black-level / BT.2020-to-P3 gamut mapping. Both Tianma and BOE SKUs are supported alongside <code>lapis-qdcm</code> white-point modes, 4-lane USB-C DisplayPort Alt Mode, and <code>qcom-iris</code> VA-API hardware video decoding (H.264/HEVC/VP9/AV1).</p>
+          <p class="meta">panel-novatek-nt36532 · CABC · 4-lane DP · qcom-iris VA-API</p>
           <figure class="shot">
             <img loading="lazy" src="images/tablet-front.jpg" alt="Front of the Yoga Tab Plus, a 12.7-inch 2944 by 1840 display." width="585" height="585">
             <figcaption>12.7-inch panel. Photo: Lenovo.</figcaption>
@@ -217,31 +217,31 @@
         </article>
         <article class="entry">
           <h3>Tab Pen Pro</h3>
-          <p>Hovering the pen seamlessly switches the panel from 144 Hz to 120 Hz for reliable digitizer scanning and restores 144 Hz when lifted. <code>pen@lapis</code> and <code>lapis-pen-settings</code> provide a Quick Settings menu, edge-snapping floating toolbox, palm rejection, Bluetooth tail-button actions (toolbox, screenshot, Easy Jot, undo, media/slide controls), stylus tip vibration, and extended 483 µs uplink.</p>
-          <p class="meta">nt36532e_ts · lenovo_tb520fu_pen · pen@lapis</p>
+          <p>Hovering the pen seamlessly switches the panel from 144 Hz to 120 Hz for reliable digitizer scanning and restores 144 Hz when lifted. <code>pen@lapis</code> and <code>lapis-pen-settings</code> provide a Quick Settings menu, edge-snapping floating toolbox, palm rejection, Bluetooth tail-button actions, stylus tip vibration, extended 483 µs uplink, and <code>lapis-pen-sync-bt</code> for dual-boot Android Bluetooth key sync.</p>
+          <p class="meta">nt36532e_ts · lenovo_tb520fu_pen · pen@lapis · lapis-pen-sync-bt</p>
           <figure class="shot">
             <img loading="lazy" src="images/tablet-pen.jpg" alt="A hand using the Lenovo Tab Pen Pro on the Yoga Tab Plus screen." width="1280" height="700">
             <figcaption>Tab Pen Pro. Photo: Lenovo.</figcaption>
           </figure>
         </article>
         <article class="entry">
-          <h3>Keyboard and clickpad</h3>
-          <p>The pogo cover supplies a keyboard, clickpad, and hardware <code>SW_TABLET_MODE</code>. The folio hall sensor reports <code>SW_LID</code>, suspending the tablet when closed including on external power.</p>
-          <p class="meta">gpio-keys · SW_LID · SW_TABLET_MODE</p>
+          <h3>Keyboard, folio &amp; Lapis OSK</h3>
+          <p>The pogo cover supplies a keyboard, clickpad, and hardware <code>SW_TABLET_MODE</code>. Folio cover sleep/wake pairs the ADSP Hall sensor (<code>SW_LID</code>) with an ambient-light guard (<code>&lt;= 20 lux</code>) to prevent false sleep when folded behind the tablet. GNOME extensions are enabled by default via <code>zz-lapis-extensions.gschema.override</code>, with <code>osk@lapis</code> working on the lock screen and auto-suppressing whenever the Pogo keyboard is attached.</p>
+          <p class="meta">SW_LID + ALS guard · SW_TABLET_MODE · osk@lapis</p>
           <figure class="shot">
             <img loading="lazy" src="images/tablet-keyboard.jpg" alt="Overhead view of the Yoga Tab Plus on its keyboard, with the pen attached along the top edge." width="650" height="400">
             <figcaption>Keyboard pack. Photo: Lenovo.</figcaption>
           </figure>
         </article>
         <article class="entry">
-          <h3>Audio and Dolby DSP</h3>
-          <p>Six AW88461 smart amplifiers and WCD9395 microphones run under <code>Lenovo-TB520FU</code> with preloaded ACF registers and synchronous start/stop to eliminate cold-start UI crackles. <code>lapis-dolby</code> binds its PipeWire filter-chain directly to the active default sink (eliminating first-quantum sample chops) with per-output settings, 20-band Lunaris EQ, bass curves, dialogue enhancer, surround widening, volume boost, and a <code>dolby@lapis</code> Quick Settings menu.</p>
-          <p class="meta">Lenovo-TB520FU · aw88461 · lapis-dolby · dolby@lapis</p>
+          <h3>Audio, Dolby DSP &amp; DP audio</h3>
+          <p>Six AW88461 smart amplifiers, USB-C DisplayPort audio, and WCD9395 microphones run under <code>Lenovo-TB520FU</code> with preloaded ACF registers and synchronous start/stop to eliminate cold-start UI crackles. <code>lapis-dolby</code> binds its PipeWire filter-chain directly to the active default sink with per-output settings, 20-band Lunaris EQ, bass curves, dialogue enhancer, surround widening, volume boost, and a <code>dolby@lapis</code> Quick Settings menu.</p>
+          <p class="meta">Lenovo-TB520FU · aw88461 · DP audio · lapis-dolby</p>
         </article>
         <article class="entry">
           <h3>Cameras and rear torch</h3>
-          <p>The rear 13 MP GC13A0 (with GT9772B voice-coil focus actuator), rear 2 MP macro SC202CS (30.3 fps @ 360 MHz link / 72 MHz pixel clock, full-line exposure, 1×–31.875× gain control), and front 13 MP GC13A2 stream through libcamera and PipeWire with 50 Hz rolling-shutter anti-banding. The kernel drives the camera privacy LED for all three sensors, while <code>torch@lapis</code> and <code>lapis-camera</code> control torch brightness presets and lens focus.</p>
-          <p class="meta">GC13A0 · GT9772B · SC202CS · GC13A2 · torch@lapis</p>
+          <p>Patched <code>libcamera 0.7.2</code> (packaged for both Arch and Fedora) drives the rear 13 MP GC13A0 with GT9772B CDAF autofocus, native <code>LensPosition</code>, and on-demand VCM power (only while streaming), the rear 2 MP macro SC202CS (30.3 fps, 1×–31.875× gain), and the front 13 MP GC13A2 with 50/60 Hz Soft ISP anti-banding. All three sensors share the kernel privacy LED, while <code>torch@lapis</code> and <code>lapis-camera</code> control torch presets and lens focus.</p>
+          <p class="meta">libcamera 0.7.2 · CDAF · GT9772B · SC202CS · torch@lapis</p>
           <figure class="shot">
             <img loading="lazy" src="images/tablet-back.jpg" alt="Diagram of the Yoga Tab Plus showing the cameras, fingerprint power button, USB-C port, speakers, and pogo pins." width="585" height="585">
             <figcaption>Rear cameras, torch, fingerprint button, USB-C, and speakers. Photo: Lenovo.</figcaption>
@@ -249,23 +249,23 @@
         </article>
         <article class="entry">
           <h3>Wi-Fi, Bluetooth, and hotspot</h3>
-          <p>WCN7850 provides Wi-Fi 7 and Bluetooth using factory MAC addresses read from the persist partition by <code>lapis-hardware-mac</code>. <code>lapis-hotspot</code> adds a concurrent STA+AP hotspot (including 6 GHz WPA3 SAE) with client inspection.</p>
-          <p class="meta">ath12k · hci_qca · lapis-hotspot</p>
+          <p>WCN7850 provides Wi-Fi 7 and Bluetooth using factory MAC addresses read from the persist partition by <code>lapis-hardware-mac</code>. <code>90-lapis-wifi-regdom.rules</code> (<code>/etc/lapis-wifi-regdom</code>, defaulting to <code>US</code>) permanently prevents broken 802.11d neighbor country hints from disabling 5 GHz Wi-Fi. <code>lapis-hotspot</code> adds a concurrent STA+AP hotspot (including 6 GHz WPA3 SAE) with client inspection.</p>
+          <p class="meta">ath12k · 90-lapis-wifi-regdom.rules · hci_qca · lapis-hotspot</p>
         </article>
         <article class="entry">
-          <h3>USB networking</h3>
-          <p>The hostname starts as <code>lapis</code>. <code>usb0</code> is <code>172.16.42.1/24</code> when the gadget is up: systemd-networkd on EndeavourOS, a NetworkManager profile on Fedora. Public images do not install the maintainer SSH key and leave <code>sshd</code> disabled.</p>
-          <p class="meta">172.16.42.1/24 · root SSH off on public images</p>
+          <h3>USB networking &amp; security</h3>
+          <p>The hostname starts as <code>lapis</code>. <code>usb0</code> is <code>172.16.42.1/24</code> when the gadget is up: systemd-networkd on EndeavourOS, a NetworkManager profile on Fedora. Public Fedora and EndeavourOS images both omit maintainer SSH keys, leave <code>sshd</code> disabled by default, and lock root after setup.</p>
+          <p class="meta">172.16.42.1/24 · sshd disabled on both Fedora &amp; EOS</p>
         </article>
         <article class="entry">
-          <h3>Sensors, battery, and suspend</h3>
-          <p>Light, accelerometer, and proximity sensors run through <code>iio-sensor-proxy</code> (leaving compass out). Suspend uses <code>s2idle</code> with power-button and lid wake. <code>lapis-charge</code> manages battery health and start/stop charge limits (<code>conservation</code>, <code>balanced</code>, <code>travel</code>, <code>full</code>).</p>
-          <p class="meta">iio-sensor-proxy · qcom-hv-haptics · lapis-charge · s2idle</p>
+          <h3>Sensors, battery &amp; bypass charging</h3>
+          <p>Light, accelerometer, and proximity sensors run through <code>iio-sensor-proxy</code> (leaving compass out). Suspend uses <code>s2idle</code> with power-button and folio lid wake. <code>lapis-charge</code> manages hardware charge limits (<code>conservation</code>, <code>balanced</code>, <code>travel</code>, <code>full</code>) and true USB-C bypass charging via <code>qcom_battmgr</code>, paired with a Conservation/Bypass Quick Settings toggle.</p>
+          <p class="meta">iio-sensor-proxy · qcom_battmgr bypass · lapis-charge · s2idle</p>
         </article>
         <article class="entry">
           <h3>Fingerprint</h3>
-          <p>The Goodix sensor sits in the power button. Templates stay inside the trusted execution environment, never on disk. Enroll from GNOME Settings or with <code>fprintd-enroll</code>. Keep the account password as fallback while this path remains beta.</p>
-          <p class="meta">lapis-fingerprint · fprintd</p>
+          <p>The Goodix sensor sits in the power button and works out of the box via <code>qcom_scm.drop_uefi_rpmb_listener=1</code> — no manual RPMB workarounds required. Templates stay inside the trusted execution environment, never on disk. Enroll from Settings or with <code>fprintd-enroll</code> on both GNOME and Plasma. Keep the account password as fallback while marked beta.</p>
+          <p class="meta">lapis-fingerprint · qcom_scm.drop_uefi_rpmb_listener=1 · fprintd</p>
         </article>
       </div>
     </section>
@@ -280,31 +280,35 @@
           <table>
             <thead><tr><th>Group</th><th>Device</th><th>State</th></tr></thead>
             <tbody>
-              <tr><td class="group" rowspan="7">Display and input</td><td>Panel (2944 × 1840, 144/120 Hz DFPS)</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td class="group" rowspan="10">Display and input</td><td>Panel (2944 × 1840, 144/120 Hz DFPS, CABC)</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>USB-C DisplayPort Alt Mode (4-lane)</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Hardware video decode (<code>qcom-iris</code> VA-API: H.264/HEVC/VP9/AV1)</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Touchscreen</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Tab Pen Pro &amp; dock charger</td><td><span class="state ok">Working</span></td></tr>
-              <tr><td>Folio cover &amp; hall sensor</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Folio cover sleep/wake (Hall + ALS guard)</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Pogo keyboard</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Clickpad</td><td><span class="state ok">Working</span></td></tr>
-              <tr><td>Fingerprint (Goodix TEE)</td><td><span class="state beta">Beta</span></td></tr>
-              <tr><td class="group" rowspan="4">Connectivity</td><td>Wi-Fi 7 (WCN7850)</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Lapis OSK (<code>osk@lapis</code>, lockscreen &amp; Pogo auto-suppress)</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Fingerprint (Goodix TEE, out-of-box RPMB)</td><td><span class="state beta">Beta</span></td></tr>
+              <tr><td class="group" rowspan="4">Connectivity</td><td>Wi-Fi 7 (WCN7850, 2.4 / 5 / 6 GHz regdom fix)</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Concurrent hotspot (2.4 / 5 / 6 GHz)</td><td><span class="state ok">Working</span></td></tr>
-              <tr><td>Bluetooth</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Bluetooth &amp; dual-boot pen key sync</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>USB gadget networking</td><td><span class="state ok">Working</span></td></tr>
-              <tr><td class="group" rowspan="9">Camera and audio</td><td>Rear 13 MP camera (GC13A0)</td><td><span class="state ok">Working</span></td></tr>
-              <tr><td>Rear camera focus lens (GT9772B)</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td class="group" rowspan="10">Camera and audio</td><td>Rear 13 MP camera (GC13A0, 50/60 Hz anti-banding)</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Rear camera autofocus (GT9772B CDAF &amp; <code>LensPosition</code>)</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Rear 2 MP macro camera (SC202CS)</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Front 13 MP camera (GC13A2)</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Rear torch &amp; camera privacy LED</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>6-speaker array &amp; Dolby DSP</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Headphone output</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>USB-C DisplayPort audio</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Internal microphones</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Headset microphone</td><td><span class="state ok">Working</span></td></tr>
               <tr><td class="group" rowspan="7">Sensors and power</td><td>Ambient light &amp; auto-brightness</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Accelerometer / auto-rotation</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Proximity sensor</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Haptics motor (PM8550B)</td><td><span class="state ok">Working</span></td></tr>
-              <tr><td>Charge limits (battmgr)</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Charge limits &amp; true bypass charging (battmgr)</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Suspend (s2idle)</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Compass</td><td><span class="state gap">Not exposed</span></td></tr>
             </tbody>
@@ -315,25 +319,25 @@
 
     <section class="section" id="software">
       <div class="section-intro">
-        <h2>Images and source · 2026-12-07</h2>
-        <p>Latest desktop builds from <strong>2026-12-07</strong> include the 1000 Hz + MGLRU kernel, 144 Hz tablet <code>tuned</code> profiles (~13 s boot), Turnip Vulkan, pop-free AW88461 / Dolby audio, 30 fps macro camera with gain &amp; privacy LED, 50 Hz camera anti-banding, HDR gamut fixes, and the new <code>osk@lapis</code> GNOME Shell keyboard extension. The unlock script on the installation page builds <code>sn.img</code> locally on your computer. This site does not host a TWRP image.</p>
+        <h2>Images and source</h2>
+        <p>Stable desktop archives and <code>SHA256SUMS</code> are published on GitHub Releases with the 1000 Hz + MGLRU kernel, out-of-the-box fingerprint (<code>qcom_scm.drop_uefi_rpmb_listener=1</code>), permanent 5 GHz Wi-Fi regulatory-domain lock, patched <code>libcamera 0.7.2</code> (50/60 Hz anti-banding + CDAF autofocus), 4-lane DisplayPort Alt Mode + DP audio, <code>qcom-iris</code> VA-API video decode, true USB-C bypass charging, folio Hall + ALS cover sleep/wake, Panel CABC, and default-enabled GNOME extensions. The unlock script on the installation page builds <code>sn.img</code> locally on your computer. This site does not host a TWRP image.</p>
       </div>
       <div class="layout-2">
         <article class="entry">
-          <h3>Fedora 45 (2026-12-07)</h3>
-          <p>GNOME and Plasma images. The root label is <code>fedora-lapis</code>. Direct CircleCI build artifacts below (GitHub Releases hosts archived builds and <code>SHA256SUMS</code>).</p>
-          <p class="meta"><a href="https://output.circle-artifacts.com/output/job/69ee967f-f96f-4d59-a07c-f74026eb91c1/artifacts/0/output/fedora-lapis-gnome-20261207.zip">GNOME zip</a> · <a href="https://output.circle-artifacts.com/output/job/69ee967f-f96f-4d59-a07c-f74026eb91c1/artifacts/0/output/fedora-lapis-plasma-20261207.zip">Plasma zip</a> · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/Fedora-lapis/releases">GitHub Releases</a></p>
+          <h3>Fedora 45</h3>
+          <p>GNOME (<code>gdm.service</code>) and Plasma (<code>plasmalogin.service</code>) images. Root label <code>fedora-lapis</code>; multiboot uses <code>fedora_esp_multiboot.raw</code> and <code>LABEL=linuxboot</code>. Published on GitHub Releases with <code>SHA256SUMS</code>.</p>
+          <p class="meta"><a href="https://github.com/Lenovo-Yoga-Tab-Plus/Fedora-lapis/releases/latest">Latest Release</a> · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/Fedora-lapis/releases">All GitHub Releases</a></p>
         </article>
         <article class="entry">
-          <h3>EndeavourOS (2026-12-07)</h3>
-          <p>GNOME and Plasma images. The root label is <code>eos-lapis</code>, with the GRUB menu entry named <strong>EndeavourOS</strong>. Direct CircleCI build artifacts below (GitHub Releases hosts archived builds and <code>SHA256SUMS</code>).</p>
-          <p class="meta"><a href="https://output.circle-artifacts.com/output/job/3c5651ef-b9be-47f6-9a2f-dabf58256813/artifacts/0/images/endeavouros-lapis-gnome-20261207.zip">GNOME zip</a> · <a href="https://output.circle-artifacts.com/output/job/3c5651ef-b9be-47f6-9a2f-dabf58256813/artifacts/0/images/endeavouros-lapis-plasma-20261207.zip">Plasma zip</a> · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/endeavouros-lapis/releases">GitHub Releases</a></p>
+          <h3>EndeavourOS</h3>
+          <p>GNOME (<code>gdm.service</code>) and Plasma (<code>sddm.service</code>) images. Root label <code>eos-lapis</code>, with the GRUB menu entry named <strong>EndeavourOS</strong>. Published on GitHub Releases with <code>SHA256SUMS</code>.</p>
+          <p class="meta"><a href="https://github.com/Lenovo-Yoga-Tab-Plus/endeavouros-lapis/releases/latest">Latest Release</a> · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/endeavouros-lapis/releases">All GitHub Releases</a></p>
         </article>
       </div>
       <div class="sources" style="margin-top:1.2rem">
-        <a class="source" href="software.html"><strong>Software &amp; utilities</strong><span>All 2026-12-07 downloads, release highlights, GNOME Shell extensions, and the package stack.</span></a>
+        <a class="source" href="software.html"><strong>Software &amp; utilities</strong><span>Downloads, release highlights, GNOME Shell extensions, Arch &amp; Fedora repos, and the package stack.</span></a>
         <a class="source" href="https://github.com/Lenovo-Yoga-Tab-Plus/linux-lapis"><strong>linux-lapis</strong><span>Kernel tree, lapis_defconfig, and the sm8650-lenovo-tb520fu device tree.</span></a>
-        <a class="source" href="https://github.com/Lenovo-Yoga-Tab-Plus/lapis-pkgs"><strong>lapis-pkgs</strong><span>Arch PKGBUILDs, Fedora RPM specs, and the published package repository.</span></a>
+        <a class="source" href="https://github.com/Lenovo-Yoga-Tab-Plus/lapis-pkgs"><strong>lapis-pkgs</strong><span>Arch PKGBUILDs, Fedora RPM specs, and the published pacman &amp; DNF repositories.</span></a>
       </div>
     </section>
   </main>
