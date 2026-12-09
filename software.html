@@ -87,7 +87,7 @@
         </article>
         <article class="entry">
           <h3>EndeavourOS GNOME</h3>
-          <p>Root label <code>eos-lapis</code>. Files are <code>endeavouros_esp.raw</code>, <code>endeavouros_boot.raw</code>, <code>endeavouros_linuxboot.raw</code>, and <code>endeavouros_rootfs.raw</code>.</p>
+          <p>Root label <code>eos-lapis</code>. Files are <code>endeavouros_esp.raw</code> (single boot), <code>endeavouros_esp_multiboot.raw</code> (multiboot), <code>endeavouros_boot.raw</code>, <code>endeavouros_linuxboot.raw</code>, and <code>endeavouros_rootfs.raw</code>.</p>
           <p class="meta"><a href="https://github.com/Lenovo-Yoga-Tab-Plus/endeavouros-lapis/releases/latest">Latest GitHub Release</a> · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/endeavouros-lapis/releases">All releases &amp; SHA256SUMS</a></p>
         </article>
         <article class="entry">
@@ -190,14 +190,14 @@ sudo lapis-hotspot clients</code></pre>
           <thead><tr><th>File</th><th>Role</th></tr></thead>
           <tbody>
             <tr><td><code>silicium.img</code></td><td>UEFI image for <code>boot_a</code>.</td></tr>
-            <tr><td><code>*_esp.raw</code></td><td>EFI system partition for <code>pstoredump</code> (single boot on Fedora; single boot and multiboot on EndeavourOS). Fedora’s volume label is <code>FEDORALAPIS</code>; EndeavourOS uses <code>EOSLAPIS</code>.</td></tr>
-            <tr><td><code>fedora_esp_multiboot.raw</code></td><td>Fedora multiboot EFI system partition for <code>pstoredump</code>. Searches <code>LABEL=linuxboot</code> instead of <code>LABEL=boot</code> — required for manual Fedora multiboot installs.</td></tr>
+            <tr><td><code>*_esp.raw</code></td><td>Single-boot EFI system partition for <code>pstoredump</code>. It searches <code>LABEL=boot</code>. Fedora’s volume label is <code>FEDORALAPIS</code>; EndeavourOS uses <code>EOSLAPIS</code>.</td></tr>
+            <tr><td><code>*_esp_multiboot.raw</code></td><td>Multiboot EFI system partition for <code>pstoredump</code>. <code>fedora_esp_multiboot.raw</code> and <code>endeavouros_esp_multiboot.raw</code> search <code>LABEL=linuxboot</code>.</td></tr>
             <tr><td><code>*_boot.raw</code></td><td>256 MiB boot filesystem, label <code>boot</code>. Single boot writes it to <code>lenovocust</code>.</td></tr>
-            <tr><td><code>*_linuxboot.raw</code></td><td>1 GiB multiboot boot filesystem written to <code>linuxboot</code>. Fedora labels it <code>LABEL=linuxboot</code> with <code>/initramfs-linux-lapis.img</code>; EndeavourOS labels it <code>LABEL=boot</code> with <code>/initramfs.img</code>.</td></tr>
+            <tr><td><code>*_linuxboot.raw</code></td><td>1 GiB multiboot boot filesystem written to <code>linuxboot</code> and labeled <code>LABEL=linuxboot</code>. Fedora uses <code>/initramfs-linux-lapis.img</code>. EndeavourOS uses <code>/initramfs.img</code>.</td></tr>
             <tr><td><code>*_rootfs.raw</code></td><td>Root filesystem. Single boot writes it to <code>userdata</code>. Multiboot writes it to the partition name you chose. Fedora’s label is <code>fedora-lapis</code>. EndeavourOS uses <code>eos-lapis</code>.</td></tr>
             <tr><td><code>vbmeta_stock.img</code></td><td>Signed stock vbmeta, the same bytes as <code>vbmeta_b</code>. Written to <code>vbmeta_a</code> with verity and verification disabled.</td></tr>
             <tr><td><code>flash.sh</code></td><td>Single boot. Writes <code>*_esp.raw</code> to <code>pstoredump</code>, <code>*_boot.raw</code> to <code>lenovocust</code>, and the root image to <code>userdata</code>, erases <code>dtbo_a</code>, and updates <code>vbmeta_a</code>.</td></tr>
-            <tr><td><code>flash-multiboot.sh</code></td><td>Writes <code>fedora_esp_multiboot.raw</code> (Fedora) or <code>endeavouros_esp.raw</code> (EndeavourOS) to <code>pstoredump</code>, <code>*_linuxboot.raw</code> to <code>linuxboot</code>, asks for <code>LINUX_NAME</code>, and writes the root image there. It does not write <code>userdata</code>.</td></tr>
+            <tr><td><code>flash-multiboot.sh</code></td><td>Writes <code>fedora_esp_multiboot.raw</code> or <code>endeavouros_esp_multiboot.raw</code> to <code>pstoredump</code>, <code>*_linuxboot.raw</code> to <code>linuxboot</code>, asks for <code>LINUX_NAME</code>, and writes the root image there. It does not write <code>userdata</code>.</td></tr>
           </tbody>
         </table>
       </div>

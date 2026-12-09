@@ -67,7 +67,7 @@
   <main class="page" id="content">
     <p class="eyebrow">Hardware reference · TB520FU</p>
     <h1 class="page-title">The board, the boot chain, and what is supported.</h1>
-    <p class="summary">Lapis targets the Lenovo Yoga Tab Plus, codename lapis, model TB520FU. The SoC is the Wi-Fi Snapdragon 8 Gen 3. The device tree is <code>sm8650-lenovo-tb520fu</code>. Silicium starts from the A slot, GRUB loads the kernel and initramfs from the volume labeled <code>boot</code> (or <code>linuxboot</code> on Fedora multiboot), and the root filesystem is labeled <code>fedora-lapis</code> or <code>eos-lapis</code>.</p>
+    <p class="summary">Lapis targets the Lenovo Yoga Tab Plus, codename lapis, model TB520FU. The SoC is the Wi-Fi Snapdragon 8 Gen 3. The device tree is <code>sm8650-lenovo-tb520fu</code>. Silicium starts from the A slot, GRUB loads the kernel and initramfs from the volume labeled <code>boot</code> on single boot or <code>linuxboot</code> on multiboot, and the root filesystem is labeled <code>fedora-lapis</code> or <code>eos-lapis</code>.</p>
 
     <section class="section" id="platform">
       <div class="section-intro">
@@ -145,21 +145,21 @@
           <b>02</b>
           <div>
             <strong>GRUB on pstoredump</strong>
-            <p>The EFI system partition is FAT16 with 4096-byte sectors. Fedora’s volume label is <code>FEDORALAPIS</code> (with separate <code>fedora_esp.raw</code> for single boot and <code>fedora_esp_multiboot.raw</code> for multiboot). EndeavourOS uses <code>EOSLAPIS</code>. Silicium loads <code>\EFI\BOOT\BOOTAA64.EFI</code>. EndeavourOS (default entry <strong>EndeavourOS</strong>) and Fedora GRUB each wait 15 seconds.</p>
+            <p>The EFI system partition is FAT16 with 4096-byte sectors. Fedora’s volume label is <code>FEDORALAPIS</code> and EndeavourOS uses <code>EOSLAPIS</code>. Single boot flashes <code>*_esp.raw</code>, which searches <code>LABEL=boot</code>. Multiboot flashes <code>fedora_esp_multiboot.raw</code> or <code>endeavouros_esp_multiboot.raw</code>, which search <code>LABEL=linuxboot</code>. Silicium loads <code>\EFI\BOOT\BOOTAA64.EFI</code>. EndeavourOS (default entry <strong>EndeavourOS</strong>) and Fedora GRUB each wait 15 seconds.</p>
           </div>
         </li>
         <li>
           <b>03</b>
           <div>
             <strong>Kernel on lenovocust or linuxboot</strong>
-            <p>Single boot puts the 256 MiB ext4 image (label <code>boot</code>) on the stock 300 MiB <code>lenovocust</code> volume. Fedora loads <code>/Image</code>, <code>/initramfs-linux-lapis.img</code>, and <code>/dtbs/qcom/sm8650-lenovo-tb520fu.dtb</code>; in multiboot, <code>fedora_esp_multiboot.raw</code> searches <code>LABEL=linuxboot</code> on the 1 GiB <code>linuxboot</code> partition. EndeavourOS loads <code>/Image</code>, <code>/initramfs.img</code>, and the DTB from <code>LABEL=boot</code> (and renames <code>lenovocust</code> to <code>bootold</code> for multiboot).</p>
+            <p>Single boot puts the 256 MiB ext4 image (label <code>boot</code>) on the stock 300 MiB <code>lenovocust</code> volume. Multiboot puts a 1 GiB image labeled <code>linuxboot</code> on the <code>linuxboot</code> partition and leaves <code>lenovocust</code> labeled <code>boot</code>. Fedora loads <code>/Image</code>, <code>/initramfs-linux-lapis.img</code>, and <code>/dtbs/qcom/sm8650-lenovo-tb520fu.dtb</code>. EndeavourOS loads <code>/Image</code>, <code>/initramfs.img</code>, and the same DTB. The multiboot ESP searches <code>LABEL=linuxboot</code>.</p>
           </div>
         </li>
         <li>
           <b>04</b>
           <div>
             <strong>Linux root</strong>
-            <p>Dracut mounts the filesystem label on the command line. Both images pass <code>quiet splash plymouth.force-scale=2 mem_sleep_default=s2idle qcom_scm.drop_uefi_rpmb_listener=1</code>. EndeavourOS uses <code>root=LABEL=eos-lapis rw rootwait console=tty0</code> in front of that. Fedora uses <code>root=LABEL=fedora-lapis rw rootwait boot=LABEL=boot console=tty0</code> (or <code>boot=LABEL=linuxboot</code> on multiboot, mounted to <code>/boot</code> by the <code>lapis-boot-mount</code> systemd generator). The partition that holds the root filesystem is <code>userdata</code> for single boot, or the name you chose for multiboot. <code>/etc/fstab</code> mounts it with <code>x-systemd.growfs</code>, so the first boot expands it to the partition.</p>
+            <p>Dracut mounts the filesystem label on the command line. Both images pass <code>quiet splash plymouth.force-scale=2 mem_sleep_default=s2idle qcom_scm.drop_uefi_rpmb_listener=1</code>. EndeavourOS uses <code>root=LABEL=eos-lapis rw rootwait boot=LABEL=boot console=tty0</code> on single boot and <code>boot=LABEL=linuxboot</code> on multiboot. Fedora uses <code>root=LABEL=fedora-lapis rw rootwait boot=LABEL=boot console=tty0</code> (or <code>boot=LABEL=linuxboot</code> on multiboot, mounted to <code>/boot</code> by the <code>lapis-boot-mount</code> systemd generator). The partition that holds the root filesystem is <code>userdata</code> for single boot, or the name you chose for multiboot. <code>/etc/fstab</code> mounts it with <code>x-systemd.growfs</code>, so the first boot expands it to the partition.</p>
           </div>
         </li>
       </ol>
@@ -179,9 +179,9 @@
           <tbody>
             <tr><td><code>silicium.img</code></td><td><code>boot_a</code></td><td>96 MB</td><td>Mu-Silicium UEFI</td></tr>
             <tr><td><code>*_esp.raw</code></td><td><code>pstoredump</code></td><td>128 MB</td><td>FAT16 EFI system partition, GRUB as <code>BOOTAA64.EFI</code> (searches <code>LABEL=boot</code>)</td></tr>
-            <tr><td><code>fedora_esp_multiboot.raw</code></td><td><code>pstoredump</code></td><td>128 MB</td><td>Fedora multiboot FAT16 EFI system partition (searches <code>LABEL=linuxboot</code>; required for Fedora multiboot)</td></tr>
+            <tr><td><code>*_esp_multiboot.raw</code></td><td><code>pstoredump</code></td><td>128 MB</td><td>Multiboot FAT16 EFI system partition. <code>fedora_esp_multiboot.raw</code> and <code>endeavouros_esp_multiboot.raw</code> both search <code>LABEL=linuxboot</code>.</td></tr>
             <tr><td><code>*_boot.raw</code></td><td><code>lenovocust</code></td><td>256 MiB</td><td>Kernel, Dracut initramfs, device tree. Filesystem label <code>boot</code>. Single boot.</td></tr>
-            <tr><td><code>*_linuxboot.raw</code></td><td><code>linuxboot</code></td><td>1 GiB</td><td>1 GiB boot filesystem for multiboot. Fedora uses <code>LABEL=linuxboot</code> and <code>/initramfs-linux-lapis.img</code>; EndeavourOS uses <code>LABEL=boot</code> and <code>/initramfs.img</code>.</td></tr>
+            <tr><td><code>*_linuxboot.raw</code></td><td><code>linuxboot</code></td><td>1 GiB</td><td>1 GiB boot filesystem for multiboot, labeled <code>linuxboot</code>. Fedora uses <code>/initramfs-linux-lapis.img</code>. EndeavourOS uses <code>/initramfs.img</code>.</td></tr>
             <tr><td><code>*_rootfs.raw</code></td><td><code>userdata</code> or your name</td><td>The existing partition</td><td>Fedora label <code>fedora-lapis</code>, or EndeavourOS label <code>eos-lapis</code>. systemd grows it on first boot.</td></tr>
             <tr><td><code>vbmeta_stock.img</code></td><td><code>vbmeta_a</code></td><td>64 KB</td><td>Signed stock vbmeta, the same bytes as <code>vbmeta_b</code></td></tr>
           </tbody>

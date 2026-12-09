@@ -179,7 +179,7 @@
           <b>lenovocust</b>
           <div>
             <strong>Kernel and initramfs</strong>
-            <p>Single boot uses the stock 300 MiB <code>lenovocust</code> volume (256 MiB image, labeled <code>boot</code>). Multiboot writes a 1 GiB image to <code>linuxboot</code>: Fedora labels it <code>LABEL=linuxboot</code> and boots <code>/Image</code> + <code>/initramfs-linux-lapis.img</code> via <code>fedora_esp_multiboot.raw</code>, while EndeavourOS labels it <code>LABEL=boot</code> and boots <code>/Image</code> + <code>/initramfs.img</code>.</p>
+            <p>Single boot uses the stock 300 MiB <code>lenovocust</code> volume (256 MiB image, labeled <code>boot</code>). Multiboot writes a 1 GiB image to <code>linuxboot</code>, labeled <code>LABEL=linuxboot</code> on both Fedora and EndeavourOS. Fedora boots <code>/Image</code> + <code>/initramfs-linux-lapis.img</code> via <code>fedora_esp_multiboot.raw</code>. EndeavourOS boots <code>/Image</code> + <code>/initramfs.img</code> via <code>endeavouros_esp_multiboot.raw</code>. <code>lenovocust</code> keeps <code>LABEL=boot</code>.</p>
           </div>
         </li>
         <li>
@@ -330,7 +330,7 @@
         </article>
         <article class="entry">
           <h3>EndeavourOS</h3>
-          <p>GNOME (<code>gdm.service</code>) and Plasma (<code>sddm.service</code>) images. Root label <code>eos-lapis</code>, with the GRUB menu entry named <strong>EndeavourOS</strong>. Published on GitHub Releases with <code>SHA256SUMS</code>.</p>
+          <p>GNOME (<code>gdm.service</code>) and Plasma (<code>sddm.service</code>) images. Root label <code>eos-lapis</code>; multiboot uses <code>endeavouros_esp_multiboot.raw</code> and <code>LABEL=linuxboot</code>. The GRUB menu entry is named <strong>EndeavourOS</strong>. Published on GitHub Releases with <code>SHA256SUMS</code>.</p>
           <p class="meta"><a href="https://github.com/Lenovo-Yoga-Tab-Plus/endeavouros-lapis/releases/latest">Latest Release</a> · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/endeavouros-lapis/releases">All GitHub Releases</a></p>
         </article>
       </div>
