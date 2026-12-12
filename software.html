@@ -103,13 +103,14 @@
     <section class="section" id="kernel">
       <div class="section-intro">
         <h2>Kernel test notes</h2>
-        <p>Fedora 45 · <code>7.4.0-rc6-lapis-r11</code> · 12 December 2026. This test used a separately installed kernel. Check your version with <code>uname -r</code>.</p>
+        <p>Fedora 45 · <code>7.4.0-rc6-lapis-r11</code> baseline, with display-wake tests on <code>7.4.0-rc6-lapis-r13</code> · 12 December 2026. These tests used separately installed kernels. Check your version with <code>uname -r</code>.</p>
       </div>
       <ol class="stages">
         <li><b>Scheduler</b><p>BORE 7.0.0 was active with a 1000 Hz kernel timer and dynamic preemption. Ananicy-CPP was running. The kernel supports sched-ext, which was inactive during the test.</p></li>
         <li><b>Boot</b><p>The initramfs included ADSP and CDSP firmware. Both processors started, zram was active and no systemd units failed. GRUB kept a previous kernel with its own device tree and initramfs.</p></li>
         <li><b>Graphics</b><p>The display controller reported 2944 × 1840 at 120 Hz. Vulkan detected the Adreno 750. Both Iris devices answered capability queries. Game frame rates and video playback were not measured.</p></li>
         <li><b>Networking</b><p>Wi-Fi and USB networking connected. TCP used CUBIC with fq_codel. BBR was available as an alternative.</p></li>
+        <li><b>Wake and backlight (r13)</b><p>Double-tap to wake resumed the tablet from suspend in 4 seconds and woke the blanked display twice in a row; three further blank/unblank cycles produced no backlight failures. A boot-time enable that missed its vblanks (<code>-110</code>) recovered by enabling the KTZ8866 backlight once the panel had settled, instead of leaving the glass dark. GRUB kept the previous r12 boot set as a fallback entry.</p></li>
       </ol>
       <p class="lead">To check the active settings on your tablet, run these read-only commands.</p>
       <pre data-label="Kernel settings"><code>uname -r
@@ -152,7 +153,7 @@ lapis-flashlight toggle 75</code></pre>
         </article>
         <article class="entry">
           <h3>Performance, power, display &amp; Wi-Fi</h3>
-          <p><code>lapis-configs</code> ships <code>lapis-balanced</code> / <code>lapis-performance</code> <code>tuned</code> profiles mapped to GNOME Power Mode, <code>90-lapis-wifi-regdom.rules</code> (<code>/etc/lapis-wifi-regdom</code>, defaulting to <code>US</code> so 5 GHz Wi-Fi stays enabled), and folio cover sleep/wake with Hall + ALS guard (<code>&lt;= 20 lux</code>). <code>lapis-charge</code> manages hardware charge limits and true USB-C bypass charging (paired with a Conservation/Bypass Quick Settings toggle), <code>lapis-qdcm</code> manages white-point presets alongside Panel CABC control, <code>lapis-clock status</code> checks the PMIC RTC, and <code>lapis-hotspot clients</code> lists connected stations.</p>
+          <p><code>lapis-configs</code> ships <code>lapis-balanced</code> / <code>lapis-performance</code> <code>tuned</code> profiles mapped to GNOME Power Mode, <code>90-lapis-wifi-regdom.rules</code> (<code>/etc/lapis-wifi-regdom</code>, defaulting to <code>US</code> so 5 GHz Wi-Fi stays enabled), and folio cover sleep/wake with Hall + ALS guard (<code>&lt;= 20 lux</code>). <code>lapis-charge</code> manages hardware charge limits and true USB-C bypass charging (paired with a Conservation/Bypass Quick Settings toggle), <code>lapis-qdcm</code> manages white-point presets alongside Panel CABC control, <code>lapis-clock status</code> checks the PMIC RTC, <code>lapis-hotspot clients</code> lists connected stations, and <code>lapis-touch-wake</code> unblanks Mutter on a confirmed Novatek double tap without unlocking GNOME (opt in permanently with <code>90-lapis-double-tap-wake.rules</code>).</p>
           <pre data-label="utils"><code>lapis-charge summary
 sudo lapis-charge preset conservation --save
 sudo lapis-charge bypass on
