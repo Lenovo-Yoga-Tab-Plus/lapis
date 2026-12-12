@@ -85,7 +85,7 @@
         <table>
           <thead><tr><th>Item</th><th>Implementation</th></tr></thead>
           <tbody>
-            <tr><td>System on chip</td><td>Qualcomm SM8650P / APQ8650, Adreno 750 (Freedreno GL + Turnip Vulkan), and <code>qcom-iris</code> VA-API hardware video decoding (H.264/HEVC/VP9/AV1). Kernel runs at 1000 Hz with MGLRU, <code>THP=madvise</code>, and <code>fq_codel</code>. Compatible string <code>lenovo,tb520fu</code>, <code>qcom,sm8650</code>.</td></tr>
+            <tr><td>System on chip</td><td>Qualcomm SM8650P / APQ8650, Adreno 750 (Freedreno GL + Turnip Vulkan), and <code>qcom-iris</code> V4L2 hardware encoding and decoding (H.264 and HEVC). Kernel runs at 1000 Hz with MGLRU, <code>THP=madvise</code>, and <code>fq_codel</code>. Compatible string <code>lenovo,tb520fu</code>, <code>qcom,sm8650</code>.</td></tr>
             <tr><td>Memory</td><td>16 GB LPDDR5X on the bring-up tablet, paired with ZRAM (<code>page-cluster=0</code>, <code>swappiness=60</code>) and Multi-Gen LRU.</td></tr>
             <tr><td>Storage</td><td>256 GB UFS 4.0 (4096-byte sectors), tuned with <code>none</code> I/O scheduler, 128–256 KB read-ahead, and 10 ms devfreq polling.</td></tr>
             <tr><td>Display</td><td>Tianma or BOE NT36532, 2944 × 1840, dual DSI, DSC, 120 Hz and 144 Hz modes, Panel CABC control, and fixed DPU HDR black-level, peak luminance, and BT.2020-to-P3 gamut mapping. Compatibles <code>lenovo,tb520fu-tianma-nt36532</code> and <code>lenovo,tb520fu-boe-nt36532</code>. Backlight is a pair of Kinetic KTZ8866 controllers; gamma/white-point modes via <code>lapis-qdcm</code>. External monitors via 4-lane USB-C DisplayPort Alt Mode.</td></tr>
@@ -210,7 +210,7 @@
               <tr><td>Live 120 / 144 Hz switching (occasional blank screen)</td><td><span class="state beta">Beta</span></td></tr>
               <tr><td>Panel brightness and CABC</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>USB-C DisplayPort Alt Mode (4-lane)</td><td><span class="state ok">Working</span></td></tr>
-              <tr><td>Hardware video decode (<code>qcom-iris</code> VA-API: H.264/HEVC/VP9/AV1)</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>H.264 and HEVC encode and decode (<code>qcom-iris</code> via V4L2)</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Touchscreen</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Tab Pen Pro &amp; dock charger</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Folio cover sleep/wake (Hall + ALS guard)</td><td><span class="state ok">Working</span></td></tr>
