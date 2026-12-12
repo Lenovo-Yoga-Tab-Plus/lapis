@@ -169,11 +169,11 @@ new_userdata_end  = linuxboot_start - 1</code></pre>
               <div class="calc-grid">
                 <div class="calc-field">
                   <label for="calc-start">userdata start sector</label>
-                  <input id="calc-start" type="number" inputmode="numeric" value="5972392">
+                  <input id="calc-start" type="number" inputmode="numeric" placeholder="Start sector">
                 </div>
                 <div class="calc-field">
                   <label for="calc-end">userdata end sector</label>
-                  <input id="calc-end" type="number" inputmode="numeric" value="60884986">
+                  <input id="calc-end" type="number" inputmode="numeric" placeholder="End sector">
                 </div>
                 <div class="calc-field">
                   <label for="calc-gib">Linux root size (GiB)</label>
@@ -185,9 +185,10 @@ new_userdata_end  = linuxboot_start - 1</code></pre>
                 </div>
                 <div class="calc-field wide">
                   <label for="calc-guid">Partition 16 type GUID (from sgdisk -i 16)</label>
-                  <input id="calc-guid" type="text" placeholder="USERDATA_TYPE" spellcheck="false" autocomplete="off">
+                  <input id="calc-guid" type="text" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" spellcheck="false" autocomplete="off">
                 </div>
               </div>
+              <label><input type="checkbox" id="calc-confirm"> I checked these boundaries, the 4096-byte sector size and partition 16 type GUID on this tablet.</label>
               <p class="calc-status" id="calc-status" aria-live="polite"></p>
               <div class="calc-out">
                 <pre data-label="generated sgdisk"><code id="calc-cmd"></code></pre>
@@ -265,6 +266,7 @@ fprintd-verify</code></pre>
         <p>Android is not booted from GRUB — select Android from fastboot with <code>fastboot set_active b</code> (or install the optional <a href="kshim.html">kShim</a> menu on the B slot).</p>
         <p>GNOME runs GNOME Initial Setup and locks root at build time. Plasma (<code>plasmalogin.service</code> on Fedora 45, <code>sddm.service</code> on EndeavourOS) signs in once as root with a temporary password to run the create-user dialog, then runs <code>passwd -l root</code> once the user account exists.</p>
         <p>Public Fedora and EndeavourOS images both leave <code>sshd</code> disabled by default and do not install maintainer SSH keys. A local EndeavourOS build can opt in with <code>LAPIS_INSTALL_SSH_KEY=1</code> (which enables <code>sshd</code> with <code>PermitRootLogin prohibit-password</code>). The hostname starts as <code>lapis</code>. <code>usb0</code> is <code>172.16.42.1/24</code> when the USB gadget is up: NetworkManager on Fedora, systemd-networkd on EndeavourOS. That address is not a root login for a public image.</p>
+        <p>These paths describe the initial images. After a kernel update, the new package scripts keep matching kernels, device trees and initramfs files under <code>/boot/lapis/eos/</code> or <code>/boot/lapis/fedora/</code>. Use the generated GRUB menu to select the current or previous set.</p>
         <p>EndeavourOS GRUB ships this kernel command line (single boot uses <code>boot=LABEL=boot</code>; multiboot uses <code>boot=LABEL=linuxboot</code> with <code>/initramfs.img</code>):</p>
         <pre data-label="cmdline"><code>root=LABEL=eos-lapis rw rootwait boot=LABEL=boot console=tty0 quiet splash plymouth.force-scale=2 mem_sleep_default=s2idle qcom_scm.drop_uefi_rpmb_listener=1</code></pre>
         <p>Fedora GRUB ships this command line (single boot uses <code>boot=LABEL=boot</code>; multiboot uses <code>boot=LABEL=linuxboot</code> with <code>/initramfs-linux-lapis.img</code>):</p>

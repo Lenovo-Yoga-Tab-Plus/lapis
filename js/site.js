@@ -343,21 +343,32 @@
     }
     var SECTORS_PER_GIB = 262144; // 1 GiB / 4096 B
 
-    function recompute() {
-      var uStart = parseInt(startEl.value, 10);
-      var uEnd = parseInt(endEl.value, 10);
-      var linuxGiB = parseInt(sizeEl.value, 10);
-      var name = (nameEl.value || "").trim();
-      var guid = (guidEl.value || "").trim() || "USERDATA_TYPE";
+    var confirmEl = document.getElementById("calc-confirm");
+    var copyButton = cmdEl.closest("pre").previousElementSibling.querySelector(".copy");
+
+    function integer(input) {
+      var value = input.value.trim();
+      return /^[0-9]+$/.test(value) && Number.isSafeInteger(Number(value)) ? Number(value) : NaN;
+    }
+
+    function recompute(event) {
+      cmdEl.textContent = "";
+      if (copyButton) copyButton.disabled = true;
+      if (!event || event.target !== confirmEl) confirmEl.checked = false;
+      var uStart = integer(startEl);
+      var uEnd = integer(endEl);
+      var linuxGiB = integer(sizeEl);
+      var name = nameEl.value.trim();
+      var guid = guidEl.value.trim();
 
       if (!Number.isFinite(uStart) || !Number.isFinite(uEnd) || uStart <= 0 || uEnd <= uStart) {
         statusEl.className = "calc-status is-error";
         statusEl.textContent = "Enter valid positive start and end sectors (end must exceed start).";
         return;
       }
-      if (!Number.isFinite(linuxGiB) || linuxGiB < 16) {
+      if (!Number.isFinite(linuxGiB) || linuxGiB < 16 || linuxGiB > 512) {
         statusEl.className = "calc-status is-error";
-        statusEl.textContent = "Linux root should be at least 16 GiB.";
+        statusEl.textContent = "Linux root should be between 16 and 512 GiB.";
         return;
       }
       if (!/^[a-z][a-z0-9_]{0,19}$/.test(name) || isReservedName(name)) {
@@ -386,6 +397,17 @@
         "Valid layout · userdata keeps " + remainGiB.toFixed(1) + " GiB (" + uStart + ".." + newUserEnd +
         "), linuxboot is 1 GiB (" + bootStart + ".." + bootEnd + "), " + name + " is " + linuxGiB + " GiB (" + linuxStart + ".." + linuxEnd + ").";
 
+      if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(guid) ||
+          /^0(?:0|-)*$/.test(guid)) {
+        statusEl.className = "calc-status is-error";
+        statusEl.textContent = "Enter the full partition 16 type GUID from this tablet.";
+        return;
+      }
+      if (!confirmEl.checked) {
+        statusEl.textContent += " Check the values above to enable the command.";
+        return;
+      }
+      if (copyButton) copyButton.disabled = false;
       cmdEl.textContent =
         "sgdisk \\\n" +
         "  -d 16 \\\n" +
@@ -398,7 +420,7 @@
         "blockdev --rereadpt /dev/sda";
     }
 
-    [startEl, endEl, sizeEl, nameEl, guidEl].forEach(function (input) {
+    [startEl, endEl, sizeEl, nameEl, guidEl, confirmEl].forEach(function (input) {
       input.addEventListener("input", recompute);
     });
     recompute();
