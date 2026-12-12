@@ -66,39 +66,55 @@
   </header>
   <main class="page" id="content">
     <p class="eyebrow">Software</p>
-    <h1 class="page-title">Images, utilities, extensions, and device packages.</h1>
+    <h1 class="page-title">Choose your desktop.</h1>
     <p class="summary">Fedora 45 and EndeavourOS each provide a GNOME archive and a Plasma archive built on the same lapis device stack. Single boot writes the root image to <code>userdata</code>. Multiboot writes it to a partition whose name you choose.</p>
+
+    <nav class="shortcuts" aria-label="On this page">
+      <a href="#downloads">Images</a>
+      <a href="#kernel">Kernel tests</a>
+      <a href="#utilities">Utilities</a>
+      <a href="#desktops">Desktops</a>
+      <a href="#archives">Archive contents</a>
+      <a href="#repos">Repositories</a>
+    </nav>
 
     <section class="section" id="downloads">
       <div class="section-intro">
-        <h2>Downloads</h2>
-        <p>Stable desktop image archives and <code>SHA256SUMS</code> are published on GitHub Releases (CircleCI build artifacts expire after 30 days and are not used as permanent links). Flashing steps are on the <a href="guide.html">installation page</a>.</p>
+        <h2>Images &amp; builds</h2>
+        <p>Check the release pages for a GNOME or Plasma image. If no image is listed, use the build instructions. GitHub’s automatic source ZIP cannot be flashed.</p>
       </div>
-      <div class="layout-2">
-        <article class="entry">
-          <h3>Fedora 45 GNOME</h3>
-          <p>Root label <code>fedora-lapis</code>. Files are <code>fedora_esp.raw</code> (single boot), <code>fedora_esp_multiboot.raw</code> (multiboot), <code>fedora_boot.raw</code>, <code>fedora_linuxboot.raw</code>, and <code>fedora_rootfs.raw</code>.</p>
-          <p class="meta"><a href="https://github.com/Lenovo-Yoga-Tab-Plus/Fedora-lapis/releases/latest">Latest GitHub Release</a> · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/Fedora-lapis/releases">All releases &amp; SHA256SUMS</a></p>
+      <div class="downloads">
+        <article>
+          <h3>Fedora 45</h3>
+          <p>RPM packages with DNF · <code>fedora-lapis</code></p>
+          <a class="button primary" href="https://github.com/Lenovo-Yoga-Tab-Plus/Fedora-lapis/#build">Build Fedora ↗</a>
+          <p class="meta"><a href="https://github.com/Lenovo-Yoga-Tab-Plus/Fedora-lapis/releases">Check for prebuilt images ↗</a></p>
         </article>
-        <article class="entry">
-          <h3>Fedora 45 Plasma</h3>
-          <p>The same device stack as the GNOME image, with the KDE Plasma session and Plasma Login Manager (<code>plasmalogin.service</code>).</p>
-          <p class="meta"><a href="https://github.com/Lenovo-Yoga-Tab-Plus/Fedora-lapis/releases/latest">Latest GitHub Release</a> · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/Fedora-lapis/releases">All releases &amp; SHA256SUMS</a></p>
-        </article>
-        <article class="entry">
-          <h3>EndeavourOS GNOME</h3>
-          <p>Root label <code>eos-lapis</code>. Files are <code>endeavouros_esp.raw</code> (single boot), <code>endeavouros_esp_multiboot.raw</code> (multiboot), <code>endeavouros_boot.raw</code>, <code>endeavouros_linuxboot.raw</code>, and <code>endeavouros_rootfs.raw</code>.</p>
-          <p class="meta"><a href="https://github.com/Lenovo-Yoga-Tab-Plus/endeavouros-lapis/releases/latest">Latest GitHub Release</a> · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/endeavouros-lapis/releases">All releases &amp; SHA256SUMS</a></p>
-        </article>
-        <article class="entry">
-          <h3>EndeavourOS Plasma</h3>
-          <p>The same device stack as the GNOME image, with the KDE Plasma session and SDDM (<code>sddm.service</code>).</p>
-          <p class="meta"><a href="https://github.com/Lenovo-Yoga-Tab-Plus/endeavouros-lapis/releases/latest">Latest GitHub Release</a> · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/endeavouros-lapis/releases">All releases &amp; SHA256SUMS</a></p>
+        <article>
+          <h3>EndeavourOS</h3>
+          <p>Arch Linux ARM with pacman · <code>eos-lapis</code></p>
+          <a class="button primary" href="https://github.com/Lenovo-Yoga-Tab-Plus/endeavouros-lapis/#build">Build EndeavourOS ↗</a>
+          <p class="meta"><a href="https://github.com/Lenovo-Yoga-Tab-Plus/endeavouros-lapis/releases">Check for prebuilt images ↗</a></p>
         </article>
       </div>
-      <div class="callout" style="margin-top:1.2rem">
-        <p><strong>Recent highlights:</strong> Out-of-the-box <strong>fingerprint</strong> via <code>qcom_scm.drop_uefi_rpmb_listener=1</code> (no manual RPMB workarounds); permanent <strong>5 GHz Wi-Fi fix</strong> via <code>90-lapis-wifi-regdom.rules</code> (<code>/etc/lapis-wifi-regdom</code>); patched <strong><code>libcamera 0.7.2</code></strong> on both Arch and Fedora (DNF repo) with <strong>50/60 Hz anti-banding</strong>, rear 13 MP <strong>CDAF autofocus</strong>, native <code>LensPosition</code>, and on-demand <code>GT9772B</code> VCM power; <strong>4-lane USB-C DisplayPort Alt Mode + DisplayPort audio</strong>; <strong><code>qcom-iris</code> VA-API</strong> hardware video decoding (H.264/HEVC/VP9/AV1); <strong>true bypass charging</strong> (<code>qcom_battmgr</code> + Conservation/Bypass Quick Settings toggle); <strong>folio cover sleep/wake</strong> (Hall + ALS guard) and <strong>Panel CABC</strong> control; default-enabled GNOME extensions (<code>zz-lapis-extensions.gschema.override</code>) with lockscreen <strong>Lapis OSK</strong> + Pogo auto-suppress; <code>lapis-pen-sync-bt</code> dual-boot stylus key sync; and <code>sshd</code> disabled by default across both Fedora and EndeavourOS public images.</p>
+      <p class="lead">Both distributions offer <a href="#desktops">GNOME and Plasma</a>. Check the <a href="#archives">archive contents</a> and <a href="guide.html#choose">boot layout</a> and verify the extracted files with <code>sha256sum -c SHA256SUMS</code> before writing any partitions.</p>
+    </section>
+
+    <section class="section" id="kernel">
+      <div class="section-intro">
+        <h2>Kernel test notes</h2>
+        <p>Fedora 45 · <code>7.4.0-rc6-lapis-r11</code> · 12 December 2026. This test used a separately installed kernel. Check your version with <code>uname -r</code>.</p>
       </div>
+      <ol class="stages">
+        <li><b>Scheduler</b><p>BORE 7.0.0 was active with a 1000 Hz kernel timer and dynamic preemption. Ananicy-CPP was running. The kernel supports sched-ext, which was inactive during the test.</p></li>
+        <li><b>Boot</b><p>The initramfs included ADSP and CDSP firmware. Both processors started, zram was active and no systemd units failed. GRUB kept a previous kernel with its own device tree and initramfs.</p></li>
+        <li><b>Graphics</b><p>The display controller reported 2944 × 1840 at 120 Hz. Vulkan detected the Adreno 750. Both Iris devices answered capability queries. Game frame rates and video playback were not measured.</p></li>
+        <li><b>Networking</b><p>Wi-Fi and USB networking connected. TCP used CUBIC with fq_codel. BBR was available as an alternative.</p></li>
+      </ol>
+      <p class="lead">To check the active settings on your tablet, run these read-only commands.</p>
+      <pre data-label="Kernel settings"><code>uname -r
+sysctl kernel.sched_bore net.ipv4.tcp_congestion_control net.core.default_qdisc
+cat /sys/kernel/sched_ext/state</code></pre>
     </section>
 
     <section class="section" id="utilities">

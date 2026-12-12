@@ -94,11 +94,11 @@
             </tbody>
           </table>
         </div>
-        <p>The banner reads “Lenovo Yoga Tab Plus”. The lapis profile is <code>KSHIM_DEVICE=lapis</code>, <code>config/lapis_defconfig</code>, and <code>config/lapis.env</code>. Upstream <a href="https://github.com/tc1911/kShimC4sheng">tc1911/kShimC4sheng</a> does not contain that profile. The lapis commits are only in a local tree and are not published, so this page does not point at a fork URL.</p>
+        <p>The banner reads “Lenovo Yoga Tab Plus”. The lapis profile is <code>KSHIM_DEVICE=lapis</code>, <code>config/lapis_defconfig</code>, and <code>config/lapis.env</code>. Use the <a href="https://github.com/Lenovo-Yoga-Tab-Plus/kShimC4sheng">Lapis fork of kShimC4sheng</a> for the device profile and image validation tools.</p>
 
         <h2 id="entries">Android and Linux</h2>
         <p>The bootloader still loads <code>init_boot_b</code>, <code>vendor_boot_b</code>, and <code>dtbo_b</code> before the menu runs. Choosing Android returns to the stock kernel with that tree. There is no slot switch and no extra reboot.</p>
-        <p>Choosing Linux starts the embedded Silicium image. Silicium continues through GRUB on <code>pstoredump</code> and the root filesystem created by the <a href="guide.html">installation guide</a>. EndeavourOS is labeled <code>eos-lapis</code>. The unpublished <code>config/lapis.env</code> still writes this line into the packed DTB:</p>
+        <p>Choosing Linux starts the embedded Silicium image. Silicium continues through GRUB on <code>pstoredump</code> and the root filesystem created by the <a href="guide.html">installation guide</a>. EndeavourOS is labeled <code>eos-lapis</code>. The <code>config/lapis.env</code> profile writes this line into the packed DTB:</p>
         <pre data-label="cmdline"><code>root=LABEL=eos-lapis rw rootwait console=tty0 quiet splash plymouth.force-scale=1</code></pre>
         <p>That profile line has no <code>mem_sleep_default</code>. The kernel command line GRUB actually boots is the one from the image. EndeavourOS and Fedora both pass <code>plymouth.force-scale=2 mem_sleep_default=s2idle qcom_scm.drop_uefi_rpmb_listener=1</code>:</p>
         <pre data-label="cmdline"><code>root=LABEL=eos-lapis rw rootwait console=tty0 quiet splash plymouth.force-scale=2 mem_sleep_default=s2idle qcom_scm.drop_uefi_rpmb_listener=1</code></pre>
@@ -106,8 +106,8 @@
         <p>kShim does not replace <code>fastboot set_active</code> as the way to change the active slot, and it does not use <code>qbootctl</code>. The A slot can still hold Silicium. The menu lives on the B slot so verified Android stays the signed boot image.</p>
 
         <h2 id="build">Build the image</h2>
-        <p><code>boot_b</code> is 96 MB. The signed vbmeta on a stock image begins at <code>0x21d0000</code> and the AVB footer is the last 64 bytes. <code>scripts/splice-lapis-boot-b.py</code> copies the patched kernel header into the signed region and places the menu, the Linux payload, and the manifest after the vbmeta. It refuses to write an image if the signed prefix, the vbmeta blob, or the footer would change.</p>
-        <p>Save a copy of the tablet’s own <code>boot_b</code> first. The footer check expects that stock layout. Build the lapis runtime before packing, so the packer does not fall back to the runtime in <code>prebuilt/</code>. These commands match the local unpublished tree. <code>scripts/make-boot.sh --keep-payload</code> keeps the extracted payload in a temporary directory and does not leave <code>out/work/packed-kernel.bin</code>. <code>scripts/build.sh --keep-work</code> does.</p>
+        <p><code>boot_b</code> is 96 MiB. The signed vbmeta on a stock image begins at <code>0x21d0000</code> and the AVB footer is the last 64 bytes. <code>scripts/splice-lapis-boot-b.py</code> copies the patched kernel header into the signed region and places the menu, the Linux payload, and the manifest after the vbmeta. The splicer checks the manifest and payload ranges, allows only the expected header edits in the prefix and preserves the vbmeta blob and footer.</p>
+        <p>Save a copy of the tablet’s own <code>boot_b</code> first. The footer check expects that stock layout. Build the lapis runtime before packing, so the packer does not fall back to the runtime in <code>prebuilt/</code>. Run these commands from the Lapis fork. <code>scripts/make-boot.sh --keep-payload</code> keeps the extracted payload in a temporary directory and does not leave <code>out/work/packed-kernel.bin</code>. <code>scripts/build.sh --keep-work</code> does.</p>
         <pre data-label="shell"><code>KSHIM_DEVICE=lapis scripts/build_runtime.sh config/lapis_defconfig out/runtime
 cmake -S vendor/packer -B build/packer -DBUILD_SHIMS=OFF -DCMAKE_BUILD_TYPE=Release
 cmake --build build/packer

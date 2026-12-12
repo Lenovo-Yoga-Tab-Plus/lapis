@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lapis · Linux for the Lenovo Yoga Tab Plus</title>
-  <meta name="description" content="Lapis is a mainline Linux port of the Lenovo Yoga Tab Plus (TB520FU). Fedora and EndeavourOS boot from the A slot. Android remains available on the B slot.">
+  <meta name="description" content="Run Fedora or EndeavourOS on the Lenovo Yoga Tab Plus (TB520FU). Compare boot layouts, check hardware support and find image builders.">
   <link rel="canonical" href="https://lenovo-yoga-tab-plus.github.io/lapis/">
   <meta property="og:title" content="Lapis · Linux for the Lenovo Yoga Tab Plus">
-  <meta property="og:description" content="Lapis is a mainline Linux port of the Lenovo Yoga Tab Plus (TB520FU). Fedora and EndeavourOS boot from the A slot. Android remains available on the B slot.">
+  <meta property="og:description" content="Run Fedora or EndeavourOS on the Lenovo Yoga Tab Plus (TB520FU). Compare boot layouts, check hardware support and find image builders.">
   <meta property="og:url" content="https://lenovo-yoga-tab-plus.github.io/lapis/">
   <meta property="og:image" content="https://lenovo-yoga-tab-plus.github.io/lapis/images/desktop.jpg">
   <meta property="og:type" content="website">
@@ -66,50 +66,50 @@
   </header>
 
   <main class="page" id="content">
-    <section class="cover">
+    <section class="cover" aria-labelledby="headline">
       <div>
-        <p class="eyebrow">Lenovo Yoga Tab Plus · TB520FU</p>
-        <h1>Linux for the Yoga Tab Plus.</h1>
-        <p class="summary">Lapis is a mainline Linux port of the Lenovo Yoga Tab Plus. Fedora and EndeavourOS boot from the tablet’s A slot. Android remains on the B slot, and either system can be selected from fastboot.</p>
-        <p>The firmware path is Mu-Silicium UEFI, GRUB, and a Dracut initramfs. The kernel is published as linux-lapis. Firmware, Dolby audio, Tab Pen Pro tools, cameras, sensors, and the fingerprint reader are packaged in the lapis-pkgs repository. The bootloader unlock image is generated on your computer from the tablet’s fastboot serial.</p>
-        <div class="chips" aria-label="Highlights">
-          <span class="chip"><b>144 / 120 Hz</b> DFPS, HDR, CABC &amp; 4-lane DP</span>
-          <span class="chip"><b>6 amps + DP</b> pop-free Dolby PipeWire DSP</span>
-          <span class="chip"><b>libcamera 0.7.2</b> CDAF autofocus &amp; 50/60 Hz</span>
-          <span class="chip"><b>Turnip + Iris</b> Vulkan &amp; VA-API decode</span>
-          <span class="chip"><b>True bypass</b> charging &amp; out-of-box fingerprint</span>
-        </div>
+        <p class="eyebrow">Mainline Linux · TB520FU</p>
+        <h1 id="headline">Linux for the<br><em>Yoga Tab Plus</em></h1>
+        <p class="summary">Run Fedora or EndeavourOS on your Lenovo tablet. Choose GNOME or KDE Plasma, with support for the Tab Pen Pro and keyboard cover.</p>
         <div class="actions">
-          <a class="button" href="software.html#downloads">Download images</a>
+          <a class="button primary" href="software.html#downloads">Get Linux <span aria-hidden="true">→</span></a>
           <a class="button quiet" href="guide.html">Installation guide</a>
-          <a class="button quiet" href="hardware.html">Hardware reference</a>
         </div>
+        <p class="install-note">Both layouts erase Android data. <a href="guide.html#choose">Compare boot options</a> before installing.</p>
       </div>
-      <aside class="sheet" aria-label="Project summary">
-        <header><span>Project</span><span>TB520FU</span></header>
-        <dl>
-          <div><dt>Codename</dt><dd>lapis</dd></div>
-          <div><dt>SoC</dt><dd>Snapdragon 8 Gen 3 · SM8650P</dd></div>
-          <div><dt>System</dt><dd>Fedora 45 or EndeavourOS · aarch64</dd></div>
-          <div><dt>Releases</dt><dd>GitHub Releases (GNOME &amp; Plasma)</dd></div>
-          <div><dt>Kernel</dt><dd>linux-lapis (Linux 7.3 · 1000 Hz · MGLRU)</dd></div>
-          <div><dt>Boot firmware</dt><dd>Mu-Silicium, GRUB, Dracut</dd></div>
-          <div><dt>Linux slot</dt><dd>A · boot_a</dd></div>
-          <div><dt>Android slot</dt><dd>B · boot_b</dd></div>
-          <div><dt>Shell extensions</dt><dd>dolby@lapis · pen@lapis · torch@lapis · osk@lapis</dd></div>
-        </dl>
-      </aside>
+      <figure class="shot showcase">
+        <div class="bezel">
+          <img fetchpriority="high" src="images/desktop.jpg" alt="EndeavourOS desktop on the Yoga Tab Plus" width="2000" height="1250">
+        </div>
+        <figcaption>EndeavourOS · GNOME <span>2944 × 1840</span></figcaption>
+      </figure>
+    </section>
+
+    <nav class="shortcuts" aria-label="Explore Lapis">
+      <a href="#status">Hardware support</a>
+      <a href="#screen">Screenshots</a>
+      <a href="#specifications">Specifications</a>
+      <a href="#architecture">Boot process</a>
+      <a href="#devices">Device features</a>
+      <a href="#software">Source code</a>
+    </nav>
+
+    <section class="field-note" aria-labelledby="build-title">
+      <div>
+        <p class="eyebrow">Tested on device · <time datetime="2026-12-12">12 Dec 2026</time></p>
+        <h2 id="build-title">Fedora 45 on Linux 7.4-rc6</h2>
+      </div>
+      <div>
+        <p>The experimental r11 build booted with the display at 120 Hz. Wi-Fi connected, both DSPs started and the Iris video devices responded. Published images may use a different kernel.</p>
+        <a href="software.html#kernel">See kernel settings and test results →</a>
+      </div>
     </section>
 
     <section class="section" id="screen">
       <div class="section-intro">
-        <h2>On the panel</h2>
-        <p>Captured from the bring-up tablet running EndeavourOS with GNOME Shell on Linux 7.3. The panel runs at 2944 × 1840 and 144 Hz, stepping down seamlessly to 120 Hz whenever the pen enters range. Click any image to view it full size.</p>
+        <h2>On the tablet</h2>
+        <p>Explore display, pen and audio settings from an earlier EndeavourOS build running GNOME 51.2 on Linux 7.3. Open an image for a closer look.</p>
       </div>
-      <figure class="shot">
-        <img loading="lazy" src="images/desktop.jpg" alt="EndeavourOS GNOME desktop on the Yoga Tab Plus, with the top bar and the blue wallpaper." width="2000" height="1250">
-        <figcaption>Desktop on the 12.7-inch 2944 × 1840 display.</figcaption>
-      </figure>
       <div class="shots">
         <figure class="shot">
           <img loading="lazy" src="images/settings-display.jpg" alt="GNOME Displays settings showing 2944 by 1840 at 144 Hz." width="2000" height="1250">
@@ -141,8 +141,8 @@
           <tbody>
             <tr><td>Processor</td><td>Qualcomm Snapdragon 8 Gen 3, Wi-Fi variant SM8650P / APQ8650, Adreno 750 with Freedreno &amp; Turnip Vulkan (<code>vulkan-freedreno</code> / <code>mesa-vulkan-drivers</code>), plus <code>qcom-iris</code> VA-API hardware video decoding (H.264/HEVC/VP9/AV1).</td></tr>
             <tr><td>Memory and storage</td><td>16 GB LPDDR5X and 256 GB UFS 4.0 on the bring-up unit (logical sector size 4096 bytes), tuned with MGLRU, ZRAM, UFS <code>none</code> scheduler, and 10 ms devfreq polling.</td></tr>
-            <tr><td>Display</td><td>Tianma or BOE NT36532, 2944 × 1840, dual DSI, DSC, seamless live 144 Hz / 120 Hz DFPS, Panel CABC control, and corrected HDR black-level &amp; BT.2020-to-P3 gamut mapping. Compatibles: <code>lenovo,tb520fu-tianma-nt36532</code> and <code>lenovo,tb520fu-boe-nt36532</code>. White-point presets via <code>lapis-qdcm</code>; external displays via 4-lane USB-C DisplayPort Alt Mode.</td></tr>
-            <tr><td>Touch and pen</td><td>Novatek NT36532E (<code>nt36532e_ts</code>) with automatic 144 → 120 Hz DFPS on pen hover, <code>lenovo_tb520fu_pen</code> dock charger, stylus tip vibration, extended 483 µs uplink, touch game modes, <code>pen@lapis</code> floating toolbox, <code>lapis-pen-sync-bt</code> dual-boot Bluetooth key sync, and lockscreen/Pogo-aware <code>osk@lapis</code> tablet keyboard.</td></tr>
+            <tr><td>Display</td><td>Tianma or BOE NT36532, 2944 × 1840, dual DSI, DSC, 120 Hz and 144 Hz modes, Panel CABC control, and corrected HDR black-level &amp; BT.2020-to-P3 gamut mapping. Compatibles: <code>lenovo,tb520fu-tianma-nt36532</code> and <code>lenovo,tb520fu-boe-nt36532</code>. White-point presets via <code>lapis-qdcm</code>; external displays via 4-lane USB-C DisplayPort Alt Mode.</td></tr>
+            <tr><td>Touch and pen</td><td>Novatek NT36532E (<code>nt36532e_ts</code>) with a 120 Hz pen proximity mode, <code>lenovo_tb520fu_pen</code> dock charger, stylus tip vibration, extended 483 µs uplink, touch game modes, <code>pen@lapis</code> floating toolbox, <code>lapis-pen-sync-bt</code> dual-boot Bluetooth key sync, and lockscreen/Pogo-aware <code>osk@lapis</code> tablet keyboard.</td></tr>
             <tr><td>Keyboard</td><td>Pogo-pin keyboard cover (keys, clickpad, tablet-mode switch, folio Hall + ALS guard sleep/wake) plus default-enabled <code>osk@lapis</code> (Lapis OSK) full desktop &amp; compact touch keyboard extension that auto-suppresses when the Pogo keyboard is attached.</td></tr>
             <tr><td>Wireless</td><td>Qualcomm WCN7850. Wi-Fi 7 through <code>ath12k</code> with permanent 5 GHz regulatory-domain lock (<code>90-lapis-wifi-regdom.rules</code>, <code>/etc/lapis-wifi-regdom</code>), Bluetooth through <code>hci_qca</code>, <code>fq_codel</code> qdisc, and concurrent AP hotspot via <code>lapis-hotspot</code>. Factory addresses are read from persist.</td></tr>
             <tr><td>USB</td><td>USB-C with 4-lane DisplayPort Alt Mode, USB-C DisplayPort audio, and USB Power Delivery. In gadget mode the tablet is <code>usb0</code> at <code>172.16.42.1/24</code>, with on-demand <code>ttyGS0</code> udev activation (~13 s boot).</td></tr>
@@ -208,7 +208,7 @@
       <div class="layout-2">
         <article class="entry">
           <h3>Display, video &amp; external DP</h3>
-          <p>The 12.7-inch panel runs at native 2944 × 1840 and up to 144 Hz under mainline KMS with live DFPS transitions (144 ↔ 120 Hz), Panel CABC control, and fixed HDR black-level / BT.2020-to-P3 gamut mapping. Both Tianma and BOE SKUs are supported alongside <code>lapis-qdcm</code> white-point modes, 4-lane USB-C DisplayPort Alt Mode, and <code>qcom-iris</code> VA-API hardware video decoding (H.264/HEVC/VP9/AV1).</p>
+          <p>The 12.7-inch panel runs at native 2944 × 1840 and up to 144 Hz under mainline KMS with 120 Hz also available, Panel CABC control, and fixed HDR black-level / BT.2020-to-P3 gamut mapping. Both Tianma and BOE SKUs are supported alongside <code>lapis-qdcm</code> white-point modes, 4-lane USB-C DisplayPort Alt Mode, and <code>qcom-iris</code> VA-API hardware video decoding (H.264/HEVC/VP9/AV1).</p>
           <p class="meta">panel-novatek-nt36532 · CABC · 4-lane DP · qcom-iris VA-API</p>
           <figure class="shot">
             <img loading="lazy" src="images/tablet-front.jpg" alt="Front of the Yoga Tab Plus, a 12.7-inch 2944 by 1840 display." width="585" height="585">
@@ -217,7 +217,7 @@
         </article>
         <article class="entry">
           <h3>Tab Pen Pro</h3>
-          <p>Hovering the pen seamlessly switches the panel from 144 Hz to 120 Hz for reliable digitizer scanning and restores 144 Hz when lifted. <code>pen@lapis</code> and <code>lapis-pen-settings</code> provide a Quick Settings menu, edge-snapping floating toolbox, palm rejection, Bluetooth tail-button actions, stylus tip vibration, extended 483 µs uplink, and <code>lapis-pen-sync-bt</code> for dual-boot Android Bluetooth key sync.</p>
+          <p>The pen can request a switch to 120 Hz when it enters range. For a consistent refresh rate, select 120 Hz in display settings. <code>pen@lapis</code> and <code>lapis-pen-settings</code> provide a Quick Settings menu, edge-snapping floating toolbox, palm rejection, Bluetooth tail-button actions, stylus tip vibration, extended 483 µs uplink, and <code>lapis-pen-sync-bt</code> for dual-boot Android Bluetooth key sync.</p>
           <p class="meta">nt36532e_ts · lenovo_tb520fu_pen · pen@lapis · lapis-pen-sync-bt</p>
           <figure class="shot">
             <img loading="lazy" src="images/tablet-pen.jpg" alt="A hand using the Lenovo Tab Pen Pro on the Yoga Tab Plus screen." width="1280" height="700">
@@ -273,14 +273,16 @@
     <section class="section" id="status">
       <div class="section-intro">
         <h2>Current status</h2>
-        <p>Live hardware support matrix on the bring-up tablet. Working means usable in the desktop session; beta means integrated with a password fallback recommended.</p>
+        <p>Search by feature or filter by status. These results span multiple builds. For fingerprint login, keep a password available.</p>
       </div>
       <div data-status-table>
         <div class="table-scroll">
           <table>
             <thead><tr><th>Group</th><th>Device</th><th>State</th></tr></thead>
             <tbody>
-              <tr><td class="group" rowspan="10">Display and input</td><td>Panel (2944 × 1840, 144/120 Hz DFPS, CABC)</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td class="group" rowspan="12">Display and input</td><td>Panel at 2944 × 1840, 120 Hz</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Live 120 / 144 Hz switching (occasional blank screen)</td><td><span class="state beta">Beta</span></td></tr>
+              <tr><td>Panel brightness and CABC</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>USB-C DisplayPort Alt Mode (4-lane)</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Hardware video decode (<code>qcom-iris</code> VA-API: H.264/HEVC/VP9/AV1)</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Touchscreen</td><td><span class="state ok">Working</span></td></tr>
@@ -320,18 +322,18 @@
     <section class="section" id="software">
       <div class="section-intro">
         <h2>Images and source</h2>
-        <p>Stable desktop archives and <code>SHA256SUMS</code> are published on GitHub Releases with the 1000 Hz + MGLRU kernel, out-of-the-box fingerprint (<code>qcom_scm.drop_uefi_rpmb_listener=1</code>), permanent 5 GHz Wi-Fi regulatory-domain lock, patched <code>libcamera 0.7.2</code> (50/60 Hz anti-banding + CDAF autofocus), 4-lane DisplayPort Alt Mode + DP audio, <code>qcom-iris</code> VA-API video decode, true USB-C bypass charging, folio Hall + ALS cover sleep/wake, Panel CABC, and default-enabled GNOME extensions. The unlock script on the installation page builds <code>sn.img</code> locally on your computer. This site does not host a TWRP image.</p>
+        <p>Choose a desktop image or explore the kernel and packages behind the port. Verify the extracted files against <code>SHA256SUMS</code> before flashing.</p>
       </div>
       <div class="layout-2">
         <article class="entry">
           <h3>Fedora 45</h3>
-          <p>GNOME (<code>gdm.service</code>) and Plasma (<code>plasmalogin.service</code>) images. Root label <code>fedora-lapis</code>; multiboot uses <code>fedora_esp_multiboot.raw</code> and <code>LABEL=linuxboot</code>. Published on GitHub Releases with <code>SHA256SUMS</code>.</p>
-          <p class="meta"><a href="https://github.com/Lenovo-Yoga-Tab-Plus/Fedora-lapis/releases/latest">Latest Release</a> · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/Fedora-lapis/releases">All GitHub Releases</a></p>
+          <p>GNOME (<code>gdm.service</code>) and Plasma (<code>plasmalogin.service</code>) images. Root label <code>fedora-lapis</code>; multiboot uses <code>fedora_esp_multiboot.raw</code> and <code>LABEL=linuxboot</code>.</p>
+          <p class="meta"><a href="https://github.com/Lenovo-Yoga-Tab-Plus/Fedora-lapis/#build">Build instructions</a> · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/Fedora-lapis/releases">All GitHub Releases</a></p>
         </article>
         <article class="entry">
           <h3>EndeavourOS</h3>
-          <p>GNOME (<code>gdm.service</code>) and Plasma (<code>sddm.service</code>) images. Root label <code>eos-lapis</code>; multiboot uses <code>endeavouros_esp_multiboot.raw</code> and <code>LABEL=linuxboot</code>. The GRUB menu entry is named <strong>EndeavourOS</strong>. Published on GitHub Releases with <code>SHA256SUMS</code>.</p>
-          <p class="meta"><a href="https://github.com/Lenovo-Yoga-Tab-Plus/endeavouros-lapis/releases/latest">Latest Release</a> · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/endeavouros-lapis/releases">All GitHub Releases</a></p>
+          <p>GNOME (<code>gdm.service</code>) and Plasma (<code>sddm.service</code>) images. Root label <code>eos-lapis</code>; multiboot uses <code>endeavouros_esp_multiboot.raw</code> and <code>LABEL=linuxboot</code>. The GRUB menu entry is named <strong>EndeavourOS</strong>.</p>
+          <p class="meta"><a href="https://github.com/Lenovo-Yoga-Tab-Plus/endeavouros-lapis/#build">Build instructions</a> · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/endeavouros-lapis/releases">All GitHub Releases</a></p>
         </article>
       </div>
       <div class="sources" style="margin-top:1.2rem">

@@ -66,8 +66,15 @@
   </header>
   <main class="page" id="content">
     <p class="eyebrow">Hardware reference · TB520FU</p>
-    <h1 class="page-title">The board, the boot chain, and what is supported.</h1>
+    <h1 class="page-title">Hardware support</h1>
     <p class="summary">Lapis targets the Lenovo Yoga Tab Plus, codename lapis, model TB520FU. The SoC is the Wi-Fi Snapdragon 8 Gen 3. The device tree is <code>sm8650-lenovo-tb520fu</code>. Silicium starts from the A slot, GRUB loads the kernel and initramfs from the volume labeled <code>boot</code> on single boot or <code>linuxboot</code> on multiboot, and the root filesystem is labeled <code>fedora-lapis</code> or <code>eos-lapis</code>.</p>
+
+    <nav class="shortcuts" aria-label="On this page">
+      <a href="#matrix">Support matrix</a>
+      <a href="#platform">Platform</a>
+      <a href="#boot-chain">Boot chain</a>
+      <a href="#partitions">Partition map</a>
+    </nav>
 
     <section class="section" id="platform">
       <div class="section-intro">
@@ -81,7 +88,7 @@
             <tr><td>System on chip</td><td>Qualcomm SM8650P / APQ8650, Adreno 750 (Freedreno GL + Turnip Vulkan), and <code>qcom-iris</code> VA-API hardware video decoding (H.264/HEVC/VP9/AV1). Kernel runs at 1000 Hz with MGLRU, <code>THP=madvise</code>, and <code>fq_codel</code>. Compatible string <code>lenovo,tb520fu</code>, <code>qcom,sm8650</code>.</td></tr>
             <tr><td>Memory</td><td>16 GB LPDDR5X on the bring-up tablet, paired with ZRAM (<code>page-cluster=0</code>, <code>swappiness=60</code>) and Multi-Gen LRU.</td></tr>
             <tr><td>Storage</td><td>256 GB UFS 4.0 (4096-byte sectors), tuned with <code>none</code> I/O scheduler, 128–256 KB read-ahead, and 10 ms devfreq polling.</td></tr>
-            <tr><td>Display</td><td>Tianma or BOE NT36532, 2944 × 1840, dual DSI, DSC, seamless live 144 Hz / 120 Hz DFPS (automatic 120 Hz on pen proximity, 144 Hz on lift), Panel CABC control, and fixed DPU HDR black-level, peak luminance, and BT.2020-to-P3 gamut mapping. Compatibles <code>lenovo,tb520fu-tianma-nt36532</code> and <code>lenovo,tb520fu-boe-nt36532</code>. Backlight is a pair of Kinetic KTZ8866 controllers; gamma/white-point modes via <code>lapis-qdcm</code>. External monitors via 4-lane USB-C DisplayPort Alt Mode.</td></tr>
+            <tr><td>Display</td><td>Tianma or BOE NT36532, 2944 × 1840, dual DSI, DSC, 120 Hz and 144 Hz modes, Panel CABC control, and fixed DPU HDR black-level, peak luminance, and BT.2020-to-P3 gamut mapping. Compatibles <code>lenovo,tb520fu-tianma-nt36532</code> and <code>lenovo,tb520fu-boe-nt36532</code>. Backlight is a pair of Kinetic KTZ8866 controllers; gamma/white-point modes via <code>lapis-qdcm</code>. External monitors via 4-lane USB-C DisplayPort Alt Mode.</td></tr>
             <tr><td>Touch and pen</td><td>Novatek NT36532E over SPI (<code>nt36532e_ts</code>) with sysfs controls for <code>pen_vibrator</code>, <code>pen_uplink</code> (372 µs / 483 µs), <code>game_mode</code> (0–2), and <code>pen_id</code>. <code>lenovo_tb520fu_pen</code> is the pen-dock charger; <code>lapis-pen-sync-bt</code> syncs Android Bluetooth keys for dual-boot; <code>osk@lapis</code> provides a lockscreen-capable on-screen keyboard that auto-suppresses when the Pogo keyboard is attached.</td></tr>
             <tr><td>Keyboard cover</td><td>Pogo keyboard, clickpad, and <code>SW_TABLET_MODE</code>. Folio cover sleep/wake pairs the ADSP Hall sensor (<code>SW_LID</code>) with an ambient-light guard (<code>&lt;= 20 lux</code>) so folding the cover behind the tablet does not trigger false sleep; closing the cover suspends including on external power.</td></tr>
             <tr><td>Wireless</td><td>WCN7850. Wi-Fi 7 via <code>ath12k</code> with permanent 5 GHz regulatory-domain lock via <code>90-lapis-wifi-regdom.rules</code> (<code>/etc/lapis-wifi-regdom</code>, default <code>US</code>), Bluetooth via <code>hci_qca</code>, concurrent STA+AP hotspot (including 6 GHz WPA3 SAE) via <code>lapis-hotspot</code>. Factory addresses are stored in persist.</td></tr>
@@ -199,7 +206,9 @@
           <table>
             <thead><tr><th>Group</th><th>Device</th><th>State</th></tr></thead>
             <tbody>
-              <tr><td class="group" rowspan="10">Display and input</td><td>Panel (2944 × 1840, 144/120 Hz DFPS, CABC)</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td class="group" rowspan="12">Display and input</td><td>Panel at 2944 × 1840, 120 Hz</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Live 120 / 144 Hz switching (occasional blank screen)</td><td><span class="state beta">Beta</span></td></tr>
+              <tr><td>Panel brightness and CABC</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>USB-C DisplayPort Alt Mode (4-lane)</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Hardware video decode (<code>qcom-iris</code> VA-API: H.264/HEVC/VP9/AV1)</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Touchscreen</td><td><span class="state ok">Working</span></td></tr>

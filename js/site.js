@@ -170,6 +170,8 @@
       var groupCell = row.querySelector("td.group");
       if (groupCell) currentGroup = groupCell.textContent.trim();
       row.dataset.group = currentGroup;
+      row.dataset.search = (currentGroup + " " + row.cells[row.cells.length - 2].textContent)
+        .toLowerCase().replace(/[^a-z0-9]/g, "");
       var badge = row.querySelector(".state");
       var state = "gap";
       if (badge) {
@@ -188,7 +190,15 @@
     pills.setAttribute("role", "group");
     pills.setAttribute("aria-label", "Filter hardware status");
 
+    var search = document.createElement("input");
+    search.type = "search";
+    search.className = "filter-search";
+    search.placeholder = "Search hardware";
+    search.setAttribute("aria-label", "Search hardware by name or group");
+    var selected = "all";
+    search.addEventListener("input", function () { applyFilter(selected); });
     var summary = document.createElement("span");
+    summary.setAttribute("role", "status");
     summary.className = "filter-summary";
     summary.textContent = counts.ok + " working · " + counts.beta + " beta · " + counts.gap + " not exposed";
 
@@ -203,12 +213,18 @@
       pills.querySelectorAll(".filter-pill").forEach(function (p) {
         p.setAttribute("aria-pressed", p.dataset.filter === filter ? "true" : "false");
       });
+      selected = filter;
+      var query = search.value.toLowerCase().replace(/[^a-z0-9]/g, "");
+      var matches = 0;
       var visiblePerGroup = {};
       rows.forEach(function (row) {
-        var show = filter === "all" || row.dataset.state === filter;
+        var show = (filter === "all" || row.dataset.state === filter) &&
+          row.dataset.search.includes(query);
+        if (show) matches++;
         row.classList.toggle("is-hidden", !show);
         if (show) visiblePerGroup[row.dataset.group] = (visiblePerGroup[row.dataset.group] || 0) + 1;
       });
+      summary.textContent = matches ? matches + " of " + rows.length + " features" : "No matches. Try another search or filter.";
       // Rebuild rowspan visibility cleanly on group cells
       var placed = {};
       rows.forEach(function (row) {
@@ -239,6 +255,7 @@
     });
 
     bar.appendChild(pills);
+    bar.appendChild(search);
     bar.appendChild(summary);
     container.insertBefore(bar, container.firstChild);
   });
