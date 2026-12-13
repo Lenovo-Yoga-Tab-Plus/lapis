@@ -14,9 +14,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0c0e13">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="preconnect" href="https://fonts.googleapis.com" referrerpolicy="no-referrer">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin referrerpolicy="no-referrer">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="css/site.css">
   <script>
     try {
@@ -194,7 +196,7 @@
         <article class="entry">
           <h3>Checking activation</h3>
           <p>The compositor must request VRR. On a kernel with the patch, look for <code>dpu_avr</code> messages showing the active range and ON or OFF state. A refresh rate selected in Settings alone cannot confirm activation.</p>
-          <pre data-label="Kernel log"><code>journalctl -k -b --grep=dpu_avr</code></pre>
+          <pre data-label="Kernel log"><code>sudo journalctl -k -b --grep=dpu_avr</code></pre>
         </article>
       </div>
     </section>
