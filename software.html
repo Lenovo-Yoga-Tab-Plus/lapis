@@ -71,6 +71,8 @@
 
     <nav class="shortcuts" aria-label="On this page">
       <a href="#downloads">Images</a>
+      <a href="#control">Control Center</a>
+      <a href="#changes">What’s new</a>
       <a href="#kernel">Kernel tests</a>
       <a href="#utilities">Utilities</a>
       <a href="#desktops">Desktops</a>
@@ -100,6 +102,48 @@
         </article>
       </div>
       <p class="lead">Both distributions offer <a href="#desktops">GNOME and Plasma</a>. Check the <a href="#archives">archive contents</a> and <a href="guide.html#choose">boot layout</a> and verify the extracted files with <code>sha256sum -c SHA256SUMS</code> before writing any partitions.</p>
+    </section>
+
+    <section class="section" id="control">
+      <div class="section-intro">
+        <h2><img src="images/control.svg" width="64" height="64" alt="">Lapis Control Center</h2>
+        <p>Open <strong>Lapis Control Center</strong> from the desktop launcher or run <code>lapis-control</code>. The app comes with recent versions of <code>lapis-utils</code> for both distributions. Older images may need a package update.</p>
+      </div>
+      <div class="layout-2">
+        <article class="entry">
+          <h3>Overview</h3>
+          <p>Check memory, power profiles, battery health and charging limits. The CPU tile averages four cluster sensors. Compare it with the hottest individual sensor in Gaming and the <a href="hardware.html#load">ten-minute hardware report</a>. USB input includes power the tablet uses while charging.</p>
+        </article>
+        <article class="entry" id="gaming">
+          <h3>Game Mode</h3>
+          <p>Choose <strong>Gaming → Start</strong>, then minimize the window. Game Mode requests the performance profile, keeps the display awake and relaxes palm rejection for touch input across applications. Thermal protection stays active and refresh rate stays unchanged.</p>
+          <p>Select <strong>End</strong> or close the app to release the requests. The pen service restores your saved touch mode. If Start is unavailable, check that the desktop offers a performance profile.</p>
+        </article>
+        <article class="entry">
+          <h3>Device</h3>
+          <p>Adjust adaptive panel contrast, open pen and audio settings, and control the flashlight. Display options depend on the desktop session.</p>
+        </article>
+        <article class="entry">
+          <h3>Tools</h3>
+          <p>Check double-tap wake and touch counters, test the motion sensors or play a local video to identify the decoder in use. A dash means a reading is unavailable.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="changes">
+      <div class="section-intro">
+        <h2>What’s new</h2>
+        <p>Source updates through <time datetime="2026-12-13">13 December 2026</time>. The image archives above predate some changes. Availability depends on the installed kernel and packages.</p>
+      </div>
+      <ol class="stages">
+        <li><b>Monitoring</b><p>Control Center now reports time-weighted CPU frequencies when the kernel exposes time in each frequency state. Battery power updates live. The monitoring worker runs on the efficiency cores to reduce its effect on readings.</p></li>
+        <li><b>GNOME</b><p>The scheduler gives GNOME Shell a minimum share of CPU capacity for animations and resets the setting for processes it launches. Battery and contrast checks run outside the compositor thread. Automatic brightness checks wake the CPU less often.</p></li>
+        <li><b>Display</b><p>The kernel adds experimental <a href="hardware.html#refresh">variable refresh rate</a> support. The pen toolbox hides its floating handle in fullscreen so it does not obstruct direct scanout.</p></li>
+        <li><b>Thermals</b><p>The device tree uses Lenovo’s case 0 CPU and GPU limits with separate sampling intervals. CPU thermal zones now target the cores that control each frequency group. Power profiles still respect those limits.</p></li>
+        <li><b>Waydroid</b><p>The GPU helper releases its minimum clock request when the container freezes, thermal pressure rises or the power profile no longer qualifies. It tracks its own request separately from temporary GPU boosts by other clients.</p></li>
+        <li><b>Bluetooth</b><p>The Qualcomm GENI serial driver masks unused input edge interrupts on the UART. This change targets unnecessary interrupts on the Bluetooth link.</p></li>
+      </ol>
+      <p class="lead"><a href="https://github.com/Lenovo-Yoga-Tab-Plus/lapis-pkgs/commits/main/">Package history ↗</a> · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/linux-lapis">Kernel source ↗</a></p>
     </section>
 
     <section class="section" id="kernel">

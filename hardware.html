@@ -72,6 +72,7 @@
     <nav class="shortcuts" aria-label="On this page">
       <a href="#matrix">Support matrix</a>
       <a href="#platform">Platform</a>
+      <a href="#refresh">Refresh rates</a>
       <a href="#load">Under load</a>
       <a href="#boot-chain">Boot chain</a>
       <a href="#partitions">Partition map</a>
@@ -136,6 +137,24 @@
       </div>
     </section>
 
+    <section class="section" id="refresh">
+      <div class="section-intro">
+        <h2>Display timing</h2>
+        <p>Start with fixed 120 Hz at 2944 × 1840. Switching between 120 and 144 Hz while the display is on can occasionally leave the screen blank.</p>
+      </div>
+      <div class="layout-2">
+        <article class="entry">
+          <h3>Variable refresh rate · Experimental</h3>
+          <p>The DPU10 driver can vary the interval between frames on supported NT36532 panels. The code targets 48–120 Hz in the 120 Hz mode and 90–144 Hz in the 144 Hz mode. These ranges describe driver limits. They have not been verified across all panel variants.</p>
+        </article>
+        <article class="entry">
+          <h3>Checking activation</h3>
+          <p>The compositor must request VRR. On a kernel with the patch, look for <code>dpu_avr</code> messages showing the active range and ON or OFF state. A refresh rate selected in Settings alone cannot confirm activation.</p>
+          <pre data-label="Kernel log"><code>journalctl -k -b --grep=dpu_avr</code></pre>
+        </article>
+      </div>
+    </section>
+
     <section class="section" id="load">
       <div class="section-intro">
         <h2>Multitasking under load</h2>
@@ -174,6 +193,7 @@
       </div>
       <p>We sampled the CPU and GPU ten times per second and the board and battery once per second. Each hotspot tracks the hottest sensor at that instant across 15 CPU sensors or five GPU sensors. The CPU subsystem reading averages four separate sensors.</p>
       <p><a href="load.csv" download>Download the hardware report (CSV, 600 rows)</a>. Each row covers one second. Negative battery power indicates discharge.</p>
+      <p>In <a href="software.html#control">Control Center</a>, compare the Overview CPU tile with the CPU subsystem row and the Gaming hotspot with the CPU hotspot row.</p>
       <h3>GNOME snapshots</h3>
       <p>The panel showed RAM use rising from 71% to 79% across four screenshots. The first two were taken in the final minute of recording and the last two shortly afterward. These readings alone cannot establish whether memory pressure caused slowdowns. Black areas hide private screen content.</p>
       <div class="shots">
@@ -267,8 +287,9 @@
           <table>
             <thead><tr><th>Group</th><th>Device</th><th>State</th></tr></thead>
             <tbody>
-              <tr><td class="group" rowspan="13">Display and input</td><td>Panel at 2944 × 1840, 120 Hz</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td class="group" rowspan="14">Display and input</td><td>Panel at 2944 × 1840, 120 Hz</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Live 120 / 144 Hz switching (occasional blank screen)</td><td><span class="state beta">Beta</span></td></tr>
+              <tr><td><a href="#refresh">Variable refresh rate (VRR)</a> · experimental kernel</td><td><span class="state beta">Beta</span></td></tr>
               <tr><td>Panel brightness and CABC</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>USB-C DisplayPort Alt Mode (4-lane)</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>H.264 and HEVC encode and decode (<code>qcom-iris</code> via V4L2)</td><td><span class="state ok">Working</span></td></tr>
