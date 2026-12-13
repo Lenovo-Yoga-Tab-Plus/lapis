@@ -34,6 +34,9 @@ jobs:
           cp -a images/. _site/images/
           touch _site/.nojekyll
 
+      - name: Check staged links and hardware tables
+        run: python3 tests/site.py _site
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v4
