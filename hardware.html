@@ -104,7 +104,7 @@
             <tr><td>Audio</td><td>Six AW88461 smart amplifiers (preloaded ACF profile in <code>prepare()</code> and synchronous start/stop on nonatomic links for ~40 ms pop-free start) plus USB-C DisplayPort audio output. Card, UCM, and topology name: <code>Lenovo-TB520FU</code>. Internal microphones are AMIC1 and AMIC4 on the WCD9395. Live per-output Dolby DSP runs in PipeWire via <code>lapis-dolby</code> with explicit <code>filter.smart.target</code> sink binding.</td></tr>
             <tr><td>Cameras and torch</td><td>Rear 13 MP GalaxyCore GC13A0 (<code>0x11</code>) paired with Giantec GT9772B voice-coil focus actuator (<code>0x0c</code>, on-demand VCM power only while streaming, CDAF autofocus + native <code>LensPosition</code> in patched <code>libcamera 0.7.2</code>); rear 2 MP macro SmartSens SC202CS (<code>0x36</code>, 1600 × 1200 @ 30.3 fps, 1 MIPI lane @ 360 MHz / 72 MHz pixel clock, full-line exposure, 1×–31.875× coarse/fine gain, writable <code>V4L2_CID_VBLANK</code>); front 13 MP GC13A2 (<code>0x39</code>). All three sensors share the kernel privacy indicator LED and 50/60 Hz Soft ISP anti-banding; PM8550 flash channels 0+3 drive <code>white:torch</code>.</td></tr>
             <tr><td>Battery and charging</td><td><code>qcom-battmgr-bat</code> with hardware start/end charge thresholds and true USB-C bypass charging (<code>inhibit-charge</code> / direct power delivery) managed by <code>lapis-charge</code> (<code>conservation</code>, <code>balanced</code>, <code>travel</code>, <code>full</code>, <code>bypass</code>) and the GNOME Conservation/Bypass Quick Settings toggle.</td></tr>
-            <tr><td>Fingerprint</td><td>Goodix sensor in the power button. Works out of the box via <code>qcom_scm.drop_uefi_rpmb_listener=1</code> (no manual RPMB workarounds). Match and storage stay inside the TEE; integrated with <code>fprintd</code> and <code>pam_fprintd</code> on GNOME and Plasma. Beta.</td></tr>
+            <tr><td>Fingerprint</td><td>Goodix sensor in the power button. Configured via <code>qcom_scm.drop_uefi_rpmb_listener=1</code> (no manual RPMB workarounds). Match and storage stay inside the TEE; integrated with <code>fprintd</code> and <code>pam_fprintd</code> on GNOME and Plasma. Beta.</td></tr>
             <tr><td>Sensors</td><td>Ambient light, accelerometer, and proximity through <code>iio-sensor-proxy</code>. <code>90-lapis-ssc.rules</code> sets <code>ssc-accel</code>, <code>ssc-light</code>, and <code>ssc-proximity</code>. The compass is not in that list.</td></tr>
             <tr><td>Vibrator</td><td><code>qcom-hv-haptics</code> on PM8550B, <code>qcom,vmax-mv</code> 1700.</td></tr>
             <tr><td>Suspend</td><td><code>s2idle</code>, from <code>mem_sleep_default=s2idle</code> on the image command line. The power button and pogo cover wake the tablet, and a double-tap on the touchscreen does too when touch wake is opted in.</td></tr>
@@ -177,7 +177,7 @@
         </article>
         <article class="entry">
           <h3>Fingerprint</h3>
-          <p>The Goodix sensor sits in the power button and works out of the box via <code>qcom_scm.drop_uefi_rpmb_listener=1</code> — no manual RPMB workarounds required. Templates stay inside the trusted execution environment, never on disk. Enroll from Settings or with <code>fprintd-enroll</code> on both GNOME and Plasma. Keep the account password as fallback while marked beta.</p>
+          <p>The Goodix sensor sits in the power button and is configured via <code>qcom_scm.drop_uefi_rpmb_listener=1</code> — no manual RPMB workarounds required. Templates stay inside the trusted execution environment, never on disk. Enroll from Settings or with <code>fprintd-enroll</code> on both GNOME and Plasma. Keep the account password as fallback while marked beta.</p>
           <p class="meta">lapis-fingerprint · qcom_scm.drop_uefi_rpmb_listener=1 · fprintd</p>
         </article>
       </div>
@@ -186,7 +186,7 @@
     <section class="section" id="refresh">
       <div class="section-intro">
         <h2>Display timing</h2>
-        <p>Start with fixed 120 Hz at 2944 × 1840. Switching between 120 and 144 Hz while the display is on can occasionally leave the screen blank.</p>
+        <p>Native 2944 × 1840 runs at both 120 Hz and 144 Hz, with live switching between the two modes from display settings.</p>
       </div>
       <div class="layout-2">
         <article class="entry">
@@ -367,8 +367,8 @@
           <table>
             <thead><tr><th>Group</th><th>Device</th><th>State</th></tr></thead>
             <tbody>
-              <tr><td class="group" rowspan="14">Display and input</td><td>Panel at 2944 × 1840, 120 Hz</td><td><span class="state ok">Working</span></td></tr>
-              <tr><td>Live 120 / 144 Hz switching (occasional blank screen)</td><td><span class="state beta">Beta</span></td></tr>
+              <tr><td class="group" rowspan="14">Display and input</td><td>Panel at 2944 × 1840 (120 Hz and 144 Hz)</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Live 120 / 144 Hz switching</td><td><span class="state ok">Working</span></td></tr>
               <tr><td><a href="#refresh">Variable refresh rate (VRR)</a> · experimental kernel</td><td><span class="state beta">Beta</span></td></tr>
               <tr><td>Panel brightness and CABC</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>USB-C DisplayPort Alt Mode (4-lane)</td><td><span class="state ok">Working</span></td></tr>
@@ -380,7 +380,7 @@
               <tr><td>Pogo keyboard</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Clickpad</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Lapis OSK (<code>osk@lapis</code>, lockscreen &amp; Pogo auto-suppress)</td><td><span class="state ok">Working</span></td></tr>
-              <tr><td>Fingerprint (Goodix TEE, out-of-box RPMB)</td><td><span class="state beta">Beta</span></td></tr>
+              <tr><td>Fingerprint (Goodix TEE)</td><td><span class="state beta">Beta</span></td></tr>
               <tr><td class="group" rowspan="4">Connectivity</td><td>Wi-Fi 7 (WCN7850, 2.4 / 5 / 6 GHz regdom fix)</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Concurrent hotspot (2.4 / 5 / 6 GHz)</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Bluetooth &amp; dual-boot pen key sync</td><td><span class="state ok">Working</span></td></tr>

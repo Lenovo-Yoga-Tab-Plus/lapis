@@ -258,7 +258,7 @@ fastboot set_active a</code></pre>
         <p><code>set_active</code> clears the successful-boot flag. After the first Linux boot, the image marks the A slot successful.</p>
 
         <h2 id="fingerprint">Enroll a fingerprint</h2>
-        <p><code>lapis-fingerprint</code> is installed with <code>lapis-metapkg</code> and works out of the box — both images pass <code>qcom_scm.drop_uefi_rpmb_listener=1</code> on the kernel command line, so no manual RPMB listener workarounds or out-of-tree kernel modules are needed. It talks to the Goodix trusted application through <code>lapis-qtee.service</code> (with <code>lapis-gk-state.service</code> syncing Gatekeeper state) and provides <code>fprintd</code> with a patched <code>libfprint</code>. Templates remain in the secure world.</p>
+        <p><code>lapis-fingerprint</code> is installed with <code>lapis-metapkg</code> — both images pass <code>qcom_scm.drop_uefi_rpmb_listener=1</code> on the kernel command line, so no manual RPMB listener workarounds or out-of-tree kernel modules are needed. It talks to the Goodix trusted application through <code>lapis-qtee.service</code> (with <code>lapis-gk-state.service</code> syncing Gatekeeper state) and provides <code>fprintd</code> with a patched <code>libfprint</code>. Templates remain in the secure world.</p>
         <p>After the desktop user exists, open GNOME Settings → System → Users → Fingerprint Login (or KDE System Settings → Users on Plasma). Touch the power-button sensor about twenty times, lifting between touches. The same enrollment can be run from a terminal.</p>
         <pre data-label="shell"><code>fprintd-enroll
 fprintd-verify</code></pre>
