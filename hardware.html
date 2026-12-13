@@ -72,6 +72,7 @@
     <nav class="shortcuts" aria-label="On this page">
       <a href="#matrix">Support matrix</a>
       <a href="#platform">Platform</a>
+      <a href="#load">Under load</a>
       <a href="#boot-chain">Boot chain</a>
       <a href="#partitions">Partition map</a>
     </nav>
@@ -132,6 +133,66 @@
             <figcaption>Rear cameras, fingerprint button, USB-C, speakers, and pogo pins. Photo: Lenovo.</figcaption>
           </figure>
         </article>
+      </div>
+    </section>
+
+    <section class="section" id="load">
+      <div class="section-intro">
+        <h2>Multitasking under load</h2>
+        <p>During ten minutes of everyday use, CPU utilization averaged 18.9%. One CPU sensor briefly reached 95°C at 1 minute 11 seconds. The board sensor stayed below 30°C throughout the recording.</p>
+      </div>
+      <figure class="load-chart">
+        <figcaption>Peak temperature every 10 seconds</figcaption>
+        <svg viewBox="0 0 660 150" role="img" aria-label="The CPU hotspot peaked at 95°C early in the session. The GPU reached 62.7°C and the board reached 29.7°C.">
+          <g stroke="var(--line)" fill="none">
+            <path d="M46 10h600 M46 50h600 M46 90h600 M46 110h600"/>
+          </g>
+          <g fill="currentColor" font-size="15">
+            <text x="0" y="15">100°</text><text x="8" y="55">60°</text><text x="8" y="95">20°</text>
+            <text x="46" y="134">0</text><text x="166" y="134">2</text><text x="286" y="134">4</text>
+            <text x="406" y="134">6</text><text x="526" y="134">8</text><text x="646" y="134" text-anchor="end">10 min</text>
+          </g>
+          <g transform="translate(46 0)" fill="none" stroke-width="2.5" stroke-linejoin="round">
+            <polyline stroke="var(--accent)" points="5,24.3 15,21.6 25,27.0 35,39.5 45,32.1 55,16.2 65,17.0 75,15.0 85,32.5 95,35.2 105,20.8 115,22.0 125,21.6 135,31.3 145,28.6 155,24.7 165,37.9 175,57.1 185,43.3 195,38.7 205,42.9 215,28.2 225,29.0 235,24.7 245,42.9 255,36.7 265,43.7 275,46.8 285,58.8 295,62.9 305,52.3 315,24.3 325,40.6 335,37.1 345,36.0 355,42.6 365,48.8 375,20.4 385,25.9 395,45.7 405,25.1 415,42.6 425,57.7 435,31.7 445,61.6 455,29.0 465,57.1 475,61.2 485,50.7 495,57.4 505,61.0 515,62.0 525,58.2 535,44.1 545,49.2 555,38.0 565,57.8 575,54.2 585,30.5 595,40.2"/>
+            <polyline stroke="var(--beta)" stroke-dasharray="7 3" points="5,61.3 15,57.8 25,58.6 35,62.9 45,62.1 55,50.4 65,49.3 75,47.3 85,60.2 95,62.1 105,58.2 115,56.7 125,51.6 135,53.2 145,55.5 155,52.0 165,63.3 175,65.6 185,66.0 195,61.3 205,61.7 215,57.4 225,57.1 235,59.8 245,64.1 255,64.1 265,68.0 275,64.9 285,66.8 295,67.6 305,68.7 315,63.7 325,64.9 335,61.7 345,62.5 355,65.6 365,65.6 375,55.1 385,57.8 395,64.1 405,57.1 415,67.2 425,70.3 435,64.5 445,68.0 455,59.8 465,67.2 475,68.7 485,68.0 495,69.1 505,69.5 515,69.9 525,69.1 535,67.2 545,65.2 555,61.3 565,65.2 575,66.0 585,60.6 595,61.3"/>
+            <polyline stroke="var(--ok)" stroke-dasharray="2 2" points="5,85.0 15,84.5 25,84.1 35,83.7 45,83.4 55,83.1 65,82.8 75,82.4 85,82.2 95,82.2 105,82.2 115,82.1 125,81.9 135,81.5 145,81.3 155,81.0 165,80.9 175,80.9 185,81.0 195,81.1 205,81.3 215,81.4 225,81.2 235,81.1 245,81.1 255,81.2 265,81.2 275,81.3 285,81.5 295,81.5 305,81.6 315,81.6 325,81.5 335,81.3 345,81.1 355,81.0 365,81.0 375,81.0 385,80.9 395,80.8 405,80.8 415,80.8 425,80.9 435,81.1 445,81.0 455,81.0 465,80.8 475,80.8 485,80.8 495,80.8 505,80.8 515,80.9 525,80.9 535,80.9 545,80.9 555,80.8 565,80.6 575,80.5 585,80.5 595,80.3"/>
+          </g>
+        </svg>
+        <div class="load-key"><span>CPU hotspot</span><span>GPU hotspot</span><span>Board</span></div>
+      </figure>
+      <div class="table-scroll">
+        <table aria-label="Temperature readings over ten minutes">
+          <thead><tr><th>Sensor</th><th>Mean</th><th>Peak</th></tr></thead>
+          <tbody>
+            <tr><td>CPU hotspot</td><td>50.9°C</td><td>95.0°C</td></tr>
+            <tr><td>CPU subsystem</td><td>46.0°C</td><td>72.8°C</td></tr>
+            <tr><td>GPU hotspot</td><td>43.6°C</td><td>62.7°C</td></tr>
+            <tr><td>Board</td><td>28.5°C</td><td>29.7°C</td></tr>
+            <tr><td>Battery</td><td>24.4°C</td><td>25.3°C</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>We sampled the CPU and GPU ten times per second and the board and battery once per second. Each hotspot tracks the hottest sensor at that instant across 15 CPU sensors or five GPU sensors. The CPU subsystem reading averages four separate sensors.</p>
+      <p><a href="load.csv" download>Download the hardware report (CSV, 600 rows)</a>. Each row covers one second. Negative battery power indicates discharge.</p>
+      <h3>GNOME snapshots</h3>
+      <p>The panel showed RAM use rising from 71% to 79% across four screenshots. The first two were taken in the final minute of recording and the last two shortly afterward. These readings alone cannot establish whether memory pressure caused slowdowns. Black areas hide private screen content.</p>
+      <div class="shots">
+        <figure class="shot">
+          <img loading="lazy" src="images/load-01.png" alt="GNOME app grid with CPU and RAM meters. Private areas are blacked out." width="2944" height="1840">
+          <figcaption>1 · During recording · CPU 24% · RAM 71%</figcaption>
+        </figure>
+        <figure class="shot">
+          <img loading="lazy" src="images/load-02.png" alt="GNOME app grid with CPU and RAM meters. Private areas are blacked out." width="2944" height="1840">
+          <figcaption>2 · During recording · CPU 24% · RAM 74%</figcaption>
+        </figure>
+        <figure class="shot">
+          <img loading="lazy" src="images/load-03.png" alt="GNOME app grid with CPU and RAM meters. Private areas are blacked out." width="2944" height="1840">
+          <figcaption>3 · After recording · CPU 21% · RAM 77%</figcaption>
+        </figure>
+        <figure class="shot">
+          <img loading="lazy" src="images/load-04.png" alt="GNOME app grid with CPU and RAM meters. Private areas are blacked out." width="2944" height="1840">
+          <figcaption>4 · After recording · CPU 21% · RAM 79%</figcaption>
+        </figure>
       </div>
     </section>
 

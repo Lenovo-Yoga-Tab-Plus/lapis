@@ -772,3 +772,23 @@ dialog.lightbox::backdrop {
   body { background: white; color: black; }
   .callout, pre, tr { break-inside: avoid; }
 }
+
+.load-chart {
+  margin: 0 0 1rem;
+  padding: clamp(0.75rem, 3vw, 1.5rem);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.load-chart svg { display: block; width: 100%; margin: 1rem 0 0; color: var(--muted); }
+.load-key { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; font-size: 0.85rem; }
+.load-key span::before {
+  content: "";
+  display: inline-block;
+  width: 1.5rem;
+  margin-right: 0.4rem;
+  vertical-align: middle;
+  border-top: 3px solid var(--accent);
+}
+.load-key span:nth-child(2)::before { border-top: 3px dashed var(--beta); }
+.load-key span:nth-child(3)::before { border-top: 3px dotted var(--ok); }
