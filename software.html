@@ -16,7 +16,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
   <script>
     try {
@@ -41,12 +41,12 @@
     </a>
     <div class="header-tools">
       <nav class="nav" id="site-nav">
-        <a href="guide.html">Installation</a>
+        <a href="guide.html">Install</a>
         <a href="hardware.html">Hardware</a>
         <a href="software.html" aria-current="page">Software</a>
         <a href="kshim.html">kShim</a>
-        <a href="https://github.com/Lenovo-Yoga-Tab-Plus/linux-lapis">Kernel</a>
-        <a href="https://github.com/Lenovo-Yoga-Tab-Plus/lapis-pkgs">Packages</a>
+        <a href="software.html#changes">Updates</a>
+        <a href="https://github.com/Lenovo-Yoga-Tab-Plus">GitHub ↗</a>
       </nav>
       <button class="theme" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch color theme">
         <span class="when-dark">Light</span>
@@ -61,13 +61,14 @@
           button.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
         })();
       </script>
+      <a class="get" href="software.html#downloads">Downloads ↓</a>
       <button class="menu" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
   </header>
   <main class="page" id="content">
     <p class="eyebrow">Software</p>
-    <h1 class="page-title">Choose your desktop.</h1>
-    <p class="summary">Fedora 45 and EndeavourOS each provide a GNOME archive and a Plasma archive built on the same lapis device stack. Single boot writes the root image to <code>userdata</code>. Multiboot writes it to a partition whose name you choose.</p>
+    <h1 class="page-title">Software &amp; downloads</h1>
+    <p class="summary">Choose Fedora 45 or EndeavourOS, then download your preferred desktop. Both distributions share the same tablet drivers and Lapis utilities.</p>
 
     <nav class="shortcuts" aria-label="On this page">
       <a href="#downloads">Images</a>
@@ -112,7 +113,7 @@
       <div class="layout-2">
         <article class="entry">
           <h3>Overview</h3>
-          <p>Check memory, power profiles, battery health and charging limits. The CPU tile averages four cluster sensors. Compare it with the hottest individual sensor in Gaming and the <a href="hardware.html#load">ten-minute hardware report</a>. USB input includes power the tablet uses while charging.</p>
+          <p>Check memory, power profiles, battery health and charging limits. The CPU tile averages available cluster sensors. If none respond, it falls back to the hottest core sensor. Compare it with the hottest individual sensor in Gaming and the <a href="hardware.html#load">ten-minute hardware report</a>. USB input includes power the tablet uses while charging.</p>
         </article>
         <article class="entry" id="gaming">
           <h3>Game Mode</h3>
@@ -125,7 +126,7 @@
         </article>
         <article class="entry">
           <h3>Tools</h3>
-          <p>Check double-tap wake and touch counters, test the motion sensors or play a local video to identify the decoder in use. A dash means a reading is unavailable.</p>
+          <p>Check double-tap wake and touch counters, sample the gyroscope with <code>lapis-gyro</code> or play a local video to identify the decoder in use. A dash means a reading is unavailable.</p>
         </article>
       </div>
     </section>
@@ -136,10 +137,10 @@
         <p>Source updates through <time datetime="2026-12-13">13 December 2026</time>. The image archives above predate some changes. Availability depends on the installed kernel and packages.</p>
       </div>
       <ol class="stages">
-        <li><b>Monitoring</b><p>Control Center now reports time-weighted CPU frequencies when the kernel exposes time in each frequency state. Battery power updates live. The monitoring worker runs on the efficiency cores to reduce its effect on readings.</p></li>
-        <li><b>GNOME</b><p>The scheduler gives GNOME Shell a minimum share of CPU capacity for animations and resets the setting for processes it launches. Battery and contrast checks run outside the compositor thread. Automatic brightness checks wake the CPU less often.</p></li>
+        <li><b>Monitoring</b><p>Control Center now reports time-weighted CPU and GPU frequencies when the kernel exposes time in each frequency state. Battery power updates live. The monitoring worker runs on the efficiency cores to reduce its effect on readings.</p></li>
+        <li><b>GNOME</b><p>GNOME Shell uses scheduler hints to favor faster cores during animations. Apps launched from the shell start without those hints. Battery and contrast checks run outside the compositor thread. Automatic brightness checks wake the CPU less often.</p></li>
         <li><b>Display</b><p>The kernel adds experimental <a href="hardware.html#refresh">variable refresh rate</a> support. The pen toolbox hides its floating handle in fullscreen so it does not obstruct direct scanout.</p></li>
-        <li><b>Thermals</b><p>The device tree uses Lenovo’s case 0 CPU and GPU limits with separate sampling intervals. CPU thermal zones now target the cores that control each frequency group. Power profiles still respect those limits.</p></li>
+        <li><b>Thermals</b><p>The device tree uses <a href="hardware.html#thermals">Lenovo’s case 0 CPU and GPU limits</a> with separate sampling intervals. CPU thermal zones now target the cores that control each frequency group. Power profiles still respect those limits.</p></li>
         <li><b>Waydroid</b><p>The GPU helper releases its minimum clock request when the container freezes, thermal pressure rises or the power profile no longer qualifies. It tracks its own request separately from temporary GPU boosts by other clients.</p></li>
         <li><b>Bluetooth</b><p>The Qualcomm GENI serial driver masks unused input edge interrupts on the UART. This change targets unnecessary interrupts on the Bluetooth link.</p></li>
       </ol>
@@ -319,7 +320,7 @@ sudo lapis-hotspot clients</code></pre>
   </main>
   <footer class="footer">
     <span>Lapis · Lenovo Yoga Tab Plus · TB520FU</span>
-    <span><a href="guide.html">Installation</a> · <a href="hardware.html">Hardware</a> · <a href="kshim.html">kShim</a> · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/lapis">Site source</a></span>
+    <span><a href="guide.html">Install</a> · <a href="hardware.html">Hardware</a> · <a href="kshim.html">kShim</a> · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/lapis">Site source</a></span>
   </footer>
   <script src="js/site.js"></script>
 </body>

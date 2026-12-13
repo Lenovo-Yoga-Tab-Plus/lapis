@@ -260,6 +260,21 @@
     container.insertBefore(bar, container.firstChild);
   });
 
+  var picker = document.querySelector(".screen-picker");
+  if (picker) {
+    var controls = picker.querySelectorAll("button");
+    var screens = document.querySelectorAll("#screen .bezel img");
+    controls.forEach(function (control, index) {
+      control.addEventListener("click", function () {
+        screens.forEach(function (screen, i) {
+          screen.hidden = i !== index;
+          controls[i].setAttribute("aria-pressed", String(i === index));
+        });
+      });
+    });
+    picker.hidden = false;
+  }
+
   // Screenshot & product photo lightbox
   var shots = Array.prototype.slice.call(document.querySelectorAll(".shot img"));
   if (shots.length && typeof HTMLDialogElement !== "undefined") {

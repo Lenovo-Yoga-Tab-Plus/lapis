@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 680" fill="none">
+  <defs>
+    <linearGradient id="ridge" x2="0.2" y2="1">
+      <stop stop-color="#66ecff" stop-opacity=".8"/>
+      <stop offset=".3" stop-color="#3677ed" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#061331" stop-opacity=".85"/>
+    </linearGradient>
+    <path id="line" d="M-50 535C390 315 540 775 906 414S1330 355 1670 -60"/>
+    <g id="band">
+      <use xlink:href="#line"/><use xlink:href="#line" y="9"/>
+      <use xlink:href="#line" y="18"/><use xlink:href="#line" y="27"/>
+      <use xlink:href="#line" y="36"/><use xlink:href="#line" y="45"/>
+    </g>
+  </defs>
+  <path fill="url(#ridge)" d="M-50 535C390 315 540 775 906 414S1330 355 1670 -60V720H-50Z"/>
+  <g stroke="#aaeaff" stroke-opacity=".32">
+    <use xlink:href="#band"/><use xlink:href="#band" y="54"/>
+    <use xlink:href="#band" y="108"/><use xlink:href="#band" y="162"/>
+    <use xlink:href="#band" y="216"/><use xlink:href="#band" y="270"/>
+  </g>
+  <path fill="url(#ridge)" opacity=".7" d="M0 590Q285 385 600 575T1230 490Q1400 330 1650 350V700H0Z"/>
+  <path fill="#07132e" opacity=".55" d="M0 600Q225 495 730 643T1380 570Q1480 423 1650 440V700H0Z"/>
+</svg>

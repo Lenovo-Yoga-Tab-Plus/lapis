@@ -16,7 +16,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
   <script>
     try {
@@ -41,12 +41,12 @@
     </a>
     <div class="header-tools">
       <nav class="nav" id="site-nav">
-        <a href="guide.html">Installation</a>
+        <a href="guide.html">Install</a>
         <a href="hardware.html">Hardware</a>
         <a href="software.html">Software</a>
         <a href="kshim.html" aria-current="page">kShim</a>
-        <a href="https://github.com/Lenovo-Yoga-Tab-Plus/linux-lapis">Kernel</a>
-        <a href="https://github.com/Lenovo-Yoga-Tab-Plus/lapis-pkgs">Packages</a>
+        <a href="software.html#changes">Updates</a>
+        <a href="https://github.com/Lenovo-Yoga-Tab-Plus">GitHub ↗</a>
       </nav>
       <button class="theme" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch color theme">
         <span class="when-dark">Light</span>
@@ -61,12 +61,13 @@
           button.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
         })();
       </script>
+      <a class="get" href="software.html#downloads">Downloads ↓</a>
       <button class="menu" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
   </header>
   <main class="page" id="content">
     <p class="eyebrow">Boot menu</p>
-    <h1 class="page-title">kShim on the stock boot slot.</h1>
+    <h1 class="page-title">kShim boot menu</h1>
     <p class="summary">kShim is a boot menu for the Yoga Tab Plus. It is spliced into a copy of the stock <code>boot_b</code> image, after the signed vbmeta, and the signature and AVB footer stay byte-identical to the original. From the menu you can start Android or hand off to Silicium and EndeavourOS. The active slot does not change.</p>
 
     <div class="doc">
@@ -132,7 +133,7 @@ fastboot flash boot_b boot_b-kshim.img</code></pre>
   </main>
   <footer class="footer">
     <span>Lapis · Lenovo Yoga Tab Plus · TB520FU</span>
-    <span><a href="guide.html">Installation</a> · <a href="hardware.html">Hardware</a> · <a href="software.html">Software</a> · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/lapis">Site source</a></span>
+    <span><a href="guide.html">Install</a> · <a href="hardware.html">Hardware</a> · <a href="software.html">Software</a> · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/lapis">Site source</a></span>
   </footer>
   <script src="js/site.js"></script>
 </body>
