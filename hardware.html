@@ -75,7 +75,9 @@
       <a href="#platform">Platform</a>
       <a href="#devices">Features</a>
       <a href="#refresh">Refresh rates</a>
+      <a href="#wake">Touch wake</a>
       <a href="#load">Under load</a>
+      <a href="#thermals">Thermal limits</a>
       <a href="#boot-chain">Boot chain</a>
       <a href="#partitions">Partition map</a>
     </nav>
@@ -197,6 +199,18 @@
       </div>
     </section>
 
+    <section class="section" id="wake">
+      <div class="section-intro">
+        <h2>Double-tap to wake</h2>
+        <p>Touch wake is off by default. It keeps the touch controller scanning while the backlight is off, which can increase standby drain. On GNOME a recognized gesture wakes the display and leaves the lock screen in place.</p>
+      </div>
+      <p>On supported kernels, check the wake status in <a href="software.html#control">Control Center → Tools</a>. To test temporarily, leave the folio open and keep the power button accessible. Run this with the screen on.</p>
+      <pre data-label="Enable until reboot"><code>echo enabled | sudo tee /sys/bus/spi/devices/spi0.0/power/wakeup</code></pre>
+      <p>Blank the display, double-tap and check that the screen lights up and the double-tap counter increases. With the display on, restore the default.</p>
+      <pre data-label="Disable touch wake"><code>echo disabled | sudo tee /sys/bus/spi/devices/spi0.0/power/wakeup</code></pre>
+      <p><a href="software.html#kernel">Wake and backlight test results</a> · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/lapis-pkgs/tree/main/sm8650/linux-lapis#experimental-double-tap-wake">Persistent setup and rollback ↗</a></p>
+    </section>
+
     <section class="section" id="load">
       <div class="section-intro">
         <h2>Multitasking under load</h2>
@@ -256,6 +270,28 @@
           <figcaption>4 · After recording · CPU 21% · RAM 79%</figcaption>
         </figure>
       </div>
+    </section>
+
+    <section class="section" id="thermals">
+      <div class="section-intro">
+        <h2>Thermal limits</h2>
+        <p>The Linux device tree uses Lenovo’s case 0 limits. The trigger is the <code>quiet-therm</code> board sensor. A short CPU hotspot spike can occur while the board stays below the first threshold.</p>
+      </div>
+      <div class="table-scroll">
+        <table aria-label="Maximum clock frequencies at board temperature thresholds">
+          <thead><tr><th>Board</th><th>A720 (MHz)</th><th>X4 (MHz)</th><th>GPU (MHz)</th></tr></thead>
+          <tbody>
+            <tr><td>40 °C</td><td>2630.4</td><td>2688</td><td>—</td></tr>
+            <tr><td>42 °C</td><td>2323.2</td><td>2246.4</td><td>—</td></tr>
+            <tr><td>44 °C</td><td>1920</td><td>1824</td><td>834</td></tr>
+            <tr><td>46 °C</td><td>1612.8</td><td>1478.4</td><td>720</td></tr>
+            <tr><td>48 °C</td><td>1190.4</td><td>1017.6</td><td>629</td></tr>
+            <tr><td>50 °C</td><td>1190.4</td><td>1017.6</td><td>500</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Linux checks the CPU limit every second and the GPU limit every two seconds. Each step clears 2°C below its trigger. A dash means this policy sets no GPU cap at that step. Other thermal controls can impose lower limits.</p>
+      <p>Android can switch between thermal policies. Lapis implements the <a href="https://github.com/Lenovo-Yoga-Tab-Plus/lapis-pkgs/tree/main/sm8650/linux-lapis#tb520fu-thermal-policy">case 0 thresholds</a> using Linux cooling devices.</p>
     </section>
 
     <section class="section" id="boot-chain">
@@ -357,8 +393,9 @@
               <tr><td>USB-C DisplayPort audio</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Internal microphones</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Headset microphone</td><td><span class="state ok">Working</span></td></tr>
-              <tr><td class="group" rowspan="7">Sensors and power</td><td>Ambient light &amp; auto-brightness</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td class="group" rowspan="8">Sensors and power</td><td>Ambient light &amp; auto-brightness</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Accelerometer / auto-rotation</td><td><span class="state ok">Working</span></td></tr>
+              <tr><td>Gyroscope samples in Control Center (<code>lapis-gyro</code>)</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Proximity sensor</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Haptics motor (PM8550B)</td><td><span class="state ok">Working</span></td></tr>
               <tr><td>Charge limits &amp; true bypass charging (battmgr)</td><td><span class="state ok">Working</span></td></tr>
