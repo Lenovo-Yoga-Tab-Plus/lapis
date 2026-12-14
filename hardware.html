@@ -206,7 +206,7 @@
         <h2>Double-tap to wake</h2>
         <p>Touch wake is off by default. It keeps the touch controller scanning while the backlight is off, which can increase standby drain. On GNOME a recognized gesture wakes the display and leaves the lock screen in place.</p>
       </div>
-      <p>On supported kernels, check the wake status in <a href="software.html#control">Control Center → Tools</a>. To test temporarily, leave the folio open and keep the power button accessible. Run this with the screen on.</p>
+      <p>On supported kernels, toggle <strong>Double-tap to wake</strong> directly in <a href="software.html#control">Control Center → Device → Display</a> (persisted across reboots via <code>lapis-charge dt2w enabled|disabled --save</code>), and check wake status in <strong>Control Center → Tools</strong>. To test manually from a terminal, leave the folio open and keep the power button accessible. Run this with the screen on.</p>
       <pre data-label="Enable until reboot"><code>echo enabled | sudo tee /sys/bus/spi/devices/spi0.0/power/wakeup</code></pre>
       <p>Blank the display, double-tap and check that the screen lights up and the double-tap counter increases. With the display on, restore the default.</p>
       <pre data-label="Disable touch wake"><code>echo disabled | sudo tee /sys/bus/spi/devices/spi0.0/power/wakeup</code></pre>

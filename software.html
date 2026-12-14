@@ -86,21 +86,21 @@
     <section class="section" id="downloads">
       <div class="section-intro">
         <h2>Images &amp; builds</h2>
-        <p>Prebuilt images from 12 December 2026, in GNOME and Plasma variants. If a download is unavailable, use the build instructions. GitHub’s automatic source ZIP cannot be flashed.</p>
+        <p>Prebuilt images from 13 December 2026, in GNOME and Plasma variants. If a download is unavailable, use the build instructions. GitHub’s automatic source ZIP cannot be flashed.</p>
       </div>
       <div class="downloads">
         <article>
           <h3>Fedora 45</h3>
           <p>RPM packages with DNF · <code>fedora-lapis</code></p>
-          <a class="button primary" href="https://output.circle-artifacts.com/output/job/d650d02f-1b4b-45af-b8f9-352e2778e701/artifacts/0/output/fedora-lapis-gnome-20261212.zip">GNOME image · 2.63 GiB ↗</a>
-          <a class="button quiet" href="https://output.circle-artifacts.com/output/job/10cddcbd-3966-4655-8b5d-ae12b7bc7080/artifacts/0/output/fedora-lapis-plasma-20261212.zip">Plasma image · 2.81 GiB ↗</a>
+          <a class="button primary" href="https://output.circle-artifacts.com/output/job/60716c2d-f321-4523-9722-32dc313f2ae6/artifacts/0/output/fedora-lapis-gnome-20261213.zip">GNOME image · 2.64 GiB ↗</a>
+          <a class="button quiet" href="https://output.circle-artifacts.com/output/job/22917cd6-7867-45b2-962f-ffed9b17fae4/artifacts/0/output/fedora-lapis-plasma-20261213.zip">Plasma image · 2.81 GiB ↗</a>
           <p class="meta"><a href="https://github.com/Lenovo-Yoga-Tab-Plus/Fedora-lapis/#build">Build Fedora yourself ↗</a> · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/Fedora-lapis/releases">Release page ↗</a></p>
         </article>
         <article>
           <h3>EndeavourOS</h3>
           <p>Arch Linux ARM with pacman · <code>eos-lapis</code></p>
-          <a class="button primary" href="https://output.circle-artifacts.com/output/job/12e6c80d-612e-4dd4-87ea-fa8bb71a1e13/artifacts/0/images/endeavouros-lapis-gnome-20261212.zip">GNOME image · 2.34 GiB ↗</a>
-          <a class="button quiet" href="https://output.circle-artifacts.com/output/job/eba80647-374d-4354-b40c-4c845323d660/artifacts/0/images/endeavouros-lapis-plasma-20261212.zip">Plasma image · 2.62 GiB ↗</a>
+          <a class="button primary" href="https://output.circle-artifacts.com/output/job/c77c543d-723b-41de-bb4e-414e017e3feb/artifacts/0/images/endeavouros-lapis-gnome-20261213.zip">GNOME image · 2.35 GiB ↗</a>
+          <a class="button quiet" href="https://output.circle-artifacts.com/output/job/21f5e8bb-4085-4022-a977-531a66fd1e5f/artifacts/0/images/endeavouros-lapis-plasma-20261213.zip">Plasma image · 2.62 GiB ↗</a>
           <p class="meta"><a href="https://github.com/Lenovo-Yoga-Tab-Plus/endeavouros-lapis/#build">Build EndeavourOS yourself ↗</a> · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/endeavouros-lapis/releases">Release page ↗</a></p>
         </article>
       </div>
@@ -124,7 +124,7 @@
         </article>
         <article class="entry">
           <h3>Device</h3>
-          <p>Adjust adaptive panel contrast, open pen and audio settings, and control the flashlight. Display options depend on the desktop session.</p>
+          <p>Adjust adaptive panel contrast, toggle double-tap to wake (saved across reboots), open pen and audio settings, and control the flashlight. Display options depend on the desktop session.</p>
         </article>
         <article class="entry">
           <h3>Tools</h3>
@@ -136,15 +136,15 @@
     <section class="section" id="changes">
       <div class="section-intro">
         <h2>What’s new</h2>
-        <p>Source updates through <time datetime="2026-12-13">13 December 2026</time>. The image archives above predate some changes. Availability depends on the installed kernel and packages.</p>
+        <p>Images and source updates through <time datetime="2026-12-14">14 December 2026</time>. The 13 December images include the hardened kernel and image updates; run a normal package update after install to pick up the newest <code>lapis-utils</code> features.</p>
       </div>
       <ol class="stages">
-        <li><b>Monitoring</b><p>Control Center now reports time-weighted CPU and GPU frequencies when the kernel exposes time in each frequency state. Battery power updates live. The monitoring worker runs on the efficiency cores to reduce its effect on readings.</p></li>
+        <li><b>Security &amp; kernel hardening</b><p>The kernel now enables SELinux, Landlock, Yama, and kernel pointer/log hardening alongside driver bounds and locking fixes. Both Fedora and EndeavourOS images enable <code>firewalld</code>, lock root at build time (including unprivileged <code>lapis-setup</code> first-boot on Plasma), and verify mandatory <code>SHA256SUMS</code> before flashing.</p></li>
+        <li><b>Control Center &amp; double-tap wake</b><p>Control Center adds a persistent <a href="hardware.html#wake">Double-tap to wake</a> switch under <strong>Device → Display</strong>, reports time-weighted CPU and GPU frequencies, updates battery power live, and pins its monitoring worker to the efficiency cores.</p></li>
         <li><b>GNOME</b><p>GNOME Shell uses scheduler hints to favor faster cores during animations. Apps launched from the shell start without those hints. Battery and contrast checks run outside the compositor thread. Automatic brightness checks wake the CPU less often.</p></li>
-        <li><b>Display</b><p>The kernel adds experimental <a href="hardware.html#refresh">variable refresh rate</a> support. The pen toolbox hides its floating handle in fullscreen so it does not obstruct direct scanout.</p></li>
+        <li><b>Display</b><p>Live 120 / 144 Hz switching works from display settings, and the kernel adds experimental <a href="hardware.html#refresh">variable refresh rate</a> support. The pen toolbox hides its floating handle in fullscreen so it does not obstruct direct scanout.</p></li>
         <li><b>Thermals</b><p>The device tree uses <a href="hardware.html#thermals">Lenovo’s case 0 CPU and GPU limits</a> with separate sampling intervals. CPU thermal zones now target the cores that control each frequency group. Power profiles still respect those limits.</p></li>
-        <li><b>Waydroid</b><p>The GPU helper releases its minimum clock request when the container freezes, thermal pressure rises or the power profile no longer qualifies. It tracks its own request separately from temporary GPU boosts by other clients.</p></li>
-        <li><b>Bluetooth</b><p>The Qualcomm GENI serial driver masks unused input edge interrupts on the UART. This change targets unnecessary interrupts on the Bluetooth link.</p></li>
+        <li><b>Bluetooth &amp; cleanup</b><p>The Qualcomm GENI serial driver masks unused input edge interrupts on the UART. EndeavourOS masks <code>systemd-networkd-wait-online</code> so boot completes cleanly with 0 failed units, and the optional <code>lapis-waydroid-gpu</code> polling daemon has been removed.</p></li>
       </ol>
       <p class="lead"><a href="https://github.com/Lenovo-Yoga-Tab-Plus/lapis-pkgs/commits/main/">Package history ↗</a> · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/linux-lapis">Kernel source ↗</a></p>
     </section>
@@ -230,18 +230,18 @@ sudo lapis-hotspot clients</code></pre>
         </article>
         <article class="entry">
           <h3>Plasma</h3>
-          <p>KDE Plasma desktop with Firefox and <code>pam_fprintd</code> fingerprint authentication. <strong>Fedora 45 Plasma</strong> uses Plasma Login Manager (<code>plasmalogin.service</code>, scaled at <code>QT_SCALE_FACTOR=2</code>). <strong>EndeavourOS Plasma</strong> uses SDDM (<code>sddm.service</code>). Both sign in once as root to run a create-user dialog and then run <code>passwd -l root</code> once the user account exists. The kernel, firmware, PipeWire, and device packages match the GNOME images.</p>
+          <p>KDE Plasma desktop with Firefox and <code>pam_fprintd</code> fingerprint authentication. <strong>Fedora 45 Plasma</strong> uses Plasma Login Manager (<code>plasmalogin.service</code>, scaled at <code>QT_SCALE_FACTOR=2</code>). <strong>EndeavourOS Plasma</strong> uses SDDM (<code>sddm.service</code>). Both keep root locked at build time and use a temporary unprivileged <code>lapis-setup</code> account to run the create-user dialog before removing itself. The kernel, firmware, PipeWire, and device packages match the GNOME images.</p>
           <p class="meta">plasma-desktop · plasmalogin (Fedora) / sddm (EOS) · firefox</p>
         </article>
         <article class="entry">
           <h3>Shared userspace &amp; security</h3>
-          <p>NetworkManager, BlueZ, PipeWire, Plymouth, and OpenSSH. The hostname starts as <code>lapis</code>. Public <strong>Fedora</strong> and <strong>EndeavourOS</strong> images both leave <code>sshd</code> disabled by default and do not install maintainer SSH keys. On local EndeavourOS builds, <code>LAPIS_INSTALL_SSH_KEY=1</code> opts in and enables <code>sshd</code> with <code>PermitRootLogin prohibit-password</code>.</p>
-          <p class="meta">Public images (Fedora &amp; EOS): no maintainer key, sshd disabled</p>
+          <p>NetworkManager, <code>firewalld</code>, BlueZ, PipeWire, Plymouth, and OpenSSH. The hostname starts as <code>lapis</code>. Public <strong>Fedora</strong> and <strong>EndeavourOS</strong> images both leave <code>sshd</code> disabled by default and do not install maintainer SSH keys. On local EndeavourOS builds, <code>LAPIS_INSTALL_SSH_KEY=1</code> opts in and enables <code>sshd</code> with <code>PermitRootLogin prohibit-password</code>.</p>
+          <p class="meta">Public images (Fedora &amp; EOS): firewalld active, no maintainer key, sshd disabled</p>
         </article>
         <article class="entry">
           <h3>First session</h3>
-          <p>GNOME creates the desktop user through GNOME Initial Setup and locks root at build time. Both Fedora and EndeavourOS Plasma images use a temporary root autologin only so the first-boot create-user dialog can run, then run <code>passwd -l root</code> automatically when setup completes. <code>usb0</code> is addressed as <code>172.16.42.1/24</code> when the gadget is up (NetworkManager on Fedora, systemd-networkd on EndeavourOS) and is not a public-image root login.</p>
-          <p class="meta">Root locked after setup on both GNOME and Plasma</p>
+          <p>Both GNOME (via GNOME Initial Setup) and Plasma (via a temporary unprivileged <code>lapis-setup</code> helper that deletes itself after creating your user) keep root locked from build time. <code>usb0</code> is addressed as <code>172.16.42.1/24</code> when the gadget is up (NetworkManager on Fedora, systemd-networkd on EndeavourOS) and is not a public-image root login.</p>
+          <p class="meta">Root locked at build time on both GNOME and Plasma</p>
         </article>
       </div>
     </section>
