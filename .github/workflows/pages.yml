@@ -21,6 +21,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check release links and dates
+        run: python3 scripts/release.py --check
+
       - name: Test partition calculator
         run: node tests/calculator.cjs
 

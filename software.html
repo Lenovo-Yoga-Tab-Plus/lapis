@@ -86,7 +86,7 @@
     <section class="section" id="downloads">
       <div class="section-intro">
         <h2>Images &amp; builds</h2>
-        <p>Prebuilt images from 16 December 2026, in GNOME and Plasma variants. If a download is unavailable, use the build instructions. GitHub’s automatic source ZIP cannot be flashed.</p>
+        <p>Prebuilt images from <time datetime="2026-12-16">16 December 2026</time>, in GNOME and Plasma variants. If a download is unavailable, use the build instructions. GitHub’s automatic source ZIP cannot be flashed.</p>
       </div>
       <div class="downloads">
         <article>
@@ -136,7 +136,7 @@
     <section class="section" id="changes">
       <div class="section-intro">
         <h2>What’s new</h2>
-        <p>Images and source updates through <time datetime="2026-12-14">14 December 2026</time>. The 13 December images include the hardened kernel and image updates; run a normal package update after install to pick up the newest <code>lapis-utils</code> features.</p>
+        <p id="release-summary">Images released on <time datetime="2026-12-16">16 December 2026</time>. Fedora 45 and EndeavourOS are available with GNOME or Plasma. After installation, use your distribution’s package manager to get newer kernel, audio and Control Center updates.</p>
       </div>
       <ol class="stages">
         <li><b>Security &amp; kernel hardening</b><p>The kernel now enables SELinux, Landlock, Yama, and kernel pointer/log hardening alongside driver bounds and locking fixes. Both Fedora and EndeavourOS images enable <code>firewalld</code>, lock root at build time (including unprivileged <code>lapis-setup</code> first-boot on Plasma), and verify mandatory <code>SHA256SUMS</code> before flashing.</p></li>
