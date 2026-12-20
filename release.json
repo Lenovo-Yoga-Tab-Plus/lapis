@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-20",
   "jobs": {
-    "fedora-gnome": "b2168f3e-7177-469f-9458-f2cda5b8c14c",
-    "fedora-plasma": "24f9000b-f1aa-4adc-9058-a39c786b2b14",
-    "endeavouros-gnome": "103c238c-2693-4609-9f31-9e9645c7fb7c",
-    "endeavouros-plasma": "9ca962c5-673b-424b-9b60-30149032fa11"
+    "fedora-gnome": "3072eca5-0ac7-47e9-963c-08cf45046201",
+    "fedora-plasma": "c9906cac-8ec7-49bc-a2fb-b88e1974ab30",
+    "endeavouros-gnome": "f904af18-8953-4b24-a129-dfffa50770a5",
+    "endeavouros-plasma": "903099de-eaec-4c88-89d6-a971cc94df39"
   },
   "summary": "Fedora 45 and EndeavourOS are available with GNOME or Plasma. After installation, use your distribution’s package manager to get newer kernel, audio and Control Center updates."
 }
