@@ -18,7 +18,7 @@
       button.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
       button.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
     }
-    if (meta) meta.setAttribute("content", theme === "light" ? "#f6f5f2" : "#0c0e13");
+    if (meta) meta.setAttribute("content", theme === "light" ? "#faf9f6" : "#151515");
   }
 
   if (button) {

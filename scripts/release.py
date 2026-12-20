@@ -1,4 +1,4 @@
-"""Edit release.json and run python3 scripts/release.py to refresh software.html."""
+"""Edit release.json and run python3 scripts/release.py to refresh the homepage and downloads."""
 from datetime import date
 from html import escape
 import json
@@ -34,8 +34,15 @@ for distro, directory in [('fedora', 'output'), ('endeavouros', 'images')]:
         update(r'https://output\.circle-artifacts\.com/[^"]+/' + prefix + r'\d{8}\.zip',
                f'{url}/{directory}/{prefix}{day:%Y%m%d}.zip')
 
-if '--check' in sys.argv:
-    if html != original:
-        sys.exit('Run python3 scripts/release.py to sync software.html with release.json')
-else:
-    page.write_text(html)
+pages = {page: html}
+page = root / 'index.html'
+html = page.read_text()
+update(r'(?<=Latest release )<time .*?</time>', stamp)
+pages[page] = html
+
+for page, contents in pages.items():
+    if '--check' in sys.argv:
+        if contents != page.read_text():
+            sys.exit(f'Run python3 scripts/release.py to sync {page.name} with release.json')
+    else:
+        page.write_text(contents)

@@ -12,78 +12,78 @@
   <meta property="og:image" content="https://lenovo-yoga-tab-plus.github.io/lapis/images/desktop.jpg">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0c0e13">
+  <meta name="theme-color" content="#151515">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
-  <link rel="preconnect" href="https://fonts.googleapis.com" referrerpolicy="no-referrer">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin referrerpolicy="no-referrer">
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" referrerpolicy="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="preload" href="css/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css">
   <script>
     try {
       var saved = localStorage.getItem("lapis-theme");
       var theme = (saved === "light" || saved === "dark")
         ? saved
-        : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        : "light";
       document.documentElement.dataset.theme = theme;
       var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.content = theme === "light" ? "#f6f5f2" : "#0c0e13";
+      if (meta) meta.content = theme === "light" ? "#faf9f6" : "#151515";
     } catch (error) {
-      document.documentElement.dataset.theme = "dark";
+      document.documentElement.dataset.theme = "light";
     }
   </script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
   <header class="header">
-    <a class="wordmark" href="index.html">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#2f5fe0"/><path d="M8 23.5 16 7l8 16.5H8z" fill="#9ebcff"/><path d="M16 7 24 23.5h-8L16 7z" fill="#f4f7ff"/></svg>
-      Lapis
-    </a>
+    <a class="wordmark" href="index.html"><img src="favicon.svg" width="36" height="36" alt="">Lapis</a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Overview</a>
+      <a href="guide.html">Install</a>
+      <a href="hardware.html">Hardware</a>
+      <a href="software.html">Software</a>
+      <a href="kshim.html">kShim</a>
+    </nav>
     <div class="header-tools">
-      <nav class="nav" id="site-nav">
-        <a href="guide.html">Install</a>
-        <a href="hardware.html">Hardware</a>
-        <a href="software.html">Software</a>
-        <a href="kshim.html">kShim</a>
-        <a href="software.html#changes">Updates</a>
-        <a href="https://github.com/Lenovo-Yoga-Tab-Plus">GitHub ↗</a>
-      </nav>
-      <button class="theme" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch color theme">
-        <span class="when-dark">Light</span>
-        <span class="when-light">Dark</span>
-      </button>
-      <script>
-        (function () {
-          var button = document.getElementById("theme-toggle");
-          var theme = document.documentElement.dataset.theme === "light" ? "light" : "dark";
-          if (!button) return;
-          button.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
-          button.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
-        })();
-      </script>
-      <a class="get" href="software.html#downloads">Downloads ↓</a>
-      <button class="menu" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <a class="github" href="https://github.com/Lenovo-Yoga-Tab-Plus" aria-label="Lapis on GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 0a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.41-4.04-1.41-.55-1.39-1.33-1.76-1.33-1.76-1.1-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.6 11.6 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.31c0 .32.22.7.83.58A12 12 0 0 0 12 0"/></svg></a>
+      <button class="theme" id="theme-toggle" type="button" aria-label="Switch color theme"><span class="when-dark"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></span><span class="when-light"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M21 14a9 9 0 0 1-11-11A9.2 9.2 0 1 0 21 14Z"/></svg></span></button>
+      <a class="get" href="software.html#downloads"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Downloads</a>
+      <button class="menu" id="nav-toggle" type="button" aria-expanded="false" aria-label="Navigation menu" aria-controls="site-nav"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     </div>
   </header>
-
   <main class="page home" id="content">
     <section class="cover" aria-labelledby="headline">
       <div class="pitch">
-        <p class="eyebrow">Mainline Linux &nbsp; / &nbsp; TB520FU</p>
-        <h1 id="headline">Linux for the<br><em>Yoga Tab Plus</em></h1>
-        <p class="summary">Run Fedora or EndeavourOS on your Lenovo tablet. Choose GNOME or KDE Plasma and use your Tab Pen Pro and keyboard cover.</p>
+        <a class="release" href="software.html#changes"><span></span>Latest release <time datetime="2026-12-20">20 December 2026</time> ↗</a>
+        <h1 id="headline">Linux for the<br>Yoga Tab Plus<em>.</em></h1>
+        <p class="summary">Run Fedora or EndeavourOS natively on your Lenovo Yoga Tab Plus (TB520FU), with GNOME or KDE Plasma.</p>
         <div class="actions">
-          <a class="button primary" href="software.html#downloads">Download Linux <span aria-hidden="true">↓</span></a>
-          <a class="button quiet" href="guide.html">Installation guide</a>
+          <a class="button primary" href="software.html#downloads"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Download Linux</a>
+          <a class="button quiet" href="guide.html"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg> Install guide</a>
         </div>
-        <p class="install-note">Both layouts erase Android data. <a href="guide.html#choose">Compare layouts</a></p>
+        <p class="install-note">Both layouts erase Android data. <a href="guide.html#choose">Compare layouts →</a></p>
+      </div>
+      <div class="product" role="img" aria-label="Illustration of a Yoga Tab Plus and pen with a mountain sunset on the Linux desktop">
+        <div class="tablet"><div class="glass"><img src="images/summit.webp" alt="" width="1586" height="992" fetchpriority="high"><img class="panel" src="images/panel.svg" alt=""></div></div>
+        <div class="pen"></div>
+      </div>
+    </section>
+    <nav class="spec-strip" id="specifications" aria-label="Tablet specifications">
+      <a href="hardware.html#platform"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg><span><small>Processor</small>Snapdragon 8 Gen 3</span></a>
+      <a href="hardware.html#refresh"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2M10 17h4"/></svg><span><small>Display</small>12.7″ · 2944 × 1840</span></a>
+      <a href="hardware.html#refresh"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg><span><small>Refresh rate</small>Up to 144 Hz</span></a>
+      <a href="hardware.html#devices"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10M7 4.5l10 5"/></svg><span><small>Graphics</small>Adreno 750</span></a>
+    </nav>
+
+    <section class="section showcase-row" id="desktop">
+      <div><p class="eyebrow">Desktop tour</p>
+        <h2>GNOME on Lapis</h2>
+        <p>Explore real screenshots from EndeavourOS on the Yoga Tab Plus. Select a view, then open it for a closer look.</p>
+        <a href="software.html#desktops">Compare desktops →</a>
       </div>
       <div id="screen">
         <figure class="shot showcase">
           <div class="bezel">
-            <img fetchpriority="high" src="images/desktop.jpg" alt="EndeavourOS · GNOME 51.2 on the Yoga Tab Plus, Linux 7.3" width="2000" height="1250">
+            <img loading="lazy" src="images/desktop.jpg" alt="EndeavourOS · GNOME 51.2 on the Yoga Tab Plus, Linux 7.3" width="2000" height="1250">
             <img loading="lazy" hidden src="images/settings-display.jpg" alt="GNOME Displays settings showing 2944 by 1840 at 144 Hz." width="2000" height="1250">
             <img loading="lazy" hidden src="images/settings-pen.jpg" alt="GNOME Graphics Tablets settings for the Lenovo Yoga Tab Plus Pen." width="2000" height="1250">
             <img loading="lazy" hidden src="images/settings-sound.jpg" alt="GNOME Sound settings with the built-in speakers and internal microphones selected." width="2000" height="1250">
@@ -100,16 +100,9 @@
       </div>
     </section>
 
-    <nav class="spec-strip" id="specifications" aria-label="Tablet specifications">
-      <a href="hardware.html#platform"><small>Processor</small>Snapdragon 8 Gen 3</a>
-      <a href="hardware.html#refresh"><small>12.7″ display</small>2944 × 1840</a>
-      <a href="hardware.html#refresh"><small>Refresh rate</small>Up to 144 Hz</a>
-      <a href="hardware.html#devices"><small>Graphics</small>Adreno 750</a>
-    </nav>
-
     <section id="devices" class="section highlights">
       <div class="section-intro">
-        <h2>Inside Lapis</h2>
+        <h2>Tablet features</h2>
         <a href="software.html#changes">See what’s new →</a>
       </div>
       <div class="highlights-grid">
@@ -223,8 +216,11 @@
   </main>
 
   <footer class="footer">
-    <span>Lapis · Lenovo Yoga Tab Plus · TB520FU</span>
-    <span><a href="guide.html">Install</a> · <a href="hardware.html">Hardware</a> · <a href="software.html">Software</a> · <a href="kshim.html">kShim</a> · <a href="https://github.com/Lenovo-Yoga-Tab-Plus/lapis">Site source</a></span>
+    <a class="wordmark" href="index.html"><img src="favicon.svg" width="36" height="36" alt="">Lapis</a>
+    <span>Linux for Lenovo Yoga Tab Plus • TB520FU</span>
+    <a href="software.html#changes">Release notes</a>
+    <a href="https://github.com/Lenovo-Yoga-Tab-Plus/lapis">Site source ↗</a>
+    <a href="#content">Back to top ↑</a>
   </footer>
   <script src="js/site.js"></script>
 </body>
